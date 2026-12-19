@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>여행비 맞춤 코스 세팅기 — 여행 예산·일정 자동 계산 | VFORGE</title>
+<meta name="description" content="여행지와 인원, 기간, 총 예산만 넣으면 예산 배분·1인당 식비·출발일 기준 일차별 코스·출발 전 체크리스트·클룩 추천 티켓까지 바로 세팅하는 VFORGE 전용 여행 플래너.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="여행비 맞춤 코스 세팅기 | VFORGE">
+<meta property="og:description" content="여행지·인원·예산만 넣으면 예산 배분과 날짜별 코스, 출발 전 체크리스트, 클룩 티켓까지 한 번에.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vforge-trip.vercel.app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b64da'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M40 24 L34 34 L24 40 L30 30 Z' fill='%23fff'/%3E%3C/svg%3E">
+<style id="vtp-page-only">
+html,body{margin:0;padding:0}
+body{background:#f7f8fa;-webkit-text-size-adjust:100%}
+</style>
+<style id="vtp-style">
+#vforge-trip-planner{
+  --bg:#f7f8fa;
+  --card:#ffffff;
+  --ink:#191f28;
+  --ink2:#4e5968;
+  --ink3:#8b95a1;
+  --line:#e5e8eb;
+  --line2:#f1f3f5;
+  --accent:#1b64da;
+  --accent-d:#1552b8;
+  --accent-s:#e9f0fc;
+  --accent-b:#c8daf7;
+  --pos:#0e8a63;
+  --pos-s:#e6f6ef;
+  --warn:#b25e09;
+  --warn-s:#fff3e2;
+  --neg:#d14343;
+  --neg-s:#fdeeee;
+  position:relative;
+  width:100%;
+  max-width:1140px;
+  margin:0 auto;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+  font-size:15px;
+  font-weight:400;
+  line-height:1.5;
+  letter-spacing:-0.01em;
+  text-align:left;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:clip;
+}
+#vforge-trip-planner,
+#vforge-trip-planner *,
+#vforge-trip-planner *::before,
+#vforge-trip-planner *::after{box-sizing:border-box}
+#vforge-trip-planner h1,
+#vforge-trip-planner h2,
+#vforge-trip-planner h3,
+#vforge-trip-planner p,
+#vforge-trip-planner ul,
+#vforge-trip-planner ol,
+#vforge-trip-planner li,
+#vforge-trip-planner figure{margin:0;padding:0;border:0;background:none;font-family:inherit;color:inherit;letter-spacing:inherit;text-shadow:none}
+#vforge-trip-planner ul,
+#vforge-trip-planner ol{list-style:none}
+#vforge-trip-planner a{color:inherit;text-decoration:none}
+#vforge-trip-planner button{margin:0;padding:0;border:0;background:none;color:inherit;font-family:inherit;font-size:inherit;letter-spacing:inherit;line-height:inherit;text-transform:none;cursor:pointer;-webkit-appearance:none;appearance:none;box-shadow:none;min-height:0}
+#vforge-trip-planner input{font-family:inherit;color:inherit;margin:0;box-shadow:none}
+#vforge-trip-planner input[type=number]{-moz-appearance:textfield;appearance:textfield}
+#vforge-trip-planner input[type=number]::-webkit-outer-spin-button,
+#vforge-trip-planner input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#vforge-trip-planner svg{max-width:100%}
+#vforge-trip-planner output,
+#vforge-trip-planner .amt,
+#vforge-trip-planner .pc,
+#vforge-trip-planner strong,
+#vforge-trip-planner .vtp-stat-num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+#vforge-trip-planner button:focus-visible,
+#vforge-trip-planner a:focus-visible,
+#vforge-trip-planner input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#vforge-trip-planner [hidden]{display:none !important}
+
+/* ---------- header ---------- */
+#vforge-trip-planner .vtp-header{background:#fff;border-bottom:1px solid var(--line);padding:20px 16px 18px}
+#vforge-trip-planner .vtp-header-in{max-width:1100px;margin:0 auto}
+#vforge-trip-planner .vtp-brand{display:block;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--accent);line-height:1;margin-bottom:10px}
+#vforge-trip-planner .vtp-header h1{font-size:clamp(20px,4.6vw,26px);font-weight:800;letter-spacing:-0.035em;line-height:1.25;color:var(--ink)}
+#vforge-trip-planner .vtp-header-sub{margin-top:6px;font-size:13px;line-height:1.55;color:var(--ink2);font-weight:400}
+#vforge-trip-planner .vtp-notice{display:flex;align-items:flex-start;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line2);font-size:11.5px;line-height:1.55;color:var(--ink3);font-weight:500}
+#vforge-trip-planner .vtp-notice::before{content:"";flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-top:5px}
+
+/* ---------- layout ---------- */
+#vforge-trip-planner .vtp-layout{display:block;padding:12px 12px 0}
+#vforge-trip-planner .vtp-results{min-width:0}
+
+/* ---------- setup panel ---------- */
+#vforge-trip-planner .vtp-setup{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px 14px 4px;
+  margin-bottom:12px;
+}
+#vforge-trip-planner .vtp-setup-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:14.5px;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+#vforge-trip-planner .vtp-setup-title span{font-size:11.5px;font-weight:500;color:var(--ink3);letter-spacing:0}
+#vforge-trip-planner .vtp-field{padding:14px 0;border-bottom:1px solid var(--line2)}
+#vforge-trip-planner .vtp-field:last-child{border-bottom:0;padding-bottom:12px}
+#vforge-trip-planner .vtp-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px;font-size:13px;font-weight:700;color:var(--ink);line-height:1.4}
+#vforge-trip-planner .vtp-label small{font-size:11.5px;font-weight:500;color:var(--ink3);letter-spacing:0}
+#vforge-trip-planner .vtp-label output{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:-0.02em}
+
+/* destination chips */
+#vforge-trip-planner .vtp-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#vforge-trip-planner .vtp-chip{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;
+  min-height:50px;padding:7px 10px;
+  border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left;
+  transition:border-color .12s ease, background .12s ease;
+}
+#vforge-trip-planner .vtp-chip b{display:block;font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;line-height:1.3}
+#vforge-trip-planner .vtp-chip small{display:block;font-size:11px;font-weight:500;color:var(--ink3);line-height:1.25}
+#vforge-trip-planner .vtp-chip:hover{border-color:#c5ccd3;background:#fafbfc}
+#vforge-trip-planner .vtp-chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-s)}
+#vforge-trip-planner .vtp-chip[aria-pressed="true"] b,
+#vforge-trip-planner .vtp-chip[aria-pressed="true"] small{color:var(--accent)}
+#vforge-trip-planner .vtp-chip[aria-pressed="true"]:hover{background:var(--accent-s)}
+
+#vforge-trip-planner .vtp-custom{display:none;margin-top:8px}
+#vforge-trip-planner .vtp-custom.is-open{display:block}
+#vforge-trip-planner .vtp-custom input{
+  width:100%;height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;
+  padding:0 12px;font-size:14px;font-weight:600;color:var(--ink);outline:none;letter-spacing:-0.01em;
+  transition:border-color .12s ease, box-shadow .12s ease;
+}
+#vforge-trip-planner .vtp-custom input::placeholder{color:#a5adb7;font-weight:400}
+#vforge-trip-planner .vtp-custom input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(27,100,218,.12)}
+#vforge-trip-planner .vtp-custom p{margin-top:6px;font-size:11.5px;color:var(--ink3);line-height:1.5}
+
+/* people counters */
+#vforge-trip-planner .vtp-count-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0}
+#vforge-trip-planner .vtp-count-row + .vtp-count-row{margin-top:2px}
+#vforge-trip-planner .vtp-count-label b{display:block;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.35}
+#vforge-trip-planner .vtp-count-label span{display:block;font-size:11px;color:var(--ink3);font-weight:400}
+#vforge-trip-planner .vtp-stepper{display:inline-flex;align-items:center;height:36px;border:1px solid var(--line);border-radius:10px;background:#fff}
+#vforge-trip-planner .vtp-stepper button{
+  width:34px;height:34px;border-radius:9px;font-size:17px;font-weight:500;color:var(--ink2);line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;transition:background .12s ease, color .12s ease;
+}
+#vforge-trip-planner .vtp-stepper button:hover{background:var(--line2);color:var(--ink)}
+#vforge-trip-planner .vtp-stepper input{width:34px;height:34px;border:0;background:transparent;text-align:center;font-size:15px;font-weight:700;color:var(--ink);outline:none;padding:0}
+
+/* range sliders */
+#vforge-trip-planner .vtp-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:24px;margin:0;padding:0;background:transparent;cursor:pointer;outline:none}
+#vforge-trip-planner .vtp-range::-webkit-slider-runnable-track{
+  height:4px;border-radius:99px;
+  background:linear-gradient(to right, var(--accent) 0%, var(--accent) var(--p,50%), #e3e7ec var(--p,50%), #e3e7ec 100%);
+}
+#vforge-trip-planner .vtp-range::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;
+  background:#fff;border:2px solid var(--accent);box-shadow:0 1px 4px rgba(25,31,40,.18);cursor:grab;
+}
+#vforge-trip-planner .vtp-range::-moz-range-track{height:4px;border-radius:99px;background:#e3e7ec}
+#vforge-trip-planner .vtp-range::-moz-range-progress{height:4px;border-radius:99px;background:var(--accent)}
+#vforge-trip-planner .vtp-range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--accent);box-shadow:0 1px 4px rgba(25,31,40,.18);cursor:grab}
+#vforge-trip-planner .vtp-range-ends{display:flex;justify-content:space-between;margin-top:2px;font-size:11px;font-weight:400;color:var(--ink3)}
+
+/* budget */
+#vforge-trip-planner .vtp-budget-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+#vforge-trip-planner .vtp-budget-num{display:inline-flex;align-items:center;gap:5px;height:42px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 12px 0 8px;transition:border-color .12s ease, box-shadow .12s ease}
+#vforge-trip-planner .vtp-budget-num:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(27,100,218,.12)}
+#vforge-trip-planner .vtp-budget-num input{width:76px;border:0;background:transparent;outline:none;text-align:right;font-size:19px;font-weight:700;padding:0;color:var(--ink);letter-spacing:-0.02em}
+#vforge-trip-planner .vtp-budget-num span{font-size:12.5px;font-weight:500;color:var(--ink2)}
+#vforge-trip-planner .vtp-budget-row output{font-size:13px;font-weight:600;color:var(--ink2)}
+
+/* date */
+#vforge-trip-planner .vtp-date-row{display:flex;gap:6px}
+#vforge-trip-planner .vtp-date{
+  flex:1;min-width:0;height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;
+  padding:0 10px;font-size:13.5px;font-weight:600;color:var(--ink);outline:none;letter-spacing:-0.01em;
+  transition:border-color .12s ease, box-shadow .12s ease;
+}
+#vforge-trip-planner .vtp-date:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(27,100,218,.12)}
+#vforge-trip-planner .vtp-date::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
+#vforge-trip-planner .vtp-reset{
+  flex:0 0 auto;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;
+  font-size:12px;font-weight:600;color:var(--ink3);transition:background .12s ease, color .12s ease;
+}
+#vforge-trip-planner .vtp-reset:hover{background:var(--line2);color:var(--ink2)}
+#vforge-trip-planner .vtp-date-hint{margin-top:7px;font-size:11.5px;font-weight:500;color:var(--ink2);line-height:1.5}
+#vforge-trip-planner .vtp-date-hint.is-empty{color:var(--ink3);font-weight:400}
+
+/* style + mode options */
+#vforge-trip-planner .vtp-styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#vforge-trip-planner .vtp-style{
+  border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 4px 8px;text-align:center;
+  transition:border-color .12s ease, background .12s ease;
+}
+#vforge-trip-planner .vtp-style b{display:block;font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;line-height:1.35}
+#vforge-trip-planner .vtp-style small{display:block;margin-top:2px;font-size:10.5px;font-weight:400;color:var(--ink3);line-height:1.35}
+#vforge-trip-planner .vtp-style:hover{border-color:#c5ccd3;background:#fafbfc}
+#vforge-trip-planner .vtp-style[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-s)}
+#vforge-trip-planner .vtp-style[aria-pressed="true"] b,
+#vforge-trip-planner .vtp-style[aria-pressed="true"] small{color:var(--accent)}
+
+#vforge-trip-planner .vtp-mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;border-radius:10px;background:var(--line2)}
+#vforge-trip-planner .vtp-mode button{height:36px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--ink2);letter-spacing:-0.02em;transition:background .12s ease, color .12s ease}
+#vforge-trip-planner .vtp-mode button:hover{color:var(--ink)}
+#vforge-trip-planner .vtp-mode button[aria-pressed="true"]{background:#fff;color:var(--accent);font-weight:700;box-shadow:0 1px 3px rgba(25,31,40,.1)}
+#vforge-trip-planner .vtp-mode-desc{margin-top:7px;font-size:11.5px;color:var(--ink3);line-height:1.5}
+
+/* ---------- tab bar ---------- */
+#vforge-trip-planner .vtp-tabbar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:4px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px;margin-bottom:12px;
+}
+#vforge-trip-planner .vtp-tabs{display:flex;gap:2px;flex:1 1 auto;min-width:0}
+#vforge-trip-planner .vtp-tab{
+  height:36px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;letter-spacing:-0.02em;
+  transition:background .12s ease, color .12s ease;
+}
+#vforge-trip-planner .vtp-tab:hover{background:var(--line2);color:var(--ink)}
+#vforge-trip-planner .vtp-tab[aria-selected="true"]{background:var(--accent-s);color:var(--accent);font-weight:700}
+#vforge-trip-planner .vtp-print{
+  flex:0 0 auto;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:#fff;
+  font-size:12.5px;font-weight:600;color:var(--ink2);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  transition:border-color .12s ease, background .12s ease, color .12s ease;
+}
+#vforge-trip-planner .vtp-print:hover{border-color:#c5ccd3;background:#fafbfc;color:var(--ink)}
+
+/* ---------- result cards ---------- */
+#vforge-trip-planner .vtp-panel{display:block}
+#vforge-trip-planner .vtp-card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:16px 14px;margin-bottom:12px;min-width:0;
+}
+#vforge-trip-planner .vtp-card:last-child{margin-bottom:0}
+#vforge-trip-planner .vtp-card-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;margin-bottom:14px}
+#vforge-trip-planner .vtp-card-head h2{font-size:16px;font-weight:800;letter-spacing:-0.025em;line-height:1.35;color:var(--ink)}
+#vforge-trip-planner .vtp-card-head .sub{font-size:12px;font-weight:500;color:var(--ink3)}
+
+/* diagnosis */
+#vforge-trip-planner .vtp-diag{
+  --lv:#1b64da;--lvs:var(--accent-s);
+  position:relative;overflow:hidden;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:20px 14px 16px;margin-bottom:12px;
+}
+#vforge-trip-planner .vtp-diag::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--lv)}
+#vforge-trip-planner .vtp-diag.is-easy{--lv:#0e8a63;--lvs:var(--pos-s)}
+#vforge-trip-planner .vtp-diag.is-fit{--lv:#1b64da;--lvs:var(--accent-s)}
+#vforge-trip-planner .vtp-diag.is-tight{--lv:#d14343;--lvs:var(--neg-s)}
+#vforge-trip-planner .vtp-cond{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;font-size:12px;font-weight:500;color:var(--ink3);line-height:1.6;margin-bottom:12px}
+#vforge-trip-planner .vtp-cond .sep{margin:0 6px;color:#c3cad2}
+#vforge-trip-planner .vtp-cond .warn{color:var(--neg);font-weight:700}
+#vforge-trip-planner .vtp-diag-top{display:flex;flex-direction:column;gap:12px}
+#vforge-trip-planner .vtp-eyebrow{font-size:11.5px;font-weight:700;color:var(--ink3);letter-spacing:0;margin-bottom:5px}
+#vforge-trip-planner .vtp-diag-title{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:19px;font-weight:800;letter-spacing:-0.03em;line-height:1.3;color:var(--ink)}
+#vforge-trip-planner .vtp-level{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:6px;background:var(--lv);color:#fff;font-size:12px;font-weight:700;letter-spacing:0;white-space:nowrap}
+#vforge-trip-planner .vtp-copy{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:38px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink2);
+  font-size:12.5px;font-weight:600;letter-spacing:-0.01em;white-space:nowrap;
+  transition:border-color .12s ease, color .12s ease, background .12s ease;
+}
+#vforge-trip-planner .vtp-copy:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-s)}
+#vforge-trip-planner .vtp-copy--diag{width:100%}
+
+#vforge-trip-planner .vtp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px}
+#vforge-trip-planner .vtp-stat{background:var(--bg);border-radius:10px;padding:10px 10px}
+#vforge-trip-planner .vtp-stat span{display:block;font-size:11px;font-weight:500;color:var(--ink3);line-height:1.35}
+#vforge-trip-planner .vtp-stat strong{display:block;margin-top:3px;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;line-height:1.3;white-space:nowrap}
+#vforge-trip-planner .vtp-stat strong.is-pos{color:var(--pos)}
+#vforge-trip-planner .vtp-stat strong.is-neg{color:var(--neg)}
+
+#vforge-trip-planner .vtp-gauge{margin-top:16px}
+#vforge-trip-planner .vtp-gauge-track{position:relative;display:flex;gap:3px;height:8px}
+#vforge-trip-planner .vtp-gauge-track i{display:block;height:100%;border-radius:4px}
+#vforge-trip-planner .vtp-gauge-track .g-tight{background:#f3c6c6}
+#vforge-trip-planner .vtp-gauge-track .g-fit{background:#c9dcf9}
+#vforge-trip-planner .vtp-gauge-track .g-easy{background:#b6e0ce}
+#vforge-trip-planner .vtp-gauge-mark{
+  position:absolute;top:50%;width:16px;height:16px;border-radius:50%;
+  background:#fff;border:4px solid var(--lv);transform:translate(-50%,-50%);
+  box-shadow:0 1px 4px rgba(25,31,40,.22);
+}
+#vforge-trip-planner .vtp-gauge-labels{display:flex;margin-top:8px;font-size:11px;font-weight:500;color:var(--ink3)}
+#vforge-trip-planner .vtp-gauge-labels span{text-align:center}
+#vforge-trip-planner .vtp-gauge-labels span:nth-child(1){width:43.6%}
+#vforge-trip-planner .vtp-gauge-labels span:nth-child(2){width:27.3%}
+#vforge-trip-planner .vtp-gauge-labels span:nth-child(3){width:29.1%}
+#vforge-trip-planner .vtp-tips{display:flex;flex-direction:column;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line2)}
+#vforge-trip-planner .vtp-tips li{position:relative;padding-left:11px;font-size:12.5px;line-height:1.6;font-weight:400;color:var(--ink2)}
+#vforge-trip-planner .vtp-tips li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:var(--ink3)}
+
+/* allocation */
+#vforge-trip-planner .vtp-stack{display:flex;gap:2px;height:10px;margin-bottom:12px}
+#vforge-trip-planner .vtp-stack i{display:block;height:100%;border-radius:3px;min-width:4px}
+#vforge-trip-planner .vtp-alloc li{display:grid;grid-template-columns:8px minmax(0,1fr) auto auto;align-items:center;gap:0 10px;padding:9px 0;border-bottom:1px solid var(--line2)}
+#vforge-trip-planner .vtp-alloc li:last-child{border-bottom:0;padding-bottom:2px}
+#vforge-trip-planner .vtp-alloc .dot{width:8px;height:8px;border-radius:2px;background:var(--c)}
+#vforge-trip-planner .vtp-alloc .nm{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.4;min-width:0}
+#vforge-trip-planner .vtp-alloc .nm small{display:block;font-size:11.5px;font-weight:400;color:var(--ink3);margin-top:1px}
+#vforge-trip-planner .vtp-alloc .pc{font-size:12px;font-weight:500;color:var(--ink3);text-align:right}
+#vforge-trip-planner .vtp-alloc .amt{font-size:14px;font-weight:700;color:var(--ink);text-align:right;white-space:nowrap;min-width:92px}
+#vforge-trip-planner .vtp-food{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:12px;padding:12px 14px;border:1px solid var(--accent-b);background:var(--accent-s);border-radius:10px;
+}
+#vforge-trip-planner .vtp-food b{display:block;font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-0.01em;line-height:1.35}
+#vforge-trip-planner .vtp-food small{display:block;font-size:11px;font-weight:400;color:var(--ink2);line-height:1.4;margin-top:2px}
+#vforge-trip-planner .vtp-food strong{font-size:18px;font-weight:800;color:var(--accent);white-space:nowrap;letter-spacing:-0.02em}
+
+/* course */
+#vforge-trip-planner .vtp-course-note{font-size:12px;font-weight:400;color:var(--ink3);line-height:1.55;margin:-6px 0 12px}
+#vforge-trip-planner .vtp-days{display:flex;flex-direction:column;gap:10px}
+#vforge-trip-planner .vtp-day{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 14px 10px}
+#vforge-trip-planner .vtp-day-head{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin-bottom:8px}
+#vforge-trip-planner .vtp-day-no{font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:0}
+#vforge-trip-planner .vtp-day-date{font-size:12px;font-weight:500;color:var(--ink3)}
+#vforge-trip-planner .vtp-daybadge{font-size:10.5px;font-weight:600;color:var(--accent);background:var(--accent-s);padding:2px 6px;border-radius:4px;white-space:nowrap}
+#vforge-trip-planner .vtp-day-head h3{flex:1 1 100%;margin-top:3px;font-size:15px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);line-height:1.4}
+#vforge-trip-planner .vtp-slots{display:flex;flex-direction:column}
+#vforge-trip-planner .vtp-slot{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:9px 0;border-top:1px solid var(--line2)}
+#vforge-trip-planner .vtp-slot:first-child{border-top:0;padding-top:4px}
+#vforge-trip-planner .vtp-time{font-size:11px;font-weight:600;color:var(--ink3);padding-top:2px;letter-spacing:0}
+#vforge-trip-planner .vtp-slot b{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.45}
+#vforge-trip-planner .vtp-slot .tag{display:inline-block;margin-left:5px;font-size:10.5px;font-weight:500;color:var(--ink3);background:var(--line2);padding:1px 5px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+#vforge-trip-planner .vtp-slot .tag.kid{color:var(--accent);background:var(--accent-s);font-weight:600}
+#vforge-trip-planner .vtp-slot p{font-size:12.5px;line-height:1.55;font-weight:400;color:var(--ink2);margin-top:2px}
+#vforge-trip-planner .vtp-tk{
+  display:inline-flex;align-items:center;margin-top:6px;padding:5px 9px;border-radius:6px;min-height:28px;
+  background:var(--accent-s);color:var(--accent);font-size:11.5px;font-weight:600;line-height:1.4;
+  transition:background .12s ease;
+}
+#vforge-trip-planner .vtp-tk:hover{background:#d8e6fb}
+#vforge-trip-planner .vtp-ktip{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:11.5px;line-height:1.55;font-weight:400;color:var(--ink2)}
+
+/* klook */
+#vforge-trip-planner .vtp-klook-list li{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line2)}
+#vforge-trip-planner .vtp-klook-list li:first-child{border-top:0;padding-top:0}
+#vforge-trip-planner .vtp-klook-list li:last-child{padding-bottom:2px}
+#vforge-trip-planner .vtp-klook-list .kl-info{flex:1;min-width:0}
+#vforge-trip-planner .vtp-klook-list b{display:block;font-size:13.5px;font-weight:700;line-height:1.4;letter-spacing:-0.01em;color:var(--ink)}
+#vforge-trip-planner .vtp-klook-list small{display:block;margin-top:2px;font-size:11.5px;font-weight:400;color:var(--ink3);line-height:1.45}
+#vforge-trip-planner .vtp-kbadge{display:inline-block;margin-right:5px;padding:1px 5px;border-radius:4px;background:var(--accent-s);color:var(--accent);font-size:10px;font-weight:700;vertical-align:1px;letter-spacing:0}
+#vforge-trip-planner .vtp-klook-btn{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  height:34px;padding:0 12px;border-radius:8px;background:var(--accent);color:#fff;
+  font-size:12px;font-weight:600;white-space:nowrap;letter-spacing:-0.01em;
+  transition:background .12s ease;
+}
+#vforge-trip-planner .vtp-klook-btn:hover{background:var(--accent-d)}
+#vforge-trip-planner .vtp-disc{margin-top:12px;padding-top:10px;border-top:1px solid var(--line2);font-size:11px;line-height:1.6;font-weight:400;color:var(--ink3)}
+
+/* checklist */
+#vforge-trip-planner .vtp-ck-progressbar{height:6px;border-radius:3px;background:var(--line2);overflow:hidden;margin-bottom:14px}
+#vforge-trip-planner .vtp-ck-progressbar i{display:block;height:100%;border-radius:3px;background:var(--accent);transition:width .2s ease}
+#vforge-trip-planner .vtp-ck-group{padding:13px 0;border-top:1px solid var(--line2)}
+#vforge-trip-planner .vtp-ck-group:first-of-type{border-top:0;padding-top:0}
+#vforge-trip-planner .vtp-ck-phase{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+#vforge-trip-planner .vtp-ck-phase b{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-0.01em}
+#vforge-trip-planner .vtp-ck-phase span{font-size:11.5px;font-weight:500;color:var(--ink3)}
+#vforge-trip-planner .vtp-check{display:flex;align-items:flex-start;gap:9px;padding:6px 0;cursor:pointer;font-size:13px;line-height:1.5;color:var(--ink);font-weight:500}
+#vforge-trip-planner .vtp-check input{
+  -webkit-appearance:none;appearance:none;flex:0 0 auto;width:18px;height:18px;margin:1px 0 0;border:1.5px solid #c5ccd3;border-radius:5px;background:#fff;cursor:pointer;position:relative;
+  transition:background .12s ease, border-color .12s ease;
+}
+#vforge-trip-planner .vtp-check:hover input{border-color:var(--accent)}
+#vforge-trip-planner .vtp-check input:checked{background:var(--accent);border-color:var(--accent)}
+#vforge-trip-planner .vtp-check input:checked::after{content:"";position:absolute;left:4.5px;top:1px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#vforge-trip-planner .vtp-check input:checked + span{color:var(--ink3);text-decoration:line-through}
+#vforge-trip-planner .vtp-ck-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--line2)}
+#vforge-trip-planner .vtp-ck-foot p{font-size:11px;color:var(--ink3);line-height:1.5}
+#vforge-trip-planner .vtp-ck-reset{font-size:12px;font-weight:600;color:var(--ink3);text-decoration:underline;text-underline-offset:2px;padding:4px 0;white-space:nowrap}
+#vforge-trip-planner .vtp-ck-reset:hover{color:var(--ink2)}
+
+/* actions / footer / toast */
+#vforge-trip-planner .vtp-actions{margin-top:12px}
+#vforge-trip-planner .vtp-copy--wide{
+  width:100%;height:48px;border:0;border-radius:12px;background:var(--accent);color:#fff;
+  font-size:14.5px;font-weight:700;letter-spacing:-0.01em;
+  transition:background .12s ease;
+}
+#vforge-trip-planner .vtp-copy--wide:hover{background:var(--accent-d);color:#fff}
+#vforge-trip-planner .vtp-sharenote{margin-top:8px;font-size:11.5px;color:var(--ink3);text-align:center;line-height:1.5;font-weight:400}
+#vforge-trip-planner .vtp-foot{margin-top:16px;padding:16px 16px 20px;border-top:1px solid var(--line);background:#fff;text-align:center;font-size:11px;line-height:1.7;color:var(--ink3);font-weight:400}
+#vforge-trip-planner .vtp-foot b{display:block;margin-bottom:2px;font-size:11.5px;font-weight:700;color:var(--ink2);letter-spacing:-0.01em}
+#vforge-trip-planner .vtp-toast{
+  position:fixed;left:50%;bottom:24px;z-index:2147483000;
+  max-width:calc(100vw - 32px);
+  transform:translate(-50%,12px);
+  padding:11px 16px;border-radius:10px;background:#191f28;color:#fff;
+  font-size:13px;font-weight:600;line-height:1.4;text-align:center;
+  box-shadow:0 8px 24px rgba(0,0,0,.22);
+  opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;
+}
+#vforge-trip-planner .vtp-toast.is-on{opacity:1;transform:translate(-50%,0)}
+@keyframes vtp-fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+
+/* ---------- 600px+ ---------- */
+@media (min-width:600px){
+  #vforge-trip-planner .vtp-header{padding:26px 24px 20px}
+  #vforge-trip-planner .vtp-layout{padding:16px 16px 0}
+  #vforge-trip-planner .vtp-setup{padding:16px 18px 4px}
+  #vforge-trip-planner .vtp-card{padding:20px 20px 18px}
+  #vforge-trip-planner .vtp-diag{padding:24px 20px 18px}
+  #vforge-trip-planner .vtp-diag-top{flex-direction:row;align-items:flex-start;justify-content:space-between;gap:16px}
+  #vforge-trip-planner .vtp-copy--diag{width:auto}
+  #vforge-trip-planner .vtp-slot{grid-template-columns:42px minmax(0,1fr);gap:12px}
+  #vforge-trip-planner .vtp-stat{padding:11px 12px}
+  #vforge-trip-planner .vtp-stat strong{font-size:15px}
+  #vforge-trip-planner .vtp-tab{font-size:13px}
+}
+
+/* ---------- 1024px+ ---------- */
+@media (min-width:1024px){
+  #vforge-trip-planner .vtp-header{padding:30px 24px 22px}
+  #vforge-trip-planner .vtp-layout{display:grid;grid-template-columns:368px minmax(0,1fr);gap:16px;align-items:start;padding:18px 20px 0}
+  #vforge-trip-planner .vtp-setup{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;overflow-x:hidden;margin-bottom:0;scrollbar-width:thin;scrollbar-color:#cfd5dc transparent}
+  #vforge-trip-planner .vtp-setup::-webkit-scrollbar{width:6px}
+  #vforge-trip-planner .vtp-setup::-webkit-scrollbar-thumb{background:#cfd5dc;border-radius:99px}
+  #vforge-trip-planner .vtp-card{padding:22px 22px 20px}
+  #vforge-trip-planner .vtp-diag{padding:24px 22px 20px}
+}
+
+/* ---------- mobile tabbar (2 rows) ---------- */
+@media (max-width:639px){
+  #vforge-trip-planner .vtp-tabbar{padding:5px 5px 4px}
+  #vforge-trip-planner .vtp-tabs{flex:1 1 100%;order:1;gap:2px}
+  #vforge-trip-planner .vtp-tab{flex:1 1 0;padding:0 2px;font-size:12px;height:34px}
+  #vforge-trip-planner .vtp-print{order:2;margin-left:auto;height:32px;font-size:12px}
+  #vforge-trip-planner .vtp-stat strong{font-size:13.5px}
+  #vforge-trip-planner .vtp-alloc .amt{min-width:84px;font-size:13.5px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  #vforge-trip-planner *,
+  #vforge-trip-planner *::before,
+  #vforge-trip-planner *::after{transition:none !important;animation:none !important}
+}
+
+/* ---------- print ---------- */
+@page{margin:12mm}
+@media print{
+  #vforge-trip-planner{
+    max-width:none !important;margin:0 !important;border:0 !important;border-radius:0 !important;
+    background:#fff !important;overflow:visible !important;font-size:12px;
+  }
+  #vforge-trip-planner .vtp-header{padding:0 0 12px !important;border-bottom:1px solid #d5d9de !important}
+  #vforge-trip-planner .vtp-layout{display:block !important;padding:12px 0 0 !important}
+  #vforge-trip-planner .vtp-setup,
+  #vforge-trip-planner .vtp-tabbar,
+  #vforge-trip-planner .vtp-actions,
+  #vforge-trip-planner .vtp-toast,
+  #vforge-trip-planner .vtp-copy,
+  #vforge-trip-planner .vtp-ck-reset,
+  #vforge-trip-planner .vtp-ck-foot p{display:none !important}
+  #vforge-trip-planner .vtp-panel,
+  #vforge-trip-planner .vtp-panel[hidden]{display:block !important}
+  #vforge-trip-planner .vtp-card,
+  #vforge-trip-planner .vtp-diag{border-color:#d5d9de !important;break-inside:avoid;page-break-inside:avoid;margin-bottom:10px}
+  #vforge-trip-planner .vtp-day{break-inside:avoid;page-break-inside:avoid}
+  #vforge-trip-planner .vtp-klook-btn{display:none !important}
+  #vforge-trip-planner .vtp-tk{padding:0;background:none;color:var(--ink2)}
+  #vforge-trip-planner .vtp-foot{background:#fff !important;border-top:1px solid #d5d9de !important;padding:10px 0 0 !important}
+}
+</style>
+</head>
+<body>
+<!-- VTP:EMBED:START -->
+<div id="vforge-trip-planner">
+  <header class="vtp-header">
+    <div class="vtp-header-in">
+      <span class="vtp-brand">VFORGE</span>
+      <h1>여행비 맞춤 코스 세팅기</h1>
+      <p class="vtp-header-sub">여행지와 인원, 예산을 넣으면 예산 배분과 일차별 코스를 바로 계산합니다.</p>
+      <p class="vtp-notice">VFORGE 전용 여행 설계 도구 · 본 플래너는 VFORGE에서만 제공하는 오리지널 도구입니다.</p>
+    </div>
+  </header>
+
+  <main class="vtp-layout">
+    <section class="vtp-setup" aria-label="여행 조건 입력">
+      <div class="vtp-setup-title">여행 조건 <span>입력 즉시 자동 계산</span></div>
+
+      <div class="vtp-field">
+        <div class="vtp-label">여행지</div>
+        <div class="vtp-chips" id="vtp-dest-chips" role="group" aria-label="여행지 선택"></div>
+        <div class="vtp-custom" id="vtp-custom-wrap">
+          <input type="text" id="vtp-city" maxlength="20" autocomplete="off" placeholder="도시 이름 (예: 삿포로, 파리, 세부)" aria-label="기타 여행지 도시 이름">
+          <p>도시 이름을 입력하면 권역에 맞는 예산 기준과 범용 코스를 만듭니다.</p>
+        </div>
+      </div>
+
+      <div class="vtp-field">
+        <div class="vtp-label">인원</div>
+        <div class="vtp-count-row">
+          <div class="vtp-count-label"><b>성인</b><span>만 13세 이상</span></div>
+          <div class="vtp-stepper">
+            <button type="button" id="vtp-adults-minus" aria-label="성인 수 줄이기">−</button>
+            <input type="number" id="vtp-adults" min="1" max="12" step="1" inputmode="numeric" value="2" aria-label="성인 수">
+            <button type="button" id="vtp-adults-plus" aria-label="성인 수 늘리기">+</button>
+          </div>
+        </div>
+        <div class="vtp-count-row">
+          <div class="vtp-count-label"><b>어린이</b><span>만 12세 이하</span></div>
+          <div class="vtp-stepper">
+            <button type="button" id="vtp-children-minus" aria-label="어린이 수 줄이기">−</button>
+            <input type="number" id="vtp-children" min="0" max="10" step="1" inputmode="numeric" value="0" aria-label="어린이 수">
+            <button type="button" id="vtp-children-plus" aria-label="어린이 수 늘리기">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vtp-field">
+        <div class="vtp-label">여행 기간 <output id="vtp-nights-out" for="vtp-nights">2박 3일</output></div>
+        <input type="range" class="vtp-range" id="vtp-nights" min="0" max="7" step="1" value="2" aria-label="여행 박수 (당일부터 7박 8일)">
+        <div class="vtp-range-ends"><span>당일</span><span>7박 8일</span></div>
+      </div>
+
+      <div class="vtp-field">
+        <div class="vtp-label">출발일 <small>선택 입력 · 기본 오늘 + 14일</small></div>
+        <div class="vtp-date-row">
+          <input type="date" class="vtp-date" id="vtp-start" aria-label="출발일">
+          <button type="button" class="vtp-reset" id="vtp-start-clear">날짜 지우기</button>
+        </div>
+        <p class="vtp-date-hint" id="vtp-date-hint"></p>
+      </div>
+
+      <div class="vtp-field">
+        <div class="vtp-label">총 예산 <small>전체 인원 기준</small></div>
+        <div class="vtp-budget-row">
+          <div class="vtp-budget-num"><input type="number" id="vtp-budget" min="10" max="5000" step="1" inputmode="numeric" value="150" aria-label="총 여행 예산 (만 원)"><span>만 원</span></div>
+          <output id="vtp-budget-won" for="vtp-budget">1,500,000원</output>
+        </div>
+        <input type="range" class="vtp-range" id="vtp-budget-range" min="20" max="1000" step="5" value="150" aria-label="총 여행 예산 슬라이더 (만 원)">
+        <div class="vtp-range-ends"><span>20만</span><span>1,000만</span></div>
+      </div>
+
+      <div class="vtp-field">
+        <div class="vtp-label">여행 스타일</div>
+        <div class="vtp-styles" id="vtp-styles" role="group" aria-label="여행 스타일">
+          <button type="button" class="vtp-style" data-style="value" aria-pressed="false"><b>가성비 알뜰</b><small>알뜰 숙소·대중교통</small></button>
+          <button type="button" class="vtp-style" data-style="balance" aria-pressed="true"><b>밸런스 표준</b><small>무난한 숙소·균형</small></button>
+          <button type="button" class="vtp-style" data-style="relax" aria-pressed="false"><b>여유·미식</b><small>좋은 숙소·미식</small></button>
+        </div>
+      </div>
+
+      <div class="vtp-field">
+        <div class="vtp-label">예산 범위</div>
+        <div class="vtp-mode" id="vtp-modes" role="group" aria-label="예산 포함 범위">
+          <button type="button" data-mode="include" aria-pressed="true">항공·숙소 포함</button>
+          <button type="button" data-mode="local" aria-pressed="false">현지 체류비만</button>
+        </div>
+        <p class="vtp-mode-desc" id="vtp-mode-desc">왕복 항공과 숙박까지 포함한 총예산입니다.</p>
+      </div>
+    </section>
+
+    <section class="vtp-results" aria-label="맞춤 예산·코스 결과">
+      <div class="vtp-tabbar" id="vtp-tabbar">
+        <div class="vtp-tabs" role="tablist" aria-label="결과 보기">
+          <button type="button" class="vtp-tab" role="tab" data-tab="budget" aria-selected="true">예산 분석</button>
+          <button type="button" class="vtp-tab" role="tab" data-tab="course" aria-selected="false">일차별 코스</button>
+          <button type="button" class="vtp-tab" role="tab" data-tab="checklist" aria-selected="false">출발 전 체크리스트</button>
+        </div>
+        <button type="button" class="vtp-print" id="vtp-print-btn">인쇄 / PDF 저장</button>
+      </div>
+      <div class="vtp-panels" id="vtp-results"></div>
+      <div class="vtp-actions">
+        <button type="button" class="vtp-copy vtp-copy--wide" id="vtp-copy-wide">예산·코스 카톡 공유용으로 복사하기</button>
+        <p class="vtp-sharenote">예산 요약, 일차별 코스, 클룩 링크를 한 번에 복사합니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <p class="vtp-foot">
+    <b>VFORGE 전용 여행 설계 도구 · 본 플래너는 VFORGE에서만 제공하는 오리지널 도구입니다.</b>
+    무단 재배포·복제·상업적 도용을 금지합니다.<br>
+    입력한 내용은 내 브라우저 안에서만 계산되며 어디로도 전송되지 않습니다. 가격·소요 시간은 참고용 추정치로, 시즌·환율·현지 사정에 따라 달라질 수 있습니다.
+  </p>
+  <div class="vtp-toast" id="vtp-toast" role="status" aria-live="polite"></div>
+</div>
+<!-- VTP:EMBED:END -->
+<script id="vtp-script">
+(function () {
+  'use strict';
+  var root = document.getElementById('vforge-trip-planner');
+  if (!root || root.getAttribute('data-vtp-ready') === '1') return;
+  root.setAttribute('data-vtp-ready', '1');
+
+  var CANONICAL = 'https://vforge-trip.vercel.app';
+  var KLOOK_AID = '147606';
+
+  function klookSearch(q) {
+    return 'https://www.klook.com/ko/search/result/?query=' + encodeURIComponent(q) + '&aid=' + KLOOK_AID;
+  }
+  function klookUrl(k) {
+    return k.s ? klookSearch(k.q) : k.u;
+  }
+
+  var STYLES = {
+    value: { name: '가성비 알뜰', mult: 0.80 },
+    balance: { name: '밸런스 표준', mult: 1.00 },
+    relax: { name: '여유·미식', mult: 1.35 }
+  };
+
+  var MIX = {
+    value: {
+      include: { lodge: 24, ticket: 10, transport: 29, food: 28, reserve: 9 },
+      local: { ticket: 18, transport: 18, food: 55, reserve: 9 }
+    },
+    balance: {
+      include: { lodge: 30, ticket: 13, transport: 24, food: 25, reserve: 8 },
+      local: { ticket: 21, transport: 15, food: 55, reserve: 9 }
+    },
+    relax: {
+      include: { lodge: 32, ticket: 15, transport: 18, food: 29, reserve: 6 },
+      local: { ticket: 24, transport: 12, food: 56, reserve: 8 }
+    }
+  };
+
+  var ALLOC = {
+    lodge: { label: '숙소', color: '#1b64da', note: '호텔·료칸·리조트' },
+    ticket: { label: '티켓·투어', color: '#4a8ae8', note: '입장권·당일 투어·액티비티' },
+    transport: { label: '항공·교통', color: '#7eaaf0', noteInc: '왕복 항공 + 현지 이동', noteLocal: '지하철·택시·렌터카' },
+    food: { label: '식비·쇼핑', color: '#a9c5f4', note: '식사·카페·기념품 쇼핑' },
+    reserve: { label: '예비비', color: '#cfd9e6', note: '돌발 지출·환율 변동' }
+  };
+
+  var ZONES = {
+    kr: { label: '국내', flight: 14, hotel: 11, daily: 9, arrive: 'KTX·항공 등으로 도착', depart: '귀가', tip: '렌터카·시외버스·기차 동선을 먼저 정하면 이동 시간과 교통비가 확 줄어요.' },
+    jp: { label: '일본', flight: 33, hotel: 14, daily: 10.5, arrive: '공항 도착 · 시내로 이동', depart: '출국(귀국)', tip: '지하철 패스·IC카드(스이카·ICOCA)로 시내 이동을 묶고, 인기 입장권은 클룩에서 미리 예약하세요.' },
+    sea: { label: '동남아', flight: 47, hotel: 9, daily: 7, arrive: '공항 도착 · 시내로 이동', depart: '출국(귀국)', tip: '그랩 같은 호출 앱을 쓰고, 공항 픽업·투어는 미리 예약하면 바가지를 피할 수 있어요.' },
+    cn: { label: '중화권', flight: 30, hotel: 12, daily: 9.5, arrive: '공항 도착 · 시내로 이동', depart: '출국(귀국)', tip: '지하철·MRT 패스로 시내 이동을 묶고, 공항에서 시내까지 철도 노선을 확인해 두세요.' },
+    long: { label: '장거리', flight: 115, hotel: 21, daily: 16, arrive: '공항 도착 · 시내로 이동', depart: '출국(귀국)', tip: '시내 교통 패스·eSIM을 미리 챙기고, 카드 결제를 기본으로 해 환전 수수료를 줄이세요.' },
+    world: { label: '해외 도시', flight: 45, hotel: 12, daily: 9, arrive: '공항 도착 · 시내로 이동', depart: '출국(귀국)', tip: '숙소 주변 대중교통과 공항 이동 수단을 먼저 확인해 두면 교통비를 아낄 수 있어요.' }
+  };
+
+  var PRESETS = [
+    {
+      id: 'okinawa', name: '오키나와', emoji: '🐠',
+      flight: 32, hotel: 15, daily: 11,
+      localTip: '렌터카는 2일 이상 빌릴 때만 유리하고 주차비·보험이 따로 들어요. 나하 시내는 모노레일·버스로 충분해요.',
+      klook: [
+        { n: '츄라우미 수족관 입장권', d: '북부 대표 수족관 · 날짜 지정 예약', u: 'https://www.klook.com/ko/activity/1421-churaumi-aquarium-okinawa/?aid=' + KLOOK_AID, badge: '인기' },
+        { n: 'DMM 카리유시 수족관', d: '공항에서 20분 · 마지막 날 코스로 인기', u: 'https://www.klook.com/ko/activity/55241-dmm-kariyushi-aquarium-ticket-okinawa/?aid=' + KLOOK_AID },
+        { n: '오키나와 전체 상품 검색', d: '클룩에서 오키나와 입장권·투어·렌터카 보기', q: '오키나와', s: true }
+      ],
+      arrival: {
+        title: '도착 · 나하 시내 적응',
+        slots: [
+          { t: '오전', n: '나하 공항 도착', d: '렌터카 픽업 또는 모노레일로 시내 이동', tag: '이동' },
+          { t: '오후', n: '국제거리(고쿠사이도리) 산책', d: '숙소 체크인 후 상점가를 걸으며 여행 기분 내기', tag: '거리' },
+          { t: '저녁', n: '오키나와 소바 · 타코라이스', d: '첫 저녁은 현지 향토 음식으로 가볍게', tag: '식사', kid: true }
+        ],
+        ktip: '공항에서 렌터카를 빌리면 카시트 옵션을 미리 확인하세요.'
+      },
+      departure: {
+        title: '마지막 날 · 기념품 & 귀국',
+        slots: [
+          { t: '오전', n: '국제거리 기념품 쇼핑', d: '오키나와 디저트·잡화를 마지막으로 챙기기', tag: '쇼핑' },
+          { t: '오후', n: '나하 공항 이동 · 렌터카 반납', d: '공항 도착 후 렌터카 반납 → 셔틀 탑승', tag: '이동' },
+          { t: '저녁', n: '출국(귀국)', d: '남은 엔화는 공항에서 정리', tag: '출국' }
+        ]
+      },
+      dayTrip: {
+        title: '당일 핵심 압축 코스',
+        slots: [
+          { t: '오전', n: '츄라우미 수족관', d: '공항에서 북부로 바로 이동해 수족관 먼저', tag: '수족관', kid: true, k: 0 },
+          { t: '오후', n: '국제거리 산책 · 쇼핑', d: '시내로 돌아와 거리 구경과 기념품', tag: '쇼핑', kid: true },
+          { t: '저녁', n: '소바로 이른 저녁 후 공항', d: '출발 2시간 30분 전 공항 도착 목표', tag: '식사' }
+        ]
+      },
+      days: [
+        {
+          title: '북부 청정 바다 — 츄라우미', kid: true,
+          slots: [
+            { t: '오전', n: '츄라우미 수족관', d: '고래상어가 헤엄치는 대형 수조 — 3~4시간 여유 있게', tag: '수족관', kid: true, k: 0 },
+            { t: '오후', n: '에메랄드 비치', d: '수족관에서 차로 5분, 얕고 맑아 물놀이하기 좋아요', tag: '해변', kid: true },
+            { t: '저녁', n: '기노자 마을 로컬 식당', d: '관광객이 적은 동네 식당에서 오키나와 가정식', tag: '식사' }
+          ],
+          ktip: '수족관은 오전 일찍 입장하면 단체 관광객을 피할 수 있어요.'
+        },
+        {
+          title: '류큐 왕국의 흔적 — 슈리성', kid: false,
+          slots: [
+            { t: '오전', n: '슈리성 공원', d: '류큐 왕국의 중심이었던 성터, 넓은 잔디밭 산책', tag: '역사' },
+            { t: '오후', n: '슈리성 옛 골목 카페', d: '돌담길 사이 작은 카페에서 잠깐 쉬어가기', tag: '카페' },
+            { t: '저녁', n: '국제거리 야시장 먹거리', d: '오키나와 과자·해산물 구이로 저녁', tag: '식사', kid: true }
+          ],
+          ktip: '슈리성 본전은 별도 요금이에요 — 복원 공사 구역이 있어요.'
+        },
+        {
+          title: '미국촌 & 서쪽 해안 노을', kid: true,
+          slots: [
+            { t: '오전', n: '미국촌(아메리칸 빌리지)', d: '컬러풀한 거리와 대형 관람차, 사진 명소', tag: '거리', kid: true },
+            { t: '오후', n: '선셋 비치', d: '인공 해변에서 물놀이하고 노을까지', tag: '해변', kid: true },
+            { t: '저녁', n: '차탄 해안 레스토랑', d: '바다를 보며 저녁 식사', tag: '식사' }
+          ],
+          ktip: '관람차는 해 질 무렵에 타면 바다 노을이 제일 예뻐요.'
+        },
+        {
+          title: '서해안 절벽 드라이브 — 만자모', kid: true,
+          slots: [
+            { t: '오전', n: '만자모(만좌모)', d: '코끼리 바위 모양 절벽과 에메랄드 바다 전망', tag: '자연' },
+            { t: '오후', n: '비오스의 언덕', d: '열대 식물·수상 보트가 있는 자연 테마파크', tag: '자연', kid: true },
+            { t: '저녁', n: '우루마 해산물 식당', d: '제철 생선으로 여유롭게 저녁', tag: '식사' }
+          ],
+          ktip: '비오스의 언덕은 수상 보트가 아이들에게 인기예요.'
+        },
+        {
+          title: '남부 — 평화기념공원 · 류큐문화', kid: true,
+          slots: [
+            { t: '오전', n: '오키나와 현립 평화기념공원', d: '잔디 언덕과 기념관에서 류큐 역사 이해', tag: '역사' },
+            { t: '오후', n: '류큐무라', d: '옛 류큐 가옥·전통 의상·민속 체험', tag: '체험', kid: true },
+            { t: '저녁', n: '아웃렛 몰 아시비나', d: '쇼핑과 푸드코트에서 저녁', tag: '쇼핑', kid: true }
+          ],
+          ktip: '류큐무라는 전통 악기·염색 체험을 아이도 함께 할 수 있어요.'
+        },
+        {
+          title: '바다 액티비티 & 자유일', kid: true,
+          slots: [
+            { t: '오전', n: '우미카지 테마파크', d: '거대 슬라이드와 고래상어 조망 수조', tag: '테마파크', kid: true },
+            { t: '오후', n: '국제거리 자유 쇼핑', d: '기념품·오키나와 디저트 사기', tag: '쇼핑' },
+            { t: '저녁', n: '국제거리 스테이크 다이닝', d: '오키나와 소고기 스테이크로 마무리', tag: '식사' }
+          ],
+          ktip: '우미카지는 입장료가 저렴하고 슬라이드가 아이들에게 인기예요.'
+        }
+      ]
+    },
+    {
+      id: 'osaka', name: '오사카', emoji: '🎡',
+      flight: 30, hotel: 13, daily: 10.5,
+      localTip: '오사카 주유패스·지하철 1일권은 하루에 3곳 이상 다닐 때 이득이에요. USJ 티켓은 날짜 지정 예약이 필수예요.',
+      klook: [
+        { n: 'USJ 1일 스튜디오 패스', d: '유니버설 스튜디오 재팬 입장권 · 날짜 지정', u: 'https://www.klook.com/ko/activity/46604-universal-studios-japan-e-ticket-osaka-qr-code-direct-entry/?aid=' + KLOOK_AID, badge: '인기' },
+        { n: 'USJ 익스프레스 패스', d: '대기 없이 타는 패스트트랙 — 조기 마감 잦음', u: 'https://www.klook.com/ko/activity/3407-universal-studios-japan-express-pass-osaka/?aid=' + KLOOK_AID },
+        { n: '오사카 전체 상품 검색', d: '클룩에서 오사카 입장권·주유패스·투어 보기', q: '오사카', s: true }
+      ],
+      arrival: {
+        title: '도착 · 난바 적응',
+        slots: [
+          { t: '오전', n: '간사이 공항 도착 · 난카이 전철', d: '공항에서 난바까지 40~50분', tag: '이동' },
+          { t: '오후', n: '난바 숙소 체크인 · 도톤보리', d: '짐 풀고 도톤보리 강변 산책', tag: '거리' },
+          { t: '저녁', n: '타코야키 · 오코노미야키', d: '난바 골목 노포에서 첫 오사카 먹방', tag: '식사', kid: true }
+        ],
+        ktip: '도톤보리는 저녁에 사람이 많아요 — 아이 손을 꼭 잡아 주세요.'
+      },
+      departure: {
+        title: '마지막 날 · 쇼핑 & 귀국',
+        slots: [
+          { t: '오전', n: '구로몬 시장 · 기념품 쇼핑', d: '가쓰오부시·과자·약국 쇼핑', tag: '쇼핑' },
+          { t: '오후', n: '간사이 공항 이동', d: '난카이 라피트 또는 리무진 버스로 이동', tag: '이동' },
+          { t: '저녁', n: '출국(귀국)', d: '면세점·탑승 준비', tag: '출국' }
+        ]
+      },
+      dayTrip: {
+        title: '당일 핵심 압축 코스',
+        slots: [
+          { t: '오전', n: '오사카성 공원 산책', d: '천수각과 성곽 공원을 먼저', tag: '역사', kid: true },
+          { t: '오후', n: '구로몬 시장 · 도톤보리', d: '시장 먹거리와 도톤보리 산책', tag: '시장', kid: true },
+          { t: '저녁', n: '타코야키 미식 후 공항', d: '출발 2시간 30분 전 공항 도착 목표', tag: '식사' }
+        ]
+      },
+      days: [
+        {
+          title: '유니버설 스튜디오 재팬(USJ)', kid: true,
+          slots: [
+            { t: '오전', n: 'USJ 입장 — 개장 시간에 맞춰', d: '인기 어트랙션부터 바로 달리기', tag: '테마파크', kid: true, k: 0 },
+            { t: '오후', n: '해리포터 · 미니언 파크', d: '마법 지팡이 구역과 미니언 카트', tag: '테마파크', kid: true, k: 1 },
+            { t: '저녁', n: '유니버설 시티워크 식당', d: '테마파크 밖에서 저녁 + 기념품', tag: '식사' }
+          ],
+          ktip: 'USJ는 개장 시간에 맞춰 입장하고, 익스프레스 패스는 날짜 지정으로 미리 예약하세요.'
+        },
+        {
+          title: '오사카성 & 우메다 전망', kid: false,
+          slots: [
+            { t: '오전', n: '오사카성 천수각', d: '성곽 공원 산책과 천수각 전망', tag: '역사' },
+            { t: '오후', n: '오사카성 니시노마루 정원', d: '성 옆 일본 정원에서 잠깐 쉬기', tag: '정원', kid: true },
+            { t: '저녁', n: '우메다 스카이 빌딩 공중정원', d: '해 질 녘 오사카 야경 전망', tag: '전망' }
+          ],
+          ktip: '오사카성 천수각은 계단이 많아요 — 유모차는 공원 위주로 돌면 편해요.'
+        },
+        {
+          title: '구로몬 시장 & 신사이바시 미식', kid: true,
+          slots: [
+            { t: '오전', n: '구로몬 시장 먹거리 투어', d: '참치·성게알·타코타마고 등 아침부터 먹방', tag: '시장', kid: true },
+            { t: '오후', n: '신사이바시스지 쇼핑', d: '아케이드 상점가에서 잡화·약국 쇼핑', tag: '쇼핑', kid: true },
+            { t: '저녁', n: '도톤보리 야경 · 글리코 간판', d: '네온 강변 산책과 스트리트 푸드', tag: '야경', kid: true }
+          ],
+          ktip: '구로몬 시장은 오전 10시 전이 한산해요.'
+        },
+        {
+          title: '교토 당일치기 — 후시미 · 기요미즈데라', kid: true,
+          slots: [
+            { t: '오전', n: '후시미 이나리 신사', d: '주홍빛 센본 도리이를 지나 등산로 산책', tag: '신사' },
+            { t: '오후', n: '기요미즈데라 · 산넨자카', d: '전통 골목과 교토 시내 전망', tag: '사찰', kid: true },
+            { t: '저녁', n: '교토 라멘 골목 · 오사카 복귀', d: '교토역 라멘 거리에서 저녁 후 복귀', tag: '식사' }
+          ],
+          ktip: '기요미즈데라는 오르막이 있으니 유모차보다 아기띠가 편해요.'
+        },
+        {
+          title: '덴포잔 · 베이 에어리어', kid: true,
+          slots: [
+            { t: '오전', n: '가이유칸 수족관', d: '고래상어가 있는 세계 최대급 수조', tag: '수족관', kid: true },
+            { t: '오후', n: '덴포잔 대관람차 · 글라이더', d: '오사카 항구를 내려다보는 관람차', tag: '테마파크', kid: true },
+            { t: '저녁', n: '덴포잔 마켓플레이스', d: '항구 야경을 보며 저녁', tag: '식사' }
+          ],
+          ktip: '가이유칸은 오전 첫 입장이 가장 한적해요.'
+        },
+        {
+          title: '나라 사슴공원 & 동대사', kid: true,
+          slots: [
+            { t: '오전', n: '나라공원 사슴 먹이 체험', d: '시카센베를 들고 사슴과 산책', tag: '자연', kid: true },
+            { t: '오후', n: '도다이지 대불전', d: '거대한 대불을 올려다보기', tag: '사찰' },
+            { t: '저녁', n: '난바 복귀 · 자유 쇼핑', d: '난바로 돌아와 마지막 밤 쇼핑', tag: '쇼핑' }
+          ],
+          ktip: '사슴이 먹이를 쫓아올 수 있어요 — 아이가 들고 뛰지 않도록!'
+        }
+      ]
+    },
+    {
+      id: 'tokyo', name: '도쿄', emoji: '🗼',
+      flight: 38, hotel: 16, daily: 12,
+      localTip: '지하철 24·48시간 패스와 IC카드(스이카·PASMO)를 비교해 보세요. 디즈니·전망대 티켓은 날짜 지정 예약이 필수예요.',
+      klook: [
+        { n: '도쿄 타워 메인 전망대', d: '빨간 타워 위 도쿄 전망 · 오전이 한적', u: 'https://www.klook.com/ko/activity/4911-tokyo-tower-main-observatory-ticket-tokyo/?aid=' + KLOOK_AID },
+        { n: '시부야 스카이 전망대', d: '도쿄 타임랩스 뷰 · 날짜·시간 지정 예약', u: 'https://www.klook.com/ko/activity/70672-shibuya-sky-tokyo/?aid=' + KLOOK_AID, badge: '인기' },
+        { n: '도쿄 디즈니 1일 패스', d: '디즈니랜드·디즈니씨 날짜 지정 입장권', u: 'https://www.klook.com/ko/activity/695-tokyo-disney-resort-1-day-pass-tokyo/?aid=' + KLOOK_AID },
+        { n: '도쿄 전체 상품 검색', d: '클룩에서 도쿄 입장권·패스·투어 보기', q: '도쿄', s: true }
+      ],
+      arrival: {
+        title: '도착 · 도쿄 시내 적응',
+        slots: [
+          { t: '오전', n: '하네다·나리타 공항 도착', d: '모노레일·스카이라이너로 시내 이동', tag: '이동' },
+          { t: '오후', n: '호텔 체크인 · 도쿄역 주변 산책', d: '역 빌딩과 레트로 상점가 구경', tag: '거리' },
+          { t: '저녁', n: '이자카야 · 라멘', d: '골목 이자카야에서 첫 저녁', tag: '식사', kid: true }
+        ],
+        ktip: '공항에서 시내까지는 짐이 많으면 리무진 버스가 편해요.'
+      },
+      departure: {
+        title: '마지막 날 · 쇼핑 & 귀국',
+        slots: [
+          { t: '오전', n: '아사쿠사 or 긴자 기념품 쇼핑', d: '센베·과자·문구 쇼핑', tag: '쇼핑' },
+          { t: '오후', n: '공항 이동', d: '스카이라이너·모노레일로 여유 있게', tag: '이동' },
+          { t: '저녁', n: '출국(귀국)', d: '면세점·탑승 준비', tag: '출국' }
+        ]
+      },
+      dayTrip: {
+        title: '당일 핵심 압축 코스',
+        slots: [
+          { t: '오전', n: '아사쿠사 센소지', d: '큰 등불과 나카미세도리 간식 골목', tag: '사찰', kid: true },
+          { t: '오후', n: '도쿄 타워 · 긴자', d: '전망대와 긴자 쇼핑', tag: '전망', kid: true, k: 0 },
+          { t: '저녁', n: '시부야 스카이 야경 후 공항', d: '야경 보고 출발 3시간 전 공항으로', tag: '야경', k: 1 }
+        ]
+      },
+      days: [
+        {
+          title: '아사쿠사 & 스미다강', kid: true,
+          slots: [
+            { t: '오전', n: '센소지 · 나카미세도리', d: '큰 등불과 참배객, 간식 골목', tag: '사찰', kid: true },
+            { t: '오후', n: '도쿄 스카이트리 전망', d: '도쿄 최고층 전망대에서 시내 조망', tag: '전망', kid: true },
+            { t: '저녁', n: '스미다강 야경 산책', d: '아사쿠사 강가에서 소바 저녁', tag: '야경' }
+          ],
+          ktip: '나카미세도리는 오전 10시 전후가 비교적 한산해요.'
+        },
+        {
+          title: '도쿄 디즈니랜드', kid: true,
+          slots: [
+            { t: '오전', n: '디즈니랜드 입장', d: '앱으로 대기 시간을 보며 인기 어트랙션 먼저', tag: '테마파크', kid: true, k: 2 },
+            { t: '오후', n: '퍼레이드 · 캐릭터 그리팅', d: '낮 퍼레이드 자리 잡기', tag: '테마파크', kid: true },
+            { t: '저녁', n: '야간 퍼레이드 · 불꽃놀이', d: '밤 퍼레이드로 마무리', tag: '테마파크', kid: true }
+          ],
+          ktip: '디즈니는 날짜 지정 입장권 필수 — 개장 30분 전 도착을 추천해요.'
+        },
+        {
+          title: '시부야 · 하라주쿠 & 시부야 스카이', kid: true,
+          slots: [
+            { t: '오전', n: '메이지 신궁 · 하라주쿠 다케시타 거리', d: '숲 산책 후 팬케이크·크레페', tag: '거리', kid: true },
+            { t: '오후', n: '시부야 스카이 전망대', d: '해 질 녘 도쿄 타임랩스 뷰', tag: '전망', k: 1 },
+            { t: '저녁', n: '시부야 스크램블 교차로 & 이자카야', d: '사람 물결 구경 후 시부야 저녁', tag: '야경' }
+          ],
+          ktip: '시부야 스카이는 날짜·시간 지정 예약이 필요한 경우가 있어요 — 미리 확인!'
+        },
+        {
+          title: '우에노 · 아키하바라', kid: true,
+          slots: [
+            { t: '오전', n: '우에노 공원 · 국립과학박물관', d: '아이와 함께하기 좋은 체험형 박물관', tag: '박물관', kid: true },
+            { t: '오후', n: '아키하바라 전자·서브컬처 거리', d: '피규어·게임·전자제품 구경', tag: '쇼핑' },
+            { t: '저녁', n: '우에노 아메요코 식당가', d: '먹자골목에서 저녁', tag: '식사', kid: true }
+          ],
+          ktip: '국립과학박물관은 워크숍 예약이 따로 있어요.'
+        },
+        {
+          title: '도쿄 타워 & 오다이바', kid: true,
+          slots: [
+            { t: '오전', n: '도쿄 타워 메인 전망대', d: '빨간 타워 위에서 도쿄 조망', tag: '전망', kid: true, k: 0 },
+            { t: '오후', n: '오다이바 하버시티 · 조이폴리스', d: '쇼핑몰과 실내 놀이시설', tag: '쇼핑', kid: true },
+            { t: '저녁', n: '레인보우 브리지 야경', d: '오다이바 야경 산책', tag: '야경', kid: true }
+          ],
+          ktip: '도쿄 타워는 오전이 사진 찍기 가장 좋은 빛이에요.'
+        },
+        {
+          title: '가마쿠라 · 에노시마 당일치기', kid: true,
+          slots: [
+            { t: '오전', n: '가마쿠라 대불', d: '야외 좌불과 전통 골목 산책', tag: '사찰', kid: true },
+            { t: '오후', n: '에노시마 로프웨이 · 바다 동굴', d: '섬 위에서 바다와 후지산 조망', tag: '자연', kid: true },
+            { t: '저녁', n: '요코하마 or 도쿄 복귀 후 저녁', d: '해 질 녘 복귀해 마지막 저녁', tag: '식사' }
+          ],
+          ktip: '에노시마 로프웨이는 오후가 덜 붐벼요.'
+        }
+      ]
+    },
+    {
+      id: 'fukuoka', name: '후쿠오카', emoji: '🍜',
+      flight: 22, hotel: 11, daily: 9.5,
+      localTip: '시내는 지하철 1일권이 편하고, 다자이후·유후인은 니시테츠 패스로 묶으면 저렴해요.',
+      klook: [
+        { n: '후쿠오카 전체 상품 검색', d: '클룩에서 후쿠오카 입장권·투어 보기', q: '후쿠오카', s: true, badge: '검색' },
+        { n: '후쿠오카 교통 패스 검색', d: '지하철·버스 1일권, 교통 패스 찾기', q: '후쿠오카 교통 패스', s: true },
+        { n: '유후인 투어 검색', d: '온천 마을 당일치기·버스 투어', q: '유후인', s: true }
+      ],
+      arrival: {
+        title: '도착 · 하카타·텐진',
+        slots: [
+          { t: '오전', n: '후쿠오카 공항 도착', d: '시내까지 지하철로 5~15분, 접근성 최고', tag: '이동' },
+          { t: '오후', n: '하카타역 · 텐진 숙소 체크인', d: '백화점·상점가 구경', tag: '거리' },
+          { t: '저녁', n: '하카타 야타이 포장마차', d: '강가 포장마차에서 라멘·오뎅', tag: '식사', kid: true }
+        ],
+        ktip: '야타이는 아이와도 편하게 앉을 수 있는 가게를 골라요.'
+      },
+      departure: {
+        title: '마지막 날 · 시장 & 귀국',
+        slots: [
+          { t: '오전', n: '기온시장 · 멘타이코 쇼핑', d: '명란·과자·기념품 사기', tag: '쇼핑' },
+          { t: '오후', n: '공항 이동', d: '지하철로 10분 — 여유 있게 도착', tag: '이동' },
+          { t: '저녁', n: '출국(귀국)', d: '공항 라멘 한 그릇 후 탑승', tag: '출국' }
+        ]
+      },
+      dayTrip: {
+        title: '당일 핵심 압축 코스',
+        slots: [
+          { t: '오전', n: '구시다 신사 · 캐널시티', d: '참배 후 분수 쇼 구경', tag: '신사', kid: true },
+          { t: '오후', n: '다자이후 천만궁', d: '붉은 다리와 참배길 산책', tag: '신사', kid: true },
+          { t: '저녁', n: '하카타 야타이 후 공항', d: '라멘 한 그릇 후 공항으로', tag: '식사' }
+        ]
+      },
+      days: [
+        {
+          title: '하카타 시내 미식·쇼핑', kid: true,
+          slots: [
+            { t: '오전', n: '구시다 신사 · 하카타 성터', d: '참배 후 상점가 산책', tag: '신사', kid: true },
+            { t: '오후', n: '캐널시티 하카타', d: '분수 쇼와 실내 상점가·노포 먹자골목', tag: '쇼핑', kid: true },
+            { t: '저녁', n: '하카타 라멘 · 야타이', d: '돈코츠 라멘으로 첫 밤 마무리', tag: '식사', kid: true }
+          ],
+          ktip: '캐널시티 분수 쇼는 시간표를 확인해 두세요.'
+        },
+        {
+          title: '다자이후 당일치기', kid: true,
+          slots: [
+            { t: '오전', n: '다자이후 천만궁', d: '참배길과 붉은 다리 산책', tag: '신사', kid: true },
+            { t: '오후', n: '규슈 국립박물관', d: '체험·전시가 알찬 국립 박물관', tag: '박물관', kid: true },
+            { t: '저녁', n: '다자이후 상점가 · 우메가에모치', d: '간식·기념품 쇼핑 후 복귀', tag: '쇼핑', kid: true }
+          ],
+          ktip: '다자이후역 앞 관광 안내소에서 버스 패스를 확인하세요.'
+        },
+        {
+          title: '유후인 온천 마을', kid: false,
+          slots: [
+            { t: '오전', n: '유후인 긴린코 호수', d: '호수 위 토리이와 유카타 산책', tag: '자연' },
+            { t: '오후', n: '유후인 카페 · 온천 족욕', d: '카페 거리와 무료 발 담그기', tag: '카페', kid: true },
+            { t: '저녁', n: '유후인 로컬 정식 or 하카타 복귀', d: '산채 정식·료칸 저녁 후 복귀', tag: '식사' }
+          ],
+          ktip: '긴린코 호수 오전 일찍 가면 한적해요.'
+        },
+        {
+          title: '오호리 공원 · 모모치 해변', kid: true,
+          slots: [
+            { t: '오전', n: '오호리 공원 보트', d: '호수 보트와 느티나무 산책', tag: '공원', kid: true },
+            { t: '오후', n: '모모치 해변 · 후쿠오카 타워', d: '해변 놀이와 전망대', tag: '해변', kid: true },
+            { t: '저녁', n: '텐진 미식 · 모츠나베', d: '텐진에서 모츠나베 저녁', tag: '식사' }
+          ],
+          ktip: '오호리 보트는 오전이 줄이 짧아요.'
+        },
+        {
+          title: '아이노시마 고양이 섬', kid: true,
+          slots: [
+            { t: '오전', n: '보트로 아이노시마 입도', d: '20분 페리로 고양이 천국의 섬', tag: '섬', kid: true },
+            { t: '오후', n: '섬 산책 · 해변', d: '고양이와 산책하고 작은 해변에서 쉬기', tag: '자연', kid: true },
+            { t: '저녁', n: '텐진 복귀 · 자유 쇼핑', d: '텐진으로 돌아와 자유 저녁', tag: '쇼핑' }
+          ],
+          ktip: '섬에 상점이 거의 없어요 — 물·간식은 미리 챙기세요.'
+        },
+        {
+          title: '마리노아 시티 & 자유일', kid: true,
+          slots: [
+            { t: '오전', n: '마리노아 시티 아웃렛몰', d: '바다 보며 아웃렛 쇼핑', tag: '쇼핑', kid: true },
+            { t: '오후', n: '텐진 쇼핑 · 카페', d: '백화점·로프트·로컬 카페', tag: '쇼핑' },
+            { t: '저녁', n: '미즈타키 쇠고기 or 해산물', d: '마지막 밤 저녁은 후쿠오카 미식으로', tag: '식사' }
+          ],
+          ktip: '마리노아 시티는 주말 오후가 붐벼요.'
+        }
+      ]
+    },
+    {
+      id: 'danang', name: '다낭', emoji: '🏖️',
+      flight: 48, hotel: 8, daily: 6.5,
+      localTip: '바나힐·호이안 투어는 클룩에서 픽업 포함으로 미리 예약하면 차량 바가지를 피할 수 있어요.',
+      klook: [
+        { n: '다낭 전체 상품 검색', d: '클룩에서 다낭 입장권·투어·픽업 보기', q: '다낭', s: true, badge: '검색' },
+        { n: '다낭 바나힐 투어 검색', d: '케이블카·골든브릿지 입장권과 픽업', q: '다낭 바나힐', s: true },
+        { n: '호이안 투어 검색', d: '바구니배·등불 야경 당일 투어', q: '호이안', s: true }
+      ],
+      arrival: {
+        title: '도착 · 미케비치',
+        slots: [
+          { t: '오전', n: '다낭 공항 도착 · 그랩 이동', d: '공항에서 미케비치까지 15~20분', tag: '이동' },
+          { t: '오후', n: '미케비치 숙소 체크인 · 해변 산책', d: '긴 백사장과 카페 거리 구경', tag: '해변', kid: true },
+          { t: '저녁', n: '미케비치 해산물 식당', d: '새우·조개 구이로 첫 저녁', tag: '식사', kid: true }
+        ],
+        ktip: '해변 산책은 오후 5시 이후가 시원해요.'
+      },
+      departure: {
+        title: '마지막 날 · 쇼핑 & 귀국',
+        slots: [
+          { t: '오전', n: '한시장 · 베트남 커피 쇼핑', d: '커피·라탄 소품·기념품', tag: '쇼핑' },
+          { t: '오후', n: '공항 이동', d: '출발 2시간 30분 전 공항 도착', tag: '이동' },
+          { t: '저녁', n: '출국(귀국)', d: '남은 동은 공항에서 정리', tag: '출국' }
+        ]
+      },
+      dayTrip: {
+        title: '당일 핵심 압축 코스',
+        slots: [
+          { t: '오전', n: '바나힐 케이블카', d: '산 위 테마파크로 올라가기', tag: '테마파크', kid: true, k: 1 },
+          { t: '오후', n: '미케비치 · 해산물', d: '백사장 산책과 해산물 점심', tag: '해변', kid: true },
+          { t: '저녁', n: '한시장 야시장 후 공항', d: '야시장 구경 후 공항으로', tag: '시장' }
+        ]
+      },
+      days: [
+        {
+          title: '바나힐 케이블카 & 골든브릿지', kid: true,
+          slots: [
+            { t: '오전', n: '바나힐 케이블카', d: '산 위 테마파크로 올라가는 세계 최장급 케이블카', tag: '테마파크', kid: true, k: 1 },
+            { t: '오후', n: '골든브릿지 · 프렌치빌리지', d: '거대한 손 위 다리와 놀이공원', tag: '테마파크', kid: true },
+            { t: '저녁', n: '시내 복귀 · 반미·분짜', d: '다낭 로컬 국수로 저녁', tag: '식사' }
+          ],
+          ktip: '바나힐은 오전 일찍 출발해야 케이블카 줄을 줄여요.'
+        },
+        {
+          title: '미케비치 & 오행산', kid: true,
+          slots: [
+            { t: '오전', n: '미케비치 물놀이 · 서핑', d: '파도가 잔잔한 아침 해변이 가족에게 좋아요', tag: '해변', kid: true },
+            { t: '오후', n: '오행산(마블마운틴)', d: '동굴 사원과 전망대 — 계단이 꽤 있어요', tag: '자연' },
+            { t: '저녁', n: '미케 해산물 저녁', d: '해변 근처 해산물 포차', tag: '식사', kid: true }
+          ],
+          ktip: '오행산은 정오가 더우니 물·모자를 꼭 챙기세요.'
+        },
+        {
+          title: '호이안 구시가 당일치기', kid: true,
+          slots: [
+            { t: '오전', n: '호이안 구시가 · 일본교', d: '노란 벽 골목과 옛 상가 산책', tag: '거리', kid: true },
+            { t: '오후', n: '바구니배 · 코코넛 마을', d: '코코넛 배와 낚시 체험', tag: '체험', kid: true, k: 2 },
+            { t: '저녁', n: '호이안 등불 야시장', d: '강변 등불과 길거리 음식', tag: '야경', kid: true }
+          ],
+          ktip: '호이안은 오후 4시 이후가 그늘지고 사진이 예뻐요.'
+        },
+        {
+          title: '한강 & 다낭 시내', kid: true,
+          slots: [
+            { t: '오전', n: '다낭 대성당 · 한시장', d: '분홍빛 성당과 재래시장 구경', tag: '시장', kid: true },
+            { t: '오후', n: '한강 용다리 · 송한 다리', d: '강변 산책과 카페', tag: '거리' },
+            { t: '저녁', n: '한강 크루즈 or 야시장', d: '주말 밤 용다리 불뿜기 구경', tag: '야경' }
+          ],
+          ktip: '한시장은 흥정이 필수 — 가격을 두세 곳 비교해 보세요.'
+        },
+        {
+          title: '미케비치 카페 & 스파', kid: true,
+          slots: [
+            { t: '오전', n: '미케비치 카페 아침', d: '바다 보며 베트남 커피 한 잔', tag: '카페', kid: true },
+            { t: '오후', n: '현지 마사지 · 스파', d: '60~90분 코스로 여행 피로 풀기', tag: '휴식' },
+            { t: '저녁', n: '다낭 나이트마켓', d: '기념품·길거리 음식', tag: '시장', kid: true }
+          ],
+          ktip: '아이와 함께라면 스파 대신 해변 카페에서 시간을 보내세요.'
+        },
+        {
+          title: '후에 황궁 당일치기', kid: false,
+          slots: [
+            { t: '오전', n: '후에 황성(대내)', d: '베트남 마지막 왕조의 궁궐', tag: '역사' },
+            { t: '오후', n: '틴무 사원 · 후에 왕릉', d: '칠층탑과 강변 사원', tag: '사찰' },
+            { t: '저녁', n: '후에 강가 저녁 후 다낭 복귀', d: '드래곤보트·노을 후 복귀', tag: '식사' }
+          ],
+          ktip: '후에는 그늘이 적어요 — 오전 일찍 출발하세요.'
+        }
+      ]
+    },
+    {
+      id: 'taipei', name: '타이베이', emoji: '🧋',
+      flight: 28, hotel: 12, daily: 9,
+      localTip: 'MRT 1일권·이지카드로 이동하고, 지우펀·예류는 버스·기차 패스 조합이 저렴해요.',
+      klook: [
+        { n: '타이베이 101 전망대 검색', d: '클룩에서 101 입장권·전망대 티켓 보기', q: '타이베이 101', s: true, badge: '검색' },
+        { n: '예류 지질공원 검색', d: '여왕의 머리 바위 · 당일 투어 상품', q: '예류', s: true },
+        { n: '타이베이 전체 상품 검색', d: '클룩에서 타이베이 입장권·투어 보기', q: '타이베이', s: true }
+      ],
+      arrival: {
+        title: '도착 · 시먼·타이베이역',
+        slots: [
+          { t: '오전', n: '타오위안 공항 · 공항철도', d: '공항에서 타이베이역까지 35~50분', tag: '이동' },
+          { t: '오후', n: '타이베이역 · 시먼 숙소 체크인', d: '시먼딩 상점가 산책', tag: '거리' },
+          { t: '저녁', n: '닝샤 야시장', d: '타이베이 첫 야시장 먹방', tag: '야시장', kid: true }
+        ],
+        ktip: '야시장 음식은 소량씩 여러 곳에서 나눠 먹어요.'
+      },
+      departure: {
+        title: '마지막 날 · 디저트 & 귀국',
+        slots: [
+          { t: '오전', n: '펑리수 · 타이베이 기념품 쇼핑', d: '선물용 과자·디저트 사기', tag: '쇼핑' },
+          { t: '오후', n: '공항철도로 공항 이동', d: '출발 2시간 30분 전 도착', tag: '이동' },
+          { t: '저녁', n: '출국(귀국)', d: '남은 대만 달러는 공항에서 정리', tag: '출국' }
+        ]
+      },
+      dayTrip: {
+        title: '당일 핵심 압축 코스',
+        slots: [
+          { t: '오전', n: '중정기념당 · 용산사', d: '위병 교대식과 사찰 산책', tag: '역사', kid: true },
+          { t: '오후', n: '타이베이 101 · 신이', d: '전망대와 신이 쇼핑', tag: '전망', kid: true, k: 0 },
+          { t: '저녁', n: '닝샤 야시장 후 공항', d: '야시장 먹방 후 공항으로', tag: '야시장' }
+        ]
+      },
+      days: [
+        {
+          title: '타이베이 101 & 신이', kid: true,
+          slots: [
+            { t: '오전', n: '타이베이 101 전망대', d: '도시를 내려다보는 상징적 전망대', tag: '전망', kid: true, k: 0 },
+            { t: '오후', n: '신이 쇼핑 · 샹산 공원', d: '백화점·거리 공연·공원 산책', tag: '쇼핑', kid: true },
+            { t: '저녁', n: '스다 야시장', d: '대학가 야시장에서 저녁', tag: '야시장', kid: true }
+          ],
+          ktip: '101 전망대는 해 질 녘 시간대가 인기예요 — 미리 예약!'
+        },
+        {
+          title: '지우펀 · 스펀 당일치기', kid: true,
+          slots: [
+            { t: '오전', n: '스펀 하늘등 만들기', d: '소원을 적은 하늘등 날리기', tag: '체험', kid: true },
+            { t: '오후', n: '지우펀 찻집 골목', d: '산비탈 붉은 등 골목 산책', tag: '거리', kid: true },
+            { t: '저녁', n: '지우펀 홍등 야경', d: '해 질 녘 등불이 켜지는 순간', tag: '야경', kid: true }
+          ],
+          ktip: '지우펀은 오후 5시 이후에 등불이 켜져요.'
+        },
+        {
+          title: '중정기념당 · 용산 · 화시제', kid: true,
+          slots: [
+            { t: '오전', n: '중정기념당 위병 교대', d: '거대한 광장과 위병 교대식', tag: '역사', kid: true },
+            { t: '오후', n: '용산사 · 몽가 거리', d: '사찰 향 연기와 서브컬처 거리', tag: '거리', kid: true },
+            { t: '저녁', n: '화시제 야시장', d: '타이베이 대표 야시장 먹방', tag: '야시장', kid: true }
+          ],
+          ktip: '중정기념당 위병 교대는 정각에 열려요.'
+        },
+        {
+          title: '예류 지질공원 & 지룽', kid: true,
+          slots: [
+            { t: '오전', n: '예류 지질공원', d: '여왕의 머리 바위와 해안 지형', tag: '자연', kid: true, k: 1 },
+            { t: '오후', n: '지룽 항구 산책', d: '해항 도시 산책과 카페', tag: '거리' },
+            { t: '저녁', n: '지룽 먀오커우 야시장', d: '항구 도시 야시장에서 해산물', tag: '야시장', kid: true }
+          ],
+          ktip: '예류는 바람이 강해요 — 모자·겉옷 필수!'
+        },
+        {
+          title: '베이터우 온천 & 양명산', kid: true,
+          slots: [
+            { t: '오전', n: '베이터우 지열곡', d: '증기 나는 계곡 산책', tag: '자연', kid: true },
+            { t: '오후', n: '베이터우 온천 · 도서관', d: '대만식 온천과 나무 도서관', tag: '온천', kid: true },
+            { t: '저녁', n: '스린 야시장', d: '타이베이 대표 야시장', tag: '야시장', kid: true }
+          ],
+          ktip: '온천은 개인실도 있어요 — 아이와 편하게 이용 가능.'
+        },
+        {
+          title: '쑹산 · 융캉제 카페', kid: true,
+          slots: [
+            { t: '오전', n: '쑹산 문화창의원', d: '옛 담배공장이 된 전시·카페 공간', tag: '문화', kid: true },
+            { t: '오후', n: '융캉제 카페 거리', d: '대만식 찻집과 망고빙수', tag: '카페', kid: true },
+            { t: '저녁', n: '라오허제 야시장', d: '현지인과 관광객 모두 찾는 야시장', tag: '야시장', kid: true }
+          ],
+          ktip: '망고빙수는 두 사람이 나눠 먹기 좋아요.'
+        }
+      ]
+    },
+    {
+      id: 'bangkok', name: '방콕', emoji: '🛺',
+      flight: 50, hotel: 9, daily: 7.5,
+      localTip: 'BTS·MRT 패스와 강변 보트를 활용하면 택시비를 크게 줄일 수 있어요. 왕궁은 긴팔·긴바지 필수!',
+      klook: [
+        { n: '방콕 전체 상품 검색', d: '클룩에서 방콕 입장권·투어 보기', q: '방콕', s: true, badge: '검색' },
+        { n: '방콕 왕궁 입장권 검색', d: '왕궁·왓프라깨우 입장권 미리 예약', q: '방콕 왕궁', s: true },
+        { n: '짜오프라야 크루즈 검색', d: '강변 야경 디너 크루즈', q: '짜오프라야 크루즈', s: true }
+      ],
+      arrival: {
+        title: '도착 · 수쿰빗',
+        slots: [
+          { t: '오전', n: '수완나품 공항 도착 · 에어포트 레일', d: '공항철도로 마까산·파야타이 이동', tag: '이동' },
+          { t: '오후', n: '호텔 체크인 · 시내 산책', d: '수쿰빗 거리와 마트 구경', tag: '거리' },
+          { t: '저녁', n: '팟타이 · 망고밥', d: '첫 저녁은 태국 국민 음식으로', tag: '식사', kid: true }
+        ],
+        ktip: '초보자는 그랩 택시가 가격이 정해져 있어 편해요.'
+      },
+      departure: {
+        title: '마지막 날 · 쇼핑 & 귀국',
+        slots: [
+          { t: '오전', n: '빅C · 터미널21 기념품 쇼핑', d: '망고젤리·향·마사지 오일', tag: '쇼핑' },
+          { t: '오후', n: '공항 이동', d: '에어포트 레일·공항택시로 여유 있게', tag: '이동' },
+          { t: '저녁', n: '출국(귀국)', d: '남은 바트는 공항에서 정리', tag: '출국' }
+        ]
+      },
+      dayTrip: {
+        title: '당일 핵심 압축 코스',
+        slots: [
+          { t: '오전', n: '왕궁 · 왓포', d: '에메랄드 불상과 와불', tag: '사찰' },
+          { t: '오후', n: '왓아룬 · 아이콘시암', d: '새벽사원과 강변 쇼핑몰', tag: '사찰', kid: true },
+          { t: '저녁', n: '짜오프라야 야경 후 공항', d: '강변 야경 보고 공항으로', tag: '야경' }
+        ]
+      },
+      days: [
+        {
+          title: '왕궁 · 왓포 · 짜오프라야', kid: false,
+          slots: [
+            { t: '오전', n: '방콕 왕궁 · 왓프라깨우', d: '에메랄드 불상이 있는 태국 왕실 사원', tag: '사찰' },
+            { t: '오후', n: '왓포 · 태국 전통 마사지', d: '거대 와불과 와트포 마사지학교', tag: '휴식' },
+            { t: '저녁', n: '짜오프라야 디너 크루즈', d: '강변 사원 야경을 보며 저녁', tag: '야경', kid: true }
+          ],
+          ktip: '왕궁은 늦게 가면 더워요 — 오전 8시 30분 입장 추천!'
+        },
+        {
+          title: '왓아룬 · 아이콘시암', kid: true,
+          slots: [
+            { t: '오전', n: '왓아룬(새벽사원)', d: '짜오프라야강 건너 사원과 탑', tag: '사찰', kid: true },
+            { t: '오후', n: '아이콘시암 · 씨라이프', d: '실내 수족관과 쇼핑몰', tag: '수족관', kid: true },
+            { t: '저녁', n: '아이콘시암 분수쇼 · 저녁', d: '강변 분수쇼와 푸드코트', tag: '야경', kid: true }
+          ],
+          ktip: '아이콘시암은 셔틀 보트로 무료 이동할 수 있어요.'
+        },
+        {
+          title: '짜뚜짝 주말시장', kid: true,
+          slots: [
+            { t: '오전', n: '짜뚜짝 주말시장', d: '주말에만 열리는 대형 마켓 — 잡화·수공예', tag: '시장', kid: true },
+            { t: '오후', n: '채투차크 공원 · 커피', d: '공원 산책과 태국식 디저트', tag: '공원', kid: true },
+            { t: '저녁', n: '아속 · 터미널21', d: '테마 푸드코트에서 저녁', tag: '쇼핑', kid: true }
+          ],
+          ktip: '짜뚜짝은 오전 일찍 가야 시원하고 덜 붐벼요.'
+        },
+        {
+          title: '담넌사두악 · 매콜롱 수상시장', kid: true,
+          slots: [
+            { t: '오전', n: '담넌사두악 수상시장', d: '배 위에서 파는 과일·국수', tag: '시장', kid: true },
+            { t: '오후', n: '매콜롱 철도시장', d: '기차가 스치는 시장 구경', tag: '시장', kid: true },
+            { t: '저녁', n: '시내 복귀 · 타이 마사지', d: '전통 마사지로 여행 피로 풀기', tag: '휴식' }
+          ],
+          ktip: '수상시장은 오전 10시 전이 제일 활기쳐요.'
+        },
+        {
+          title: '사파리 월드', kid: true,
+          slots: [
+            { t: '오전', n: '사파리 월드 동물원', d: '기린·코끼리 먹이 주기 체험', tag: '동물원', kid: true },
+            { t: '오후', n: '사파리 월드 놀이공원', d: '놀이기구와 쇼', tag: '테마파크', kid: true },
+            { t: '저녁', n: '방콕 시내 복귀 · 저녁', d: '시내로 돌아와 태국 요리', tag: '식사' }
+          ],
+          ktip: '사파리 월드는 오전 일찍 가야 동물들이 활발해요.'
+        },
+        {
+          title: '룸피니 · 시암 쇼핑', kid: true,
+          slots: [
+            { t: '오전', n: '룸피니 공원', d: '도심 속 호수 공원 산책', tag: '공원', kid: true },
+            { t: '오후', n: '시암 파라곤 · 마하나콘', d: '대형 쇼핑몰·실내 수족관', tag: '쇼핑', kid: true },
+            { t: '저녁', n: '차이나타운(야오와랏)', d: '길거리 음식과 네온 골목', tag: '야시장', kid: true }
+          ],
+          ktip: '차이나타운은 사람이 많아요 — 아이 손을 잡고 다니세요.'
+        }
+      ]
+    },
+    {
+      id: 'jeju', name: '제주', emoji: '🍊',
+      flight: 14, hotel: 12, daily: 9,
+      localTip: '렌터카 비용은 하루 6~10만 원대 — 인원이 적으면 버스·택시 조합도 비교해 보세요.',
+      klook: [
+        { n: '제주 전체 상품 검색', d: '클룩에서 제주 입장권·투어 보기', q: '제주', s: true, badge: '검색' },
+        { n: '제주 렌터카 검색', d: '공항 픽업 렌터카·렌트 상품', q: '제주 렌터카', s: true },
+        { n: '제주 투어 검색', d: '동부·서부 당일 투어 찾기', q: '제주 투어', s: true }
+      ],
+      arrival: {
+        title: '도착 · 제주시',
+        slots: [
+          { t: '오전', n: '제주공항 도착 · 렌터카 픽업', d: '공항에서 렌터카 인수 후 출발', tag: '이동' },
+          { t: '오후', n: '용두암 · 해안 산책', d: '공항 근처 바닷가로 여행 기분 내기', tag: '자연', kid: true },
+          { t: '저녁', n: '흑돼지 · 고기국수', d: '제주시 흑돼지 거리에서 첫 저녁', tag: '식사', kid: true }
+        ],
+        ktip: '렌터카 카시트와 보험 옵션은 예약 전에 확인하세요.'
+      },
+      departure: {
+        title: '마지막 날 · 기념품 & 귀국',
+        slots: [
+          { t: '오전', n: '동문시장 · 감귤 기념품', d: '감귤·초콜릿·생강차 쇼핑', tag: '쇼핑' },
+          { t: '오후', n: '공항 이동 · 렌터카 반납', d: '주유 후 반납 — 여유 있게', tag: '이동' },
+          { t: '저녁', n: '귀가', d: '탑승 수속 후 귀가', tag: '귀가' }
+        ]
+      },
+      dayTrip: {
+        title: '당일 핵심 압축 코스',
+        slots: [
+          { t: '오전', n: '성산일출봉', d: '분화구 위로 펼쳐진 바다 전망', tag: '자연', kid: true },
+          { t: '오후', n: '협재 해변 · 한림공원', d: '에메랄드 빛 바다와 식물원', tag: '해변', kid: true },
+          { t: '저녁', n: '동문시장 · 흑돼지 후 공항', d: '시장 구경 후 공항으로', tag: '식사' }
+        ]
+      },
+      days: [
+        {
+          title: '동부 — 성산일출봉 · 우도', kid: true,
+          slots: [
+            { t: '오전', n: '성산일출봉', d: '분화구 위로 펼쳐진 바다 전망', tag: '자연', kid: true },
+            { t: '오후', n: '우도 섬 투어', d: '땅콩 아이스크림과 해변 산책', tag: '섬', kid: true },
+            { t: '저녁', n: '성산 해산물 · 고기국수', d: '항구 근처 식당에서 저녁', tag: '식사', kid: true }
+          ],
+          ktip: '우도 배는 바람에 따라 운항이 취소될 수 있어요 — 아침에 확인!'
+        },
+        {
+          title: '서부 — 한림 · 협재 · 애월', kid: true,
+          slots: [
+            { t: '오전', n: '협재 해변 · 한림공원', d: '에메랄드 빛 바다와 식물원', tag: '해변', kid: true },
+            { t: '오후', n: '애월 해안 카페 거리', d: '바다 보며 커피·디저트', tag: '카페', kid: true },
+            { t: '저녁', n: '애월 로컬 흑돼지', d: '바다 근처에서 숯불 흑돼지', tag: '식사', kid: true }
+          ],
+          ktip: '협재 해변은 오전이 물빛이 가장 예뻐요.'
+        },
+        {
+          title: '중문 — 폭포 · 해변 · 식물원', kid: true,
+          slots: [
+            { t: '오전', n: '천제연 폭포', d: '계곡 사이 두 개의 폭포 산책', tag: '자연', kid: true },
+            { t: '오후', n: '여미지 식물원', d: '실내 정원과 야외 정원', tag: '식물원', kid: true },
+            { t: '저녁', n: '중문 해변 산책 · 저녁', d: '해변 노을 후 식당에서 저녁', tag: '식사' }
+          ],
+          ktip: '천제연 폭포는 계단이 있어요 — 편한 신발을 챙기세요.'
+        },
+        {
+          title: '중산간 — 사려니숲길 · 9.81 파크', kid: true,
+          slots: [
+            { t: '오전', n: '사려니숲길', d: '삼나무 숲길을 천천히 걷기', tag: '자연', kid: true },
+            { t: '오후', n: '9.81 파크 레이싱', d: '전기 카트 레이싱과 전망대', tag: '액티비티', kid: true },
+            { t: '저녁', n: '제주시 흑돼지 거리', d: '제주시로 돌아와 저녁', tag: '식사' }
+          ],
+          ktip: '9.81 파크는 키 제한이 있으니 어린이는 동승 카트를 확인하세요.'
+        },
+        {
+          title: '제주시 — 시내 · 오름', kid: true,
+          slots: [
+            { t: '오전', n: '사라봉 · 별도봉 산책', d: '시내 가까운 오름에서 바다 조망', tag: '자연', kid: true },
+            { t: '오후', n: '국립제주박물관', d: '제주 역사·해녀 문화 전시', tag: '박물관', kid: true },
+            { t: '저녁', n: '동문시장 야식', d: '순대·만두·해산물 야식', tag: '시장', kid: true }
+          ],
+          ktip: '박물관은 월요일 휴관일 수 있어요.'
+        },
+        {
+          title: '표선 — 제주민속촌 · 해변', kid: true,
+          slots: [
+            { t: '오전', n: '제주민속촌', d: '옛 제주 마을과 전통 체험', tag: '체험', kid: true },
+            { t: '오후', n: '표선 해비치 해변', d: '넓은 백사장에서 물놀이', tag: '해변', kid: true },
+            { t: '저녁', n: '표선 로컬 식당', d: '고기국수·해물 라면으로 저녁', tag: '식사' }
+          ],
+          ktip: '민속촌은 그늘이 적어요 — 모자와 물을 챙기세요.'
+        }
+      ]
+    }
+  ];
+
+  var PRESET_MAP = {};
+  PRESETS.forEach(function (p) { PRESET_MAP[p.id] = p; });
+
+  function guessZone(name) {
+    var n = (name || '').replace(/\s+/g, '').toLowerCase();
+    if (!n) return 'world';
+    var rules = [
+      ['kr', /(제주|부산|서울|강원|경주|여수|속초|양양|통영|전주|인천|대구|포항|울산|광주|춘천|강릉|거제|남해|태안|가평|수원|담양|보성|순천)/],
+      ['jp', /(도쿄|오사카|교토|후쿠오카|삿포로|오키나와|나고야|나라|고베|요코하마|가나자와|하카타|오타루|니세코|시즈오카|히로시마|마쓰야마|벳푸|유후인|구마모토|가고시마|센다이|다카마쓰|도야마|가마쿠라|하코네|후지|나가사키|오카야마|마쓰에)/],
+      ['sea', /(다낭|하노이|호치민|세부|보라카이|발리|방콕|치앙마이|푸켓|싱가포르|쿠알라룸푸르|비엔티안|루앙프라방|코타키나발루|나트랑|푸꾸옥|달랏|파타야|페낭|조호바루|보홀|엘니도)/],
+      ['cn', /(타이베이|가오슝|홍콩|마카오|상하이|베이징|칭다오|샤먼|항저우|청두|시안|선전|광저우|타이중|화롄)/],
+      ['long', /(파리|런던|로마|밀라노|바르셀로나|마드리드|뉴욕|로스앤젤레스|샌프란시스코|시카고|하와이|호놀룰루|시드니|멜버른|두바이|이스탄불|프라하|비엔나|취리히|인터라켄|암스테르담|베를린|뮌헨|토론토|밴쿠버|괌|사이판|프랑스|영국|독일|이탈리아|스페인|미국|호주|뉴질랜드|스위스)/]
+    ];
+    for (var i = 0; i < rules.length; i++) {
+      if (rules[i][1].test(n)) return rules[i][0];
+    }
+    return 'world';
+  }
+
+  function customDest(city) {
+    var z = ZONES[guessZone(city)];
+    var c = city || '여행지';
+    var q = city || '해외 여행';
+    return {
+      id: 'custom', emoji: '🧭', name: city || '기타 여행지',
+      flight: z.flight, hotel: z.hotel, daily: z.daily, localTip: z.tip,
+      klook: [
+        { n: c + ' 인기 상품 검색', d: '클룩에서 ' + c + ' 입장권·투어 전체 보기', q: q, s: true, badge: '검색' },
+        { n: c + ' 투어 검색', d: '당일치기·가이드 투어 찾아보기', q: q + ' 투어', s: true },
+        { n: c + ' 입장권·패스 검색', d: '교통 패스·명소 입장권 찾아보기', q: q + ' 입장권', s: true }
+      ],
+      arrival: {
+        title: '도착 · 숙소 주변 적응',
+        slots: [
+          { t: '오전', n: c + ' 도착', d: z.arrive + ' — 공항·역에서 숙소로 가는 가장 빠른 수단을 미리 정해 두세요', tag: '이동' },
+          { t: '오후', n: '숙소 체크인 · 주변 산책', d: '숙소 근처 역·마트·편의점 위치를 먼저 확인', tag: '거리' },
+          { t: '저녁', n: '첫 저녁 — 동네 로컬 식당', d: '관광지에서 한 블록 벗어난 현지인 식당 찾기', tag: '식사', kid: true }
+        ],
+        ktip: '첫날은 욕심내지 말고 숙소 주변 지리부터 익혀 두면 여행 내내 편해요.'
+      },
+      departure: {
+        title: '마지막 날 · 기념품 & ' + z.depart,
+        slots: [
+          { t: '오전', n: c + ' 기념품 쇼핑', d: '현지 간식·잡화를 마지막으로 챙기기', tag: '쇼핑' },
+          { t: '오후', n: '공항·역으로 이동', d: '출발 2시간 30분 전 도착을 목표로 여유 있게', tag: '이동' },
+          { t: '저녁', n: z.depart, d: '탑승 수속 후 이동', tag: z.depart }
+        ]
+      },
+      dayTrip: {
+        title: '당일 핵심 압축 코스',
+        slots: [
+          { t: '오전', n: c + ' 대표 명소', d: '가장 상징적인 랜드마크부터 먼저', tag: '명소', kid: true },
+          { t: '오후', n: c + ' 시장 · 미식 거리', d: '대표 음식 2~3가지를 나눠 먹기', tag: '시장', kid: true },
+          { t: '저녁', n: '카페 · 야경 후 귀가', d: '해 질 녘 전망 포인트에서 사진 한 장', tag: '야경' }
+        ]
+      },
+      days: [
+        {
+          title: '대표 명소 — 랜드마크 & 전망대', kid: true,
+          slots: [
+            { t: '오전', n: c + ' 대표 랜드마크', d: '가장 먼저 가야 할 상징 명소 — 입장권은 전날까지 온라인 예약', tag: '명소', kid: true },
+            { t: '오후', n: '전망대 · 스카이라인', d: '도시를 한눈에 보는 전망 포인트', tag: '전망', kid: true },
+            { t: '저녁', n: '야경 명소 · 시내 저녁', d: '해 질 녘 맞춰 이동해 낮과 밤을 한 번에', tag: '야경' }
+          ],
+          ktip: '인기 명소 입장권은 클룩에서 날짜 지정으로 미리 예약하면 대기열을 줄일 수 있어요.'
+        },
+        {
+          title: '시장 & 로컬 미식', kid: true,
+          slots: [
+            { t: '오전', n: c + ' 재래시장', d: '아침 시장에서 현지 과일·간식 구경', tag: '시장', kid: true },
+            { t: '오후', n: '미식 골목 — 대표 음식', d: '현지 대표 메뉴 2~3가지를 조금씩', tag: '미식', kid: true },
+            { t: '저녁', n: '야시장 · 포장마차', d: '저녁에는 야시장에서 길거리 음식', tag: '야시장', kid: true }
+          ],
+          ktip: '야시장 음식은 소량씩 여러 곳에서 나눠 먹는 게 즐겁고 저렴해요.'
+        },
+        {
+          title: '박물관 · 미술관 & 카페 거리', kid: true,
+          slots: [
+            { t: '오전', n: c + ' 국립·시립 박물관', d: '도시의 역사와 문화를 한 번에 이해하기', tag: '박물관', kid: true },
+            { t: '오후', n: '미술관 · 역사 유적', d: '비 오는 날에도 좋은 실내 코스', tag: '문화' },
+            { t: '저녁', n: '카페 거리 · 디저트', d: '하루의 피로를 카페에서 풀기', tag: '카페', kid: true }
+          ],
+          ktip: '박물관은 휴관일을 먼저 확인하세요 — 월요일 휴관이 흔해요.'
+        },
+        {
+          title: '근교 자연 — 공원 · 해변 · 산', kid: true,
+          slots: [
+            { t: '오전', n: '근교 당일치기 명소', d: '차나 기차로 1시간 안쪽의 자연 명소', tag: '자연', kid: true },
+            { t: '오후', n: '자연 산책 · 전망', d: '편한 신발로 천천히 걷기', tag: '산책', kid: true },
+            { t: '저녁', n: '근교 로컬 식당', d: '돌아오는 길에 동네 식당에서 저녁', tag: '식사' }
+          ],
+          ktip: '근교 이동은 왕복 교통편 시간을 먼저 확인하고 무리 없는 일정으로 잡으세요.'
+        },
+        {
+          title: '테마파크 · 액티비티', kid: true,
+          slots: [
+            { t: '오전', n: c + ' 테마파크 or 수족관', d: '아이와 함께라면 실내 수족관·동물원도 좋아요', tag: '테마파크', kid: true },
+            { t: '오후', n: '놀이기구 · 체험', d: '오후에는 대표 어트랙션·체험 프로그램', tag: '액티비티', kid: true },
+            { t: '저녁', n: '기념품 쇼핑 · 저녁', d: '굿즈와 기념품을 챙기고 저녁 식사', tag: '쇼핑' }
+          ],
+          ktip: '테마파크 입장권은 날짜 지정 온라인 예약이 보통 더 저렴해요.'
+        },
+        {
+          title: '자유일 — 쇼핑 & 스파', kid: true,
+          slots: [
+            { t: '오전', n: '기념품 쇼핑 · 백화점', d: '선물용 간식·잡화를 한 번에 정리', tag: '쇼핑', kid: true },
+            { t: '오후', n: '스파 · 온천 or 카페', d: '여행 피로를 풀며 여유 있게', tag: '휴식' },
+            { t: '저녁', n: '마지막 밤 시내 산책', d: '좋아했던 동네를 다시 천천히 걸어보기', tag: '산책', kid: true }
+          ],
+          ktip: '마지막 날 전날에는 선물 리스트를 정해 두면 쇼핑 시간이 절약돼요.'
+        }
+      ]
+    };
+  }
+
+  var REGION = { okinawa: '일본', osaka: '일본', tokyo: '일본', fukuoka: '일본', danang: '베트남', taipei: '대만', bangkok: '태국', jeju: '국내' };
+  var PRESET_ZONES = { okinawa: 'jp', osaka: 'jp', tokyo: 'jp', fukuoka: 'jp', danang: 'sea', taipei: 'cn', bangkok: 'sea', jeju: 'kr' };
+  var WD = '일월화수목금토';
+  var CK_KEY = 'vforge-trip-checklist-v1';
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function defaultStart() { var d = new Date(); d.setDate(d.getDate() + 14); return ymd(d); }
+  function parseYmd(s) {
+    if (!s) return null;
+    var p = String(s).split('-');
+    if (p.length !== 3) return null;
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+  function fmtDate(d) { return (d.getMonth() + 1) + '/' + d.getDate() + '(' + WD.charAt(d.getDay()) + ')'; }
+  function fmtDateLong(d) { return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD.charAt(d.getDay()) + ')'; }
+
+  function loadChecks() {
+    try {
+      var raw = window.localStorage.getItem(CK_KEY);
+      if (!raw) return {};
+      var o = JSON.parse(raw);
+      return (o && typeof o === 'object') ? o : {};
+    } catch (e) { return {}; }
+  }
+  function saveChecks() {
+    try { window.localStorage.setItem(CK_KEY, JSON.stringify(state.checks)); } catch (e) {}
+  }
+
+  var state = {
+    dest: 'okinawa', customCity: '', adults: 2, children: 0, nights: 2, budget: 150,
+    style: 'balance', mode: 'include', startDate: defaultStart(), tab: 'budget', checks: loadChecks()
+  };
+
+  var el = {
+    chips: document.getElementById('vtp-dest-chips'),
+    customWrap: document.getElementById('vtp-custom-wrap'),
+    city: document.getElementById('vtp-city'),
+    adults: document.getElementById('vtp-adults'),
+    adultsMinus: document.getElementById('vtp-adults-minus'),
+    adultsPlus: document.getElementById('vtp-adults-plus'),
+    children: document.getElementById('vtp-children'),
+    childrenMinus: document.getElementById('vtp-children-minus'),
+    childrenPlus: document.getElementById('vtp-children-plus'),
+    nights: document.getElementById('vtp-nights'),
+    nightsOut: document.getElementById('vtp-nights-out'),
+    date: document.getElementById('vtp-start'),
+    dateClear: document.getElementById('vtp-start-clear'),
+    dateHint: document.getElementById('vtp-date-hint'),
+    budget: document.getElementById('vtp-budget'),
+    budgetRange: document.getElementById('vtp-budget-range'),
+    budgetWon: document.getElementById('vtp-budget-won'),
+    styles: document.getElementById('vtp-styles'),
+    modes: document.getElementById('vtp-modes'),
+    modeDesc: document.getElementById('vtp-mode-desc'),
+    results: document.getElementById('vtp-results'),
+    toast: document.getElementById('vtp-toast'),
+    printBtn: document.getElementById('vtp-print-btn'),
+    copyWide: document.getElementById('vtp-copy-wide')
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtWon(n) {
+    var v = Math.round(Math.abs(n));
+    return ((n < 0) ? '-' : '') + String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원';
+  }
+  function signed(n) {
+    var v = Math.round(n);
+    return (v > 0 ? '+' : (v < 0 ? '-' : '')) + fmtWon(Math.abs(v));
+  }
+  function round1000(n) { return Math.round(n / 1000) * 1000; }
+
+  function buildChips() {
+    var html = '';
+    PRESETS.forEach(function (p) {
+      html += '<button type="button" class="vtp-chip" data-dest="' + p.id + '" aria-pressed="false"><b>' + esc(p.name) + '</b><small>' + esc(REGION[p.id] || '해외') + '</small></button>';
+    });
+    html += '<button type="button" class="vtp-chip" data-dest="custom" aria-pressed="false"><b>기타 여행지</b><small>직접 입력</small></button>';
+    el.chips.innerHTML = html;
+  }
+
+  function buildCourse(dest, kids, start) {
+    var D = state.nights + 1;
+    var list = [];
+    function pack(no, d) {
+      var slots = d.slots.map(function (s) {
+        var ticket = null;
+        if (typeof s.k === 'number' && dest.klook && dest.klook[s.k]) {
+          var kk = dest.klook[s.k];
+          ticket = { label: kk.n, url: klookUrl(kk) };
+        }
+        return { t: s.t, n: s.n, d: s.d, tag: s.tag || '', kid: kids && !!s.kid, ticket: ticket };
+      });
+      return {
+        no: no, label: 'Day ' + no, dateLabel: start ? fmtDate(addDays(start, no - 1)) : '',
+        title: d.title, kidDay: kids && !!d.kid, slots: slots, ktip: d.ktip || ''
+      };
+    }
+    if (D === 1) {
+      list.push(pack(1, dest.dayTrip || dest.days[0]));
+      return list;
+    }
+    list.push(pack(1, dest.arrival));
+    var F = D - 2;
+    var pool = dest.days.map(function (d, i) { return { d: d, i: i }; });
+    if (kids) {
+      pool.sort(function (a, b) { return ((b.d.kid ? 1 : 0) - (a.d.kid ? 1 : 0)) || (a.i - b.i); });
+    }
+    for (var i = 0; i < F; i++) {
+      var item = pool[i % pool.length];
+      list.push(pack(2 + i, item.d));
+    }
+    list.push(pack(D, dest.departure));
+    return list;
+  }
+
+  function buildModel() {
+    var city = (state.customCity || '').trim();
+    var dest = state.dest === 'custom' ? customDest(city) : PRESET_MAP[state.dest];
+    var adults = state.adults, children = state.children, kids = children > 0;
+    var days = state.nights + 1;
+    var people = adults + children;
+    var budgetMan = Math.max(10, Math.round(state.budget));
+    var budgetWon = budgetMan * 10000;
+    var style = STYLES[state.style];
+    var hasLodge = state.mode === 'include';
+    var mix = MIX[state.style][hasLodge ? 'include' : 'local'];
+
+    var order = hasLodge ? ['lodge', 'ticket', 'transport', 'food', 'reserve'] : ['ticket', 'transport', 'food', 'reserve'];
+    var amounts = {}, used = 0;
+    order.forEach(function (k) {
+      if (k === 'reserve') return;
+      amounts[k] = round1000(budgetWon * mix[k] / 100);
+      used += amounts[k];
+    });
+    amounts.reserve = Math.max(0, budgetWon - used);
+
+    var allocRows = order.map(function (k) {
+      var meta = ALLOC[k];
+      var label = (k === 'transport' && !hasLodge) ? '현지 교통' : meta.label;
+      var note = k === 'transport' ? (hasLodge ? meta.noteInc : meta.noteLocal) : meta.note;
+      return { key: k, label: label, note: note, color: meta.color, pct: mix[k], amount: amounts[k] };
+    });
+
+    var personUnits = Math.max(0.7, adults + children * 0.7);
+    var foodPerDay = round1000(amounts.food * 0.7 / personUnits / days);
+
+    var rooms = Math.max(1, Math.ceil(people / (kids ? 3 : 2)));
+    var localUnits = adults + children * 0.7;
+    var flightUnits = adults + children * 0.85;
+    var estFlight = dest.flight * flightUnits * 10000;
+    var estHotel = dest.hotel * rooms * state.nights * 10000;
+    var estLocal = dest.daily * localUnits * days * 10000;
+    var rawBase = hasLodge ? (estFlight + estHotel + estLocal) : estLocal;
+    var base = rawBase * style.mult;
+    var ratio = budgetWon / base;
+    var level = ratio >= 1.18 ? 'easy' : (ratio >= 0.88 ? 'fit' : 'tight');
+    var diff = budgetWon - base;
+
+    var levelLabel = { easy: '여유', fit: '적정', tight: '빠듯함' }[level];
+    var headline = { easy: '예산이 넉넉해요', fit: '무난한 예산이에요', tight: '조금 빠듯해요' }[level];
+    var baseLabel = hasLodge ? '항공·숙소 포함 기준 예산' : '현지 체류비 기준 예산';
+    var detail = baseLabel + ' ' + fmtWon(base) + ' 대비 ' + signed(diff);
+    var tips = [];
+    if (level === 'tight') {
+      tips.push('기준보다 ' + fmtWon(-diff) + ' 부족합니다. 숙소를 역·외곽으로 옮기거나 하루 한 끼를 로컬 식당·편의점으로 바꾸면 맞습니다.');
+      if (state.style !== 'value') {
+        tips.push('「가성비 알뜰」로 바꾸면 기준 예산이 약 ' + fmtWon(rawBase * STYLES.value.mult) + '까지 내려갑니다.');
+      } else {
+        tips.push(dest.localTip);
+      }
+    } else if (level === 'fit') {
+      tips.push('예비비 ' + fmtWon(amounts.reserve) + '이 남습니다. 인기 티켓은 클룩에서 날짜 지정으로 미리 예약하세요.');
+      tips.push(dest.localTip);
+    } else {
+      tips.push('기준보다 ' + fmtWon(-diff) + ' 여유가 있습니다. 근교 투어·미식 한 끼·액티비티 하나를 더 넣어도 됩니다.');
+      if (state.style !== 'relax') tips.push('여유분으로 숙소 등급을 올리거나 「여유·미식」 스타일과 비교해 보세요.');
+      else tips.push(dest.localTip);
+    }
+    var markPos = Math.max(0, Math.min(100, (Math.max(0.4, Math.min(1.5, ratio)) - 0.4) / 1.1 * 100));
+
+    var start = parseYmd(state.startDate);
+    var course = buildCourse(dest, kids, start);
+    var klook = (dest.klook || []).map(function (k) {
+      return { name: k.n, desc: k.d, url: klookUrl(k), badge: k.badge || '' };
+    });
+
+    var peopleLabel = '성인 ' + adults + (children > 0 ? ' · 어린이 ' + children : '');
+    var durationLabel = state.nights === 0 ? '당일치기' : state.nights + '박 ' + days + '일';
+    var dateRangeLabel = '';
+    if (start) {
+      dateRangeLabel = days > 1 ? fmtDate(start) + ' – ' + fmtDate(addDays(start, days - 1)) : fmtDate(start);
+    }
+    var zoneKey = dest.id === 'custom' ? guessZone(city) : (PRESET_ZONES[dest.id] || 'world');
+
+    return {
+      dest: dest, destName: dest.name, zoneKey: zoneKey,
+      adults: adults, children: children, kids: kids, days: days, nights: state.nights,
+      peopleLabel: peopleLabel, durationLabel: durationLabel, dateRangeLabel: dateRangeLabel,
+      budgetMan: budgetMan, budgetWon: budgetWon,
+      styleName: style.name, styleKey: state.style,
+      modeLabel: hasLodge ? '항공·숙소 포함' : '현지 체류비만', hasLodge: hasLodge,
+      allocRows: allocRows, foodPerDay: foodPerDay,
+      level: level, levelLabel: levelLabel, headline: headline, detail: detail, tips: tips,
+      ratio: ratio, base: base, diff: diff, markPos: markPos,
+      course: course, klook: klook,
+      customEmpty: state.dest === 'custom' && !city
+    };
+  }
+
+  function renderDiag(m) {
+    var tipsHtml = m.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    var cond = [m.destName, m.durationLabel];
+    if (m.dateRangeLabel) cond.push(m.dateRangeLabel);
+    cond.push(m.peopleLabel);
+    cond.push('총 ' + m.budgetMan + '만 원');
+    cond.push(m.styleName);
+    cond.push(m.modeLabel);
+    var condHtml = '<span>' + esc(cond.join(' · ')) + '</span>';
+    if (m.customEmpty) condHtml = '<span class="warn">도시 이름을 입력하세요</span><span class="sep">·</span>' + condHtml;
+    var diffCls = m.diff > 0 ? 'is-pos' : (m.diff < 0 ? 'is-neg' : '');
+    return '' +
+    '<section class="vtp-diag is-' + m.level + '">' +
+      '<div class="vtp-cond">' + condHtml + '</div>' +
+      '<div class="vtp-diag-top">' +
+        '<div class="vtp-diag-lead">' +
+          '<div class="vtp-eyebrow">예산 진단</div>' +
+          '<div class="vtp-diag-title"><span class="vtp-level">' + m.levelLabel + '</span>' + m.headline + '</div>' +
+        '</div>' +
+        '<button type="button" class="vtp-copy vtp-copy--diag">예산·코스 복사하기</button>' +
+      '</div>' +
+      '<div class="vtp-stats">' +
+        '<div class="vtp-stat"><span>총 예산</span><strong class="vtp-stat-num">' + fmtWon(m.budgetWon) + '</strong></div>' +
+        '<div class="vtp-stat"><span>기준 예산</span><strong class="vtp-stat-num">' + fmtWon(m.base) + '</strong></div>' +
+        '<div class="vtp-stat"><span>차이</span><strong class="vtp-stat-num ' + diffCls + '">' + signed(m.diff) + '</strong></div>' +
+      '</div>' +
+      '<div class="vtp-gauge" aria-hidden="true">' +
+        '<div class="vtp-gauge-track">' +
+          '<i class="g-tight" style="width:43.6%"></i><i class="g-fit" style="width:27.3%"></i><i class="g-easy" style="width:29.1%"></i>' +
+          '<span class="vtp-gauge-mark" style="left:' + m.markPos.toFixed(1) + '%"></span>' +
+        '</div>' +
+        '<div class="vtp-gauge-labels"><span>빠듯함</span><span>적정</span><span>여유</span></div>' +
+      '</div>' +
+      '<ul class="vtp-tips">' + tipsHtml + '</ul>' +
+    '</section>';
+  }
+
+  function renderAlloc(m) {
+    var stack = m.allocRows.map(function (r) {
+      return '<i style="width:' + r.pct + '%;background:' + r.color + '" title="' + esc(r.label) + ' ' + r.pct + '%"></i>';
+    }).join('');
+    var rows = m.allocRows.map(function (r) {
+      return '<li style="--c:' + r.color + '">' +
+        '<span class="dot"></span>' +
+        '<span class="nm">' + esc(r.label) + '<small>' + esc(r.note) + '</small></span>' +
+        '<span class="pc">' + r.pct + '%</span>' +
+        '<span class="amt">' + fmtWon(r.amount) + '</span>' +
+      '</li>';
+    }).join('');
+    return '' +
+    '<section class="vtp-card">' +
+      '<div class="vtp-card-head"><h2>예산 배분</h2><span class="sub">총 ' + fmtWon(m.budgetWon) + '</span></div>' +
+      '<div class="vtp-stack">' + stack + '</div>' +
+      '<ul class="vtp-alloc">' + rows + '</ul>' +
+      '<div class="vtp-food">' +
+        '<div><b>1인당 1일 식비</b><small>식비·쇼핑 예산의 70% 기준' + (m.kids > 0 ? ' · 어린이 0.7인 환산' : '') + '</small></div>' +
+        '<strong>' + fmtWon(m.foodPerDay) + '</strong>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function renderCourse(m) {
+    var dayCards = m.course.map(function (day) {
+      var slots = day.slots.map(function (s) {
+        var tags = '';
+        if (s.tag) tags += '<span class="tag">' + esc(s.tag) + '</span>';
+        if (s.kid) tags += '<span class="tag kid">가족 추천</span>';
+        var tk = '';
+        if (s.ticket) tk = '<a class="vtp-tk" href="' + esc(s.ticket.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.ticket.label) + ' 예약 →</a>';
+        return '<li class="vtp-slot">' +
+          '<span class="vtp-time">' + esc(s.t) + '</span>' +
+          '<div><b>' + esc(s.n) + '</b>' + tags + '<p>' + esc(s.d) + '</p>' + tk + '</div>' +
+        '</li>';
+      }).join('');
+      return '<article class="vtp-day">' +
+        '<div class="vtp-day-head">' +
+          '<span class="vtp-day-no">' + day.label + '</span>' +
+          (day.dateLabel ? '<span class="vtp-day-date">' + esc(day.dateLabel) + '</span>' : '') +
+          (day.kidDay ? '<span class="vtp-daybadge">가족형</span>' : '') +
+          '<h3>' + esc(day.title) + '</h3>' +
+        '</div>' +
+        '<ul class="vtp-slots">' + slots + '</ul>' +
+        (day.ktip ? '<p class="vtp-ktip">' + esc(day.ktip) + '</p>' : '') +
+      '</article>';
+    }).join('');
+    var note = m.kids > 0
+      ? '어린이 동반 — 가족형 스팟이 많은 날을 먼저 배치하고, 가족 추천 스팟을 표시했습니다.'
+      : '티켓이 있는 스팟에는 클룩 예약 버튼이 붙어 있습니다.';
+    var range = m.course.length > 1 ? 'Day 1 ~ Day ' + m.course.length : 'Day 1';
+    var sub = range + ' · 총 ' + m.days + '일' + (m.dateRangeLabel ? ' · ' + m.dateRangeLabel : '');
+    return '' +
+    '<section class="vtp-card">' +
+      '<div class="vtp-card-head"><h2>일차별 코스</h2><span class="sub">' + esc(sub) + '</span></div>' +
+      '<p class="vtp-course-note">' + note + '</p>' +
+      '<div class="vtp-days">' + dayCards + '</div>' +
+    '</section>';
+  }
+
+  function renderKlook(m) {
+    var items = m.klook.map(function (k) {
+      return '<li>' +
+        '<div class="kl-info"><b>' + (k.badge ? '<span class="vtp-kbadge">' + esc(k.badge) + '</span>' : '') + esc(k.name) + '</b><small>' + esc(k.desc) + '</small></div>' +
+        '<a class="vtp-klook-btn" href="' + esc(k.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(k.name) + ' — 클룩에서 새 창으로 보기">클룩에서 보기 →</a>' +
+      '</li>';
+    }).join('');
+    return '' +
+    '<section class="vtp-card">' +
+      '<div class="vtp-card-head"><h2>클룩 추천 티켓</h2><span class="sub">' + esc(m.destName) + '에서 미리 예약하면 좋은 것</span></div>' +
+      '<ul class="vtp-klook-list">' + items + '</ul>' +
+      '<p class="vtp-disc">제휴 링크 안내 · 이 페이지의 클룩 링크에는 제휴 코드(aid=147606)가 들어 있습니다. 링크로 예약하면 VFORGE에 소정의 수수료가 지급될 수 있으며 예약 가격은 동일합니다. 가격·운영시간은 시즌과 현지 사정에 따라 달라질 수 있으니 예약 전 클룩에서 확인하세요.</p>' +
+    '</section>';
+  }
+
+  function buildChecklist(m) {
+    var domestic = m.zoneKey === 'kr';
+    var kids = m.kids;
+    var g14 = [], g3 = [], g0 = [];
+    g14.push({ id: 'book-transport', t: domestic ? 'KTX·항공·렌터카 등 교통편 예약 확인' : '왕복 항공권 예약·발권 확인' });
+    g14.push({ id: 'book-stay', t: '숙소 예약·결제 확인' });
+    g14.push({ id: 'book-ticket', t: '입장권·패스·투어 사전 예매 (클룩 등)' });
+    if (!domestic) g14.push({ id: 'insurance', t: '여행자보험 가입' });
+    g14.push({ id: 'offline-map', t: '오프라인 지도·번역 앱 준비' });
+
+    if (!domestic) {
+      g3.push({ id: 'roaming', t: '유심·eSIM 또는 로밍 신청' });
+      g3.push({ id: 'card-fx', t: '해외결제 카드 확인 · 현지 통화 환전' });
+    } else {
+      g3.push({ id: 'weather-pack', t: '날씨 확인 · 우산·겉옷 준비' });
+    }
+    g3.push({ id: 'online-checkin', t: domestic ? '숙소 체크인 시간·교통편 시간표 확인' : '숙소·항공 온라인 체크인' });
+    if (kids && !domestic) g3.push({ id: 'kid-docs', t: '아동 여권 유효기간·동반 서류 확인' });
+    if (kids) g3.push({ id: 'kid-meds', t: '아이 상비약·간식·여벌옷 챙기기' });
+
+    if (domestic) g0.push({ id: 'idcard', t: '신분증·운전면허증 챙기기' });
+    else g0.push({ id: 'passport', t: '여권·비자 확인 (유효기간 6개월 이상)' });
+    g0.push({ id: 'voucher', t: 'QR 바우처·전자티켓 캡처 저장' });
+    g0.push({ id: 'arrive-time', t: domestic ? '출발 1시간 전 도착 목표로 이동' : '출발 2시간 30분 전 공항 도착' });
+    g0.push({ id: 'charger', t: '보조배터리·충전기' + (domestic ? '' : '·어댑터') });
+    g0.push({ id: 'home', t: '가스·전원 확인, 귀중품 보관' });
+
+    return [
+      { phase: 'D-14', title: '출발 2주 전', note: '예약 확정', items: g14 },
+      { phase: 'D-3', title: '출발 3일 전', note: '준비 점검', items: g3 },
+      { phase: 'D-DAY', title: '출발 당일', note: '최종 확인', items: g0 }
+    ];
+  }
+
+  function renderChecklist(m) {
+    var groups = buildChecklist(m);
+    var total = 0, done = 0;
+    groups.forEach(function (g) { g.items.forEach(function (it) { total++; if (state.checks[it.id]) done++; }); });
+    var pct = total ? Math.round(done / total * 100) : 0;
+    var body = groups.map(function (g) {
+      var rows = g.items.map(function (it) {
+        var on = !!state.checks[it.id];
+        return '<label class="vtp-check"><input type="checkbox" data-ck="' + esc(it.id) + '"' + (on ? ' checked' : '') + '><span>' + esc(it.t) + '</span></label>';
+      }).join('');
+      return '<div class="vtp-ck-group">' +
+        '<div class="vtp-ck-phase"><b>' + g.title + '</b><span>' + g.phase + ' · ' + g.note + '</span></div>' + rows +
+      '</div>';
+    }).join('');
+    return '' +
+    '<section class="vtp-card">' +
+      '<div class="vtp-card-head"><h2>출발 전 체크리스트</h2><span class="sub" id="vtp-ck-count">' + done + ' / ' + total + ' 완료</span></div>' +
+      '<div class="vtp-ck-progressbar"><i id="vtp-ck-bar" style="width:' + pct + '%"></i></div>' +
+      body +
+      '<div class="vtp-ck-foot"><p>체크 상태는 이 브라우저에만 저장됩니다.</p><button type="button" class="vtp-ck-reset" id="vtp-ck-reset">체크 초기화</button></div>' +
+    '</section>';
+  }
+
+  function buildShareText(m) {
+    var L = [];
+    L.push(m.destName + ' ' + m.durationLabel + ' · ' + m.peopleLabel);
+    L.push((m.dateRangeLabel ? '출발 ' + m.dateRangeLabel + ' · ' : '') + '총 예산 ' + m.budgetMan + '만 원 (' + m.modeLabel + ') · ' + m.styleName);
+    L.push('');
+    L.push('[예산 진단] ' + m.levelLabel + ' — ' + m.headline);
+    L.push('총 예산 ' + fmtWon(m.budgetWon) + ' · 기준 예산 ' + fmtWon(m.base) + ' · 차이 ' + signed(m.diff));
+    m.tips.forEach(function (t) { L.push('- ' + t); });
+    L.push('');
+    L.push('[예산 배분]');
+    m.allocRows.forEach(function (r) { L.push('- ' + r.label + ' ' + fmtWon(r.amount) + ' (' + r.pct + '%)'); });
+    L.push('- 1인당 1일 식비 ' + fmtWon(m.foodPerDay));
+    L.push('');
+    L.push('[일차별 코스]');
+    m.course.forEach(function (day) {
+      L.push(day.label + (day.dateLabel ? ' · ' + day.dateLabel : '') + ' — ' + day.title);
+      day.slots.forEach(function (s) {
+        L.push('  ' + s.t + ' | ' + s.n + ' — ' + s.d);
+        if (s.ticket) L.push('  예약: ' + s.ticket.label + ' — ' + s.ticket.url);
+      });
+      if (day.ktip) L.push('  팁: ' + day.ktip);
+    });
+    L.push('');
+    L.push('[클룩 추천 티켓]');
+    m.klook.forEach(function (k) { L.push('- ' + k.name + ': ' + k.url); });
+    L.push('');
+    L.push('[VFORGE 전용 여행 플래너] 본 플래너는 VFORGE에서만 제공하는 오리지널 도구입니다.');
+    L.push(CANONICAL);
+    return L.join('\n');
+  }
+
+  function setFill(range) {
+    var min = +range.min, max = +range.max, v = +range.value;
+    var p = max === min ? 0 : (v - min) / (max - min) * 100;
+    range.style.setProperty('--p', p.toFixed(1) + '%');
+  }
+
+  function syncControls() {
+    var chips = el.chips.querySelectorAll('.vtp-chip');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-dest') === state.dest ? 'true' : 'false');
+    }
+    el.customWrap.classList.toggle('is-open', state.dest === 'custom');
+    el.adults.value = state.adults;
+    el.children.value = state.children;
+    el.nights.value = state.nights;
+    setFill(el.nights);
+    el.nightsOut.textContent = state.nights === 0 ? '당일 (0박)' : state.nights + '박 ' + (state.nights + 1) + '일';
+    var b = Math.round(state.budget);
+    if (document.activeElement !== el.budget) el.budget.value = b;
+    el.budgetRange.value = Math.min(+el.budgetRange.max, Math.max(+el.budgetRange.min, b));
+    setFill(el.budgetRange);
+    el.budgetWon.textContent = fmtWon(b * 10000);
+    if (document.activeElement !== el.date) el.date.value = state.startDate || '';
+    el.dateClear.hidden = !state.startDate;
+    var sd = parseYmd(state.startDate);
+    if (sd) {
+      var ed = addDays(sd, state.nights);
+      el.dateHint.textContent = fmtDateLong(sd) + (state.nights > 0 ? ' – ' + fmtDateLong(ed) + ' · ' + state.nights + '박 ' + (state.nights + 1) + '일' : ' 당일');
+      el.dateHint.classList.remove('is-empty');
+    } else {
+      el.dateHint.textContent = '출발일을 비우면 날짜 없이 코스만 표시합니다.';
+      el.dateHint.classList.add('is-empty');
+    }
+    var st = el.styles.querySelectorAll('.vtp-style');
+    for (var j = 0; j < st.length; j++) {
+      st[j].setAttribute('aria-pressed', st[j].getAttribute('data-style') === state.style ? 'true' : 'false');
+    }
+    var md = el.modes.querySelectorAll('button');
+    for (var k = 0; k < md.length; k++) {
+      md[k].setAttribute('aria-pressed', md[k].getAttribute('data-mode') === state.mode ? 'true' : 'false');
+    }
+    el.modeDesc.textContent = state.mode === 'include'
+      ? '왕복 항공과 숙박까지 포함한 총예산입니다.'
+      : '항공·숙소를 제외한 현지 체류비만 입력합니다.';
+    if (document.activeElement !== el.city) el.city.value = state.customCity;
+  }
+
+  function render() {
+    syncControls();
+    var m = buildModel();
+    var panels = {
+      budget: renderDiag(m) + renderAlloc(m),
+      course: renderCourse(m) + renderKlook(m),
+      checklist: renderChecklist(m)
+    };
+    el.results.innerHTML =
+      '<div class="vtp-panel" role="tabpanel" data-panel="budget"' + (state.tab === 'budget' ? '' : ' hidden') + '>' + panels.budget + '</div>' +
+      '<div class="vtp-panel" role="tabpanel" data-panel="course"' + (state.tab === 'course' ? '' : ' hidden') + '>' + panels.course + '</div>' +
+      '<div class="vtp-panel" role="tabpanel" data-panel="checklist"' + (state.tab === 'checklist' ? '' : ' hidden') + '>' + panels.checklist + '</div>';
+    var tabs = root.querySelectorAll('.vtp-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].setAttribute('aria-selected', tabs[i].getAttribute('data-tab') === state.tab ? 'true' : 'false');
+    }
+  }
+
+  function updateCheckProgress() {
+    var boxes = el.results.querySelectorAll('input[data-ck]');
+    var total = boxes.length, done = 0;
+    for (var i = 0; i < total; i++) if (boxes[i].checked) done++;
+    var c = document.getElementById('vtp-ck-count');
+    var bar = document.getElementById('vtp-ck-bar');
+    if (c) c.textContent = done + ' / ' + total + ' 완료';
+    if (bar) bar.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.classList.remove('is-on'); }, 2400);
+  }
+
+  function copyShare() {
+    var text = buildShareText(buildModel());
+    function ok() { toast('예산·코스 텍스트를 복사했습니다.'); }
+    function legacy() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+        document.body.appendChild(ta);
+        ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+        var done = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (done) ok(); else toast('복사에 실패했습니다 — 다시 한 번 눌러 주세요.');
+      } catch (e) { toast('복사에 실패했습니다 — 다시 한 번 눌러 주세요.'); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, legacy);
+    } else legacy();
+  }
+
+  el.chips.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.vtp-chip') : null;
+    if (!b) return;
+    var d = b.getAttribute('data-dest');
+    if (!d) return;
+    state.dest = d;
+    render();
+    if (d === 'custom' && el.city.focus) el.city.focus();
+  });
+
+  el.city.addEventListener('input', function () {
+    state.customCity = el.city.value;
+    render();
+  });
+
+  el.adultsMinus.addEventListener('click', function () { state.adults = Math.max(1, state.adults - 1); render(); });
+  el.adultsPlus.addEventListener('click', function () { state.adults = Math.min(12, state.adults + 1); render(); });
+  el.adults.addEventListener('input', function () {
+    if (el.adults.value === '') return;
+    var v = parseInt(el.adults.value, 10);
+    if (!isNaN(v) && v >= 1 && v <= 12) { state.adults = v; render(); }
+  });
+  el.adults.addEventListener('blur', function () { el.adults.value = state.adults; });
+
+  el.childrenMinus.addEventListener('click', function () { state.children = Math.max(0, state.children - 1); render(); });
+  el.childrenPlus.addEventListener('click', function () { state.children = Math.min(10, state.children + 1); render(); });
+  el.children.addEventListener('input', function () {
+    if (el.children.value === '') return;
+    var v = parseInt(el.children.value, 10);
+    if (!isNaN(v) && v >= 0 && v <= 10) { state.children = v; render(); }
+  });
+  el.children.addEventListener('blur', function () { el.children.value = state.children; });
+
+  el.nights.addEventListener('input', function () { state.nights = +el.nights.value; render(); });
+
+  el.date.addEventListener('input', function () { state.startDate = el.date.value || ''; render(); });
+  el.date.addEventListener('change', function () { state.startDate = el.date.value || ''; render(); });
+  el.dateClear.addEventListener('click', function () { state.startDate = ''; el.date.value = ''; render(); });
+
+  el.budgetRange.addEventListener('input', function () { state.budget = +el.budgetRange.value; render(); });
+  el.budget.addEventListener('input', function () {
+    if (el.budget.value === '') return;
+    var v = parseFloat(el.budget.value);
+    if (!isNaN(v) && v >= 10 && v <= 5000) { state.budget = Math.round(v); render(); }
+  });
+  el.budget.addEventListener('blur', function () {
+    var v = parseFloat(el.budget.value);
+    if (el.budget.value === '' || isNaN(v)) { el.budget.value = state.budget; }
+    else { state.budget = Math.max(10, Math.min(5000, Math.round(v))); el.budget.value = state.budget; render(); }
+  });
+
+  el.styles.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.vtp-style') : null;
+    if (!b) return;
+    state.style = b.getAttribute('data-style');
+    render();
+  });
+
+  el.modes.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-mode]') : null;
+    if (!b) return;
+    state.mode = b.getAttribute('data-mode');
+    render();
+  });
+
+  root.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#vtp-ck-reset')) { state.checks = {}; saveChecks(); render(); return; }
+    var tab = t.closest('.vtp-tab');
+    if (tab) { state.tab = tab.getAttribute('data-tab'); render(); return; }
+    if (t.closest('.vtp-copy')) copyShare();
+  });
+
+  el.results.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t || !t.getAttribute || !t.getAttribute('data-ck')) return;
+    var id = t.getAttribute('data-ck');
+    if (t.checked) state.checks[id] = true; else delete state.checks[id];
+    saveChecks();
+    updateCheckProgress();
+  });
+
+  if (el.printBtn) el.printBtn.addEventListener('click', function () { window.print(); });
+
+  buildChips();
+  render();
+})();
+</script>
+</body>
+</html>
