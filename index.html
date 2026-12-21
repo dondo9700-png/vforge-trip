@@ -397,6 +397,9 @@ body{background:#f7f8fa;-webkit-text-size-adjust:100%}
 #vforge-trip-planner .vtp-sharenote{margin-top:8px;font-size:11.5px;color:var(--ink3);text-align:center;line-height:1.5;font-weight:400}
 #vforge-trip-planner .vtp-foot{margin-top:16px;padding:16px 16px 20px;border-top:1px solid var(--line);background:#fff;text-align:center;font-size:11px;line-height:1.7;color:var(--ink3);font-weight:400}
 #vforge-trip-planner .vtp-foot b{display:block;margin-bottom:2px;font-size:11.5px;font-weight:700;color:var(--ink2);letter-spacing:-0.01em}
+#vforge-trip-planner .vtp-kofi{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:8px 14px;border-radius:999px;border:1px solid #e2b98a;background:#fff7ec;color:#8a5a1e;font-size:11.5px;font-weight:700}
+#vforge-trip-planner .vtp-kofi:hover{background:#ffefd6}
+@media print{#vforge-trip-planner .vtp-kofi{display:none !important}}
 #vforge-trip-planner .vtp-toast{
   position:fixed;left:50%;bottom:24px;z-index:2147483000;
   max-width:calc(100vw - 32px);
@@ -587,7 +590,8 @@ body{background:#f7f8fa;-webkit-text-size-adjust:100%}
   <p class="vtp-foot">
     <b>VFORGE 전용 여행 설계 도구 · 본 플래너는 VFORGE에서만 제공하는 오리지널 도구입니다.</b>
     무단 재배포·복제·상업적 도용을 금지합니다.<br>
-    입력한 내용은 내 브라우저 안에서만 계산되며 어디로도 전송되지 않습니다. 가격·소요 시간은 참고용 추정치로, 시즌·환율·현지 사정에 따라 달라질 수 있습니다.
+    입력한 내용은 내 브라우저 안에서만 계산되며 어디로도 전송되지 않습니다. 가격·소요 시간은 참고용 추정치로, 시즌·환율·현지 사정에 따라 달라질 수 있습니다.<br>
+    <a class="vtp-kofi" href="https://ko-fi.com/vforgekr" target="_blank" rel="noopener">☕ VFORGE에 커피 한 잔 보태기 (Ko-fi) ↗</a>
   </p>
   <div class="vtp-toast" id="vtp-toast" role="status" aria-live="polite"></div>
 </div>
