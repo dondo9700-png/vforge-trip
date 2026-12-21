@@ -6,6 +6,12 @@
 <title>여행비 맞춤 코스 세팅기 — 여행 예산·일정 자동 계산 | VFORGE</title>
 <meta name="description" content="여행지와 인원, 기간, 총 예산만 넣으면 예산 배분·1인당 식비·출발일 기준 일차별 코스·출발 전 체크리스트·클룩 추천 티켓까지 바로 세팅하는 VFORGE 전용 여행 플래너.">
 <meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="여행비 세팅기">
 <meta property="og:title" content="여행비 맞춤 코스 세팅기 | VFORGE">
 <meta property="og:description" content="여행지·인원·예산만 넣으면 예산 배분과 날짜별 코스, 출발 전 체크리스트, 클룩 티켓까지 한 번에.">
 <meta property="og:type" content="website">
@@ -2097,6 +2103,14 @@ body{background:#f7f8fa;-webkit-text-size-adjust:100%}
   buildChips();
   render();
 })();
+</script>
+<script>
+/* PWA: 홈 화면 설치·오프라인 캐시 (안드로이드 앱 WebView 에서도 동작) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

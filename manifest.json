@@ -1,0 +1,20 @@
+{
+  "name": "여행비 맞춤 코스 세팅기 — 여행 예산·일차별 코스 자동 계산 | VFORGE",
+  "short_name": "여행비 세팅기",
+  "description": "여행지·인원·기간·총 예산만 넣으면 예산 배분부터 일차별 코스, 출발 전 체크리스트, 클룩 추천 티켓까지 자동으로 세팅.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f8fa",
+  "theme_color": "#ffffff",
+  "categories": ["travel", "utilities", "finance"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
