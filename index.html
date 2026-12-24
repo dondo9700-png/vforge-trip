@@ -3264,6 +3264,7 @@ body{background:#f7f8fa;-webkit-text-size-adjust:100%}
   }
   function onMapUrlInput() {
     var raw = String(fMapUrl.value || '').trim();
+    if (fErr && !fErr.hidden) { fErr.hidden = true; fErr.textContent = ''; }
     if (!raw) { setMapStatus(''); return; }
     var p = parseMapLink(raw);
     if (!p.ok) {
@@ -3297,7 +3298,10 @@ body{background:#f7f8fa;-webkit-text-size-adjust:100%}
     fMapUrl.addEventListener('input', onMapUrlInput);
     fMapUrl.addEventListener('change', onMapUrlInput);
   }
-  fName.addEventListener('input', syncMapOpenLinks);
+  fName.addEventListener('input', function () {
+    syncMapOpenLinks();
+    if (fErr && !fErr.hidden) { fErr.hidden = true; fErr.textContent = ''; }
+  });
 
   function openModal(node) {
     modalLastFocus = document.activeElement;
