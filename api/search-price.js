@@ -20,7 +20,7 @@
 
 var SERPAPI_URL = 'https://serpapi.com/search.json';
 var CACHE_OK = 'public, s-maxage=3600, stale-while-revalidate=600';
-var TIMEOUT_MS = 9000;
+var TIMEOUT_MS = 15000;
 var TOP_N = 5;
 var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 var CODE_RE = /^[A-Za-z]{3}$/;
