@@ -412,6 +412,181 @@ body{background:#f7f8fa;-webkit-text-size-adjust:100%}
 #vforge-trip-planner .vtp-toast.is-on{opacity:1;transform:translate(-50%,0)}
 @keyframes vtp-fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 
+/* ---------- my course editor · compare · savings ---------- */
+#vforge-trip-planner .vtp-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  height:36px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:#fff;
+  font-size:12.5px;font-weight:600;color:var(--ink2);white-space:nowrap;letter-spacing:-0.01em;
+  transition:border-color .12s ease, background .12s ease, color .12s ease;
+}
+#vforge-trip-planner .vtp-btn:hover{border-color:#c5ccd3;background:#fafbfc;color:var(--ink)}
+#vforge-trip-planner .vtp-btn--soft{border-color:var(--accent-b);background:var(--accent-s);color:var(--accent)}
+#vforge-trip-planner .vtp-btn--soft:hover{background:#dbe8fb;border-color:var(--accent-b);color:var(--accent-d)}
+#vforge-trip-planner .vtp-btn--primary{border-color:var(--accent);background:var(--accent);color:#fff}
+#vforge-trip-planner .vtp-btn--primary:hover{background:var(--accent-d);border-color:var(--accent-d);color:#fff}
+#vforge-trip-planner .vtp-btn--danger{border-color:var(--neg);background:var(--neg);color:#fff}
+#vforge-trip-planner .vtp-btn--danger:hover{background:#b93636;border-color:#b93636;color:#fff}
+#vforge-trip-planner .vtp-btn[disabled]{opacity:.38;cursor:default;pointer-events:none}
+
+#vforge-trip-planner .vtp-course-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:-4px 0 10px}
+#vforge-trip-planner .vtp-course-state{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--ink3);line-height:1.4}
+#vforge-trip-planner .vtp-course-state::before{content:"";flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--ink3)}
+#vforge-trip-planner .vtp-course-state.is-custom{color:var(--pos)}
+#vforge-trip-planner .vtp-course-state.is-custom::before{background:var(--pos)}
+#vforge-trip-planner .vtp-course-btns{display:flex;flex-wrap:wrap;gap:6px}
+
+#vforge-trip-planner .vtp-course-sum{border:1px solid var(--accent-b);background:var(--accent-s);border-radius:10px;padding:10px;margin:0 0 12px}
+#vforge-trip-planner .vtp-csum-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#vforge-trip-planner .vtp-csum-grid > div{min-width:0;background:#fff;border-radius:8px;padding:8px;border:1px solid var(--line2)}
+#vforge-trip-planner .vtp-csum-grid span{display:block;font-size:10.5px;font-weight:500;color:var(--ink3);line-height:1.35}
+#vforge-trip-planner .vtp-csum-grid strong{display:block;margin-top:2px;font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;line-height:1.3;white-space:nowrap}
+#vforge-trip-planner .vtp-csum-grid strong.is-save{color:var(--pos)}
+#vforge-trip-planner .vtp-csum-grid strong.is-over{color:var(--neg)}
+#vforge-trip-planner .vtp-csum-hint{margin-top:8px;font-size:11.5px;line-height:1.55;color:var(--ink2)}
+#vforge-trip-planner .vtp-csum-list{margin-top:10px;border-top:1px solid var(--line2);padding-top:2px}
+#vforge-trip-planner .vtp-csum-list li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;padding:6px 0;border-bottom:1px solid var(--line2);font-size:12px;color:var(--ink2);line-height:1.45}
+#vforge-trip-planner .vtp-csum-list li:last-child{border-bottom:0;padding-bottom:0}
+#vforge-trip-planner .vtp-csum-list b{font-weight:700;color:var(--ink);min-width:0}
+#vforge-trip-planner .vtp-csum-list .amt{font-weight:600;color:var(--ink);white-space:nowrap}
+#vforge-trip-planner .vtp-csum-list .to{color:var(--ink3)}
+#vforge-trip-planner .vtp-csum-list .vtp-diff{margin-left:auto}
+
+#vforge-trip-planner .vtp-diag-csum{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:10px;padding:8px 10px;border-radius:9px;background:var(--bg);font-size:11.5px;font-weight:500;color:var(--ink2);line-height:1.5}
+#vforge-trip-planner .vtp-diag-csum:empty{display:none}
+#vforge-trip-planner .vtp-diag-csum b{font-weight:700;color:var(--ink)}
+#vforge-trip-planner .vtp-diag-csum .vtp-diff{margin-left:auto}
+
+#vforge-trip-planner .vtp-diff{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:5px;font-size:11px;font-weight:700;white-space:nowrap;letter-spacing:-0.01em}
+#vforge-trip-planner .vtp-diff.is-save{color:var(--pos);background:var(--pos-s)}
+#vforge-trip-planner .vtp-diff.is-over{color:var(--neg);background:var(--neg-s)}
+#vforge-trip-planner .vtp-diff.is-same{color:var(--ink3);background:var(--line2)}
+
+#vforge-trip-planner .vtp-day-sum{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:5px;font-size:11.5px;font-weight:500;color:var(--ink3);line-height:1.45}
+#vforge-trip-planner .vtp-day-sum b{font-weight:700;color:var(--ink2)}
+#vforge-trip-planner .vtp-day-add{flex:1 1 100%;display:inline-flex;align-items:center;justify-content:center;margin-top:8px;height:34px;border:1px dashed #b9c6d8;border-radius:8px;font-size:12px;font-weight:600;color:var(--accent);background:#fafcff;transition:background .12s ease, border-color .12s ease}
+#vforge-trip-planner .vtp-day-add:hover{background:var(--accent-s);border-color:var(--accent-b)}
+
+#vforge-trip-planner .vtp-slot .vtp-cat{display:inline-block;margin-left:5px;font-size:10.5px;font-weight:600;color:var(--accent);background:var(--accent-s);padding:1px 5px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+#vforge-trip-planner .vtp-slot .vtp-cat.cat-food{color:#b25e09;background:var(--warn-s)}
+#vforge-trip-planner .vtp-slot .vtp-cat.cat-cafe{color:#7a4a12;background:#fbefdc}
+#vforge-trip-planner .vtp-slot .vtp-cat.cat-shopping{color:#7b3fa0;background:#f3e9fb}
+#vforge-trip-planner .vtp-slot .vtp-cat.cat-activity{color:#0e8a63;background:var(--pos-s)}
+#vforge-trip-planner .vtp-slot .vtp-cat.cat-stay{color:#1b64da;background:var(--accent-s)}
+#vforge-trip-planner .vtp-slot .vtp-cat.cat-transport{color:var(--ink2);background:var(--line2)}
+#vforge-trip-planner .vtp-slot-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:5px;font-size:11.5px;color:var(--ink3);font-weight:500;line-height:1.45}
+#vforge-trip-planner .vtp-slot-meta .vtp-cost b{font-weight:700;color:var(--ink2)}
+#vforge-trip-planner .vtp-slot-diff{display:inline-flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+
+#vforge-trip-planner .vtp-cmp{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:8px}
+#vforge-trip-planner .vtp-cmp-lab{font-size:10.5px;font-weight:700;color:var(--ink3);letter-spacing:0}
+#vforge-trip-planner .vtp-cmp-btn{
+  display:inline-flex;align-items:center;height:28px;padding:0 8px;border-radius:7px;
+  border:1px solid var(--accent-b);background:#f7faff;color:var(--accent);
+  font-size:11px;font-weight:700;white-space:nowrap;letter-spacing:-0.01em;
+  transition:background .12s ease, border-color .12s ease;
+}
+#vforge-trip-planner .vtp-cmp-btn:hover{background:var(--accent-s)}
+#vforge-trip-planner .vtp-cmp-btn.kl{border-color:var(--accent);background:var(--accent);color:#fff}
+#vforge-trip-planner .vtp-cmp-btn.kl:hover{background:var(--accent-d)}
+
+#vforge-trip-planner .vtp-real-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px}
+#vforge-trip-planner .vtp-real{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}
+#vforge-trip-planner .vtp-real-lab{font-size:11px;font-weight:600;color:var(--ink3);white-space:nowrap}
+#vforge-trip-planner .vtp-real-box{display:inline-flex;align-items:center;gap:3px;height:34px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 8px;min-width:0}
+#vforge-trip-planner .vtp-real-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(27,100,218,.12)}
+#vforge-trip-planner .vtp-real-box input{width:96px;min-width:0;border:0;outline:none;background:transparent;text-align:right;font-size:13px;font-weight:700;color:var(--ink);padding:0;letter-spacing:-0.02em}
+#vforge-trip-planner .vtp-real-box input::placeholder{font-weight:400;color:#a5adb7}
+#vforge-trip-planner .vtp-real-box span{font-size:11.5px;font-weight:500;color:var(--ink2)}
+
+#vforge-trip-planner .vtp-slot-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+#vforge-trip-planner .vtp-act{
+  display:inline-flex;align-items:center;justify-content:center;height:30px;min-width:32px;padding:0 8px;
+  border:1px solid var(--line);border-radius:7px;background:#fff;font-size:11.5px;font-weight:600;color:var(--ink2);
+  transition:border-color .12s ease, background .12s ease, color .12s ease;
+}
+#vforge-trip-planner .vtp-act:hover{border-color:#c5ccd3;background:#fafbfc;color:var(--ink)}
+#vforge-trip-planner .vtp-act[disabled]{opacity:.35;pointer-events:none}
+#vforge-trip-planner .vtp-act--del:hover{border-color:var(--neg);color:var(--neg);background:var(--neg-s)}
+#vforge-trip-planner .vtp-act--edit{color:var(--accent);border-color:var(--accent-b);background:#f7faff}
+#vforge-trip-planner .vtp-act--edit:hover{background:var(--accent-s);border-color:var(--accent-b);color:var(--accent-d)}
+
+#vforge-trip-planner .vtp-alloc li{display:block;padding:10px 0}
+#vforge-trip-planner .vtp-alloc-row{display:grid;grid-template-columns:8px minmax(0,1fr) auto auto;align-items:center;gap:0 10px}
+#vforge-trip-planner .vtp-alloc-extra{display:block;padding-left:18px}
+#vforge-trip-planner .vtp-alloc-extra .vtp-cmp{margin-top:8px}
+#vforge-trip-planner .vtp-print-only{display:none}
+#vforge-trip-planner .vtp-btn--sm{height:30px;padding:0 9px;font-size:11.5px;border-radius:7px}
+#vforge-trip-planner .vtp-empty{padding:12px 0 6px;font-size:12px;color:var(--ink3);font-weight:500;line-height:1.5}
+#vforge-trip-planner .vtp-course-note{margin:0 0 12px}
+
+/* live price panel */
+#vforge-trip-planner .vtp-live-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;border-radius:10px;background:var(--line2);margin-bottom:10px}
+#vforge-trip-planner .vtp-live-tab{height:36px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--ink2);letter-spacing:-0.02em}
+#vforge-trip-planner .vtp-live-tab[aria-pressed="true"]{background:#fff;color:var(--accent);font-weight:700;box-shadow:0 1px 3px rgba(25,31,40,.1)}
+#vforge-trip-planner .vtp-live-cond{display:flex;flex-wrap:wrap;gap:6px 12px;margin-bottom:10px}
+#vforge-trip-planner .vtp-live-f{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink3);font-weight:500;line-height:1.4}
+#vforge-trip-planner .vtp-live-f > span{white-space:nowrap}
+#vforge-trip-planner .vtp-live-f b{font-weight:700;color:var(--ink)}
+#vforge-trip-planner .vtp-live-f select,#vforge-trip-planner .vtp-live-f input{height:32px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 8px;font-size:12.5px;font-weight:700;color:var(--ink);outline:none}
+#vforge-trip-planner .vtp-live-f input{width:76px;text-transform:uppercase}
+#vforge-trip-planner .vtp-live-f select:focus,#vforge-trip-planner .vtp-live-f input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(27,100,218,.12)}
+#vforge-trip-planner .vtp-live-actions{margin-bottom:10px}
+#vforge-trip-planner .vtp-live-go{width:100%;height:42px}
+#vforge-trip-planner .vtp-live-go[disabled]{opacity:.55}
+#vforge-trip-planner .vtp-live-msg{font-size:12.5px;line-height:1.6;color:var(--ink2);font-weight:500;background:var(--bg);border-radius:9px;padding:10px 12px}
+#vforge-trip-planner .vtp-live-msg.is-warn{color:var(--warn);background:var(--warn-s);font-weight:600}
+#vforge-trip-planner .vtp-live-list{display:flex;flex-direction:column;gap:6px}
+#vforge-trip-planner .vtp-live-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+#vforge-trip-planner .vtp-live-info{min-width:0;flex:1 1 170px}
+#vforge-trip-planner .vtp-live-price{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;line-height:1.3}
+#vforge-trip-planner .vtp-live-price small{font-size:10.5px;font-weight:500;color:var(--ink3);margin-left:4px;letter-spacing:0}
+#vforge-trip-planner .vtp-live-name{font-size:13px;font-weight:700;color:var(--ink);line-height:1.4;margin-top:2px}
+#vforge-trip-planner .vtp-live-meta{font-size:11.5px;color:var(--ink2);font-weight:500;line-height:1.45;margin-top:2px}
+#vforge-trip-planner .vtp-live-sub{font-size:11.5px;color:var(--ink3);font-weight:500;line-height:1.45}
+#vforge-trip-planner .vtp-live-btns{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+#vforge-trip-planner .vtp-live-disc{margin-top:10px;padding-top:8px;border-top:1px solid var(--line2);font-size:11px;line-height:1.6;color:var(--ink3)}
+
+/* modal */
+#vforge-trip-planner .vtp-modal{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:flex-end;justify-content:center;padding:0}
+#vforge-trip-planner .vtp-modal[hidden]{display:none !important}
+#vforge-trip-planner .vtp-modal-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.46)}
+#vforge-trip-planner .vtp-modal-box{
+  position:relative;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;
+  background:#fff;border-radius:16px 16px 0 0;padding:16px 16px 18px;box-shadow:0 12px 40px rgba(15,23,42,.28);
+  animation:vtp-fade .16s ease;
+}
+#vforge-trip-planner .vtp-modal-box--sm{border-radius:14px;margin:auto 16px;max-width:420px;padding-bottom:16px}
+#vforge-trip-planner .vtp-modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#vforge-trip-planner .vtp-modal-head h3{font-size:16px;font-weight:800;letter-spacing:-0.02em;color:var(--ink);line-height:1.35}
+#vforge-trip-planner .vtp-modal-x{flex:0 0 auto;width:32px;height:32px;border-radius:8px;font-size:13px;color:var(--ink3);display:inline-flex;align-items:center;justify-content:center}
+#vforge-trip-planner .vtp-modal-x:hover{background:var(--line2);color:var(--ink)}
+#vforge-trip-planner .vtp-f{display:block;margin-bottom:11px}
+#vforge-trip-planner .vtp-f > span{display:block;margin-bottom:5px;font-size:12px;font-weight:700;color:var(--ink2)}
+#vforge-trip-planner .vtp-f > span small{font-weight:500;color:var(--ink3);font-size:11px;margin-left:4px}
+#vforge-trip-planner .vtp-f input,
+#vforge-trip-planner .vtp-f select,
+#vforge-trip-planner .vtp-f textarea{
+  display:block;width:100%;min-height:42px;border:1px solid var(--line);border-radius:9px;background:#fff;
+  padding:9px 11px;font-size:14px;font-weight:600;color:var(--ink);outline:none;letter-spacing:-0.01em;font-family:inherit;
+  transition:border-color .12s ease, box-shadow .12s ease;
+}
+#vforge-trip-planner .vtp-f textarea{resize:vertical;min-height:64px;font-weight:500;line-height:1.5}
+#vforge-trip-planner .vtp-f input:focus,
+#vforge-trip-planner .vtp-f select:focus,
+#vforge-trip-planner .vtp-f textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(27,100,218,.12)}
+#vforge-trip-planner .vtp-f select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' fill='none' stroke='%238b95a1' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+#vforge-trip-planner .vtp-f-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#vforge-trip-planner .vtp-form-err{margin:-4px 0 8px;font-size:12px;font-weight:600;color:var(--neg)}
+#vforge-trip-planner .vtp-confirm-msg{font-size:13.5px;line-height:1.6;color:var(--ink2);font-weight:500;margin-bottom:14px}
+#vforge-trip-planner .vtp-modal-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+#vforge-trip-planner .vtp-modal-foot .vtp-btn{flex:1 1 0;height:44px;font-size:14px;border-radius:10px}
+#vforge-trip-planner .vtp-toast-act{margin-left:8px;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.18);color:#fff;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:2px;pointer-events:auto;cursor:pointer}
+
+@media (min-width:600px){
+  #vforge-trip-planner .vtp-modal{align-items:center;padding:24px}
+  #vforge-trip-planner .vtp-modal-box{border-radius:16px}
+}
+
 /* ---------- 600px+ ---------- */
 @media (min-width:600px){
   #vforge-trip-planner .vtp-header{padding:26px 24px 20px}
@@ -477,6 +652,16 @@ body{background:#f7f8fa;-webkit-text-size-adjust:100%}
   #vforge-trip-planner .vtp-day{break-inside:avoid;page-break-inside:avoid}
   #vforge-trip-planner .vtp-klook-btn{display:none !important}
   #vforge-trip-planner .vtp-tk{padding:0;background:none;color:var(--ink2)}
+  #vforge-trip-planner .vtp-course-tools,
+  #vforge-trip-planner .vtp-slot-actions,
+  #vforge-trip-planner .vtp-day-add,
+  #vforge-trip-planner .vtp-cmp,
+  #vforge-trip-planner .vtp-real,
+  #vforge-trip-planner .vtp-live,
+  #vforge-trip-planner .vtp-modal,
+  #vforge-trip-planner .vtp-toast{display:none !important}
+  #vforge-trip-planner .vtp-print-only{display:inline !important;font-weight:600;color:var(--ink2)}
+  #vforge-trip-planner .vtp-slot-actions{display:none !important}
   #vforge-trip-planner .vtp-foot{background:#fff !important;border-top:1px solid #d5d9de !important;padding:10px 0 0 !important}
 }
 </style>
@@ -594,6 +779,55 @@ body{background:#f7f8fa;-webkit-text-size-adjust:100%}
     <a class="vtp-kofi" href="https://ko-fi.com/vforgekr" target="_blank" rel="noopener">☕ VFORGE에 커피 한 잔 보태기 (Ko-fi) ↗</a>
   </p>
   <div class="vtp-toast" id="vtp-toast" role="status" aria-live="polite"></div>
+
+  <!-- 코스 항목 추가 · 수정 모달 -->
+  <div class="vtp-modal" id="vtp-slot-modal" hidden aria-hidden="true">
+    <div class="vtp-modal-backdrop" data-modal-close></div>
+    <div class="vtp-modal-box" role="dialog" aria-modal="true" aria-labelledby="vtp-slot-modal-title">
+      <div class="vtp-modal-head">
+        <h3 id="vtp-slot-modal-title">코스 항목 추가</h3>
+        <button type="button" class="vtp-modal-x" data-modal-close aria-label="닫기">✕</button>
+      </div>
+      <form id="vtp-slot-form" novalidate>
+        <div class="vtp-f-row">
+          <label class="vtp-f"><span>일차</span><select id="vtp-f-day" aria-label="일차"></select></label>
+          <label class="vtp-f"><span>시간 <small>예: 14:00</small></span><input type="text" id="vtp-f-time" maxlength="10" autocomplete="off" placeholder="14:00" aria-label="시간"></label>
+        </div>
+        <label class="vtp-f"><span>장소 · 활동명 <small>필수</small></span><input type="text" id="vtp-f-name" maxlength="40" autocomplete="off" placeholder="예: 국제거리 저녁 산책" aria-label="장소 또는 활동명"></label>
+        <div class="vtp-f-row">
+          <label class="vtp-f"><span>카테고리</span><select id="vtp-f-cat" aria-label="카테고리">
+            <option value="sight">명소</option>
+            <option value="food">맛집</option>
+            <option value="cafe">카페</option>
+            <option value="shopping">쇼핑</option>
+            <option value="activity">액티비티</option>
+            <option value="stay">숙소</option>
+            <option value="transport">교통</option>
+          </select></label>
+          <label class="vtp-f"><span>예상 비용(원) <small>전체 인원</small></span><input type="number" id="vtp-f-cost" min="0" step="100" inputmode="numeric" placeholder="40000" aria-label="예상 비용 (원)"></label>
+        </div>
+        <label class="vtp-f"><span>메모 <small>선택</small></span><textarea id="vtp-f-memo" rows="2" maxlength="160" placeholder="예약 팁, 주차, 영업시간 등" aria-label="메모"></textarea></label>
+        <p class="vtp-form-err" id="vtp-f-err" hidden></p>
+        <div class="vtp-modal-foot">
+          <button type="button" class="vtp-btn" data-modal-close>취소</button>
+          <button type="submit" class="vtp-btn vtp-btn--primary" id="vtp-slot-save">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 초기화 확인 모달 -->
+  <div class="vtp-modal" id="vtp-confirm-modal" hidden aria-hidden="true">
+    <div class="vtp-modal-backdrop" data-modal-close></div>
+    <div class="vtp-modal-box vtp-modal-box--sm" role="alertdialog" aria-modal="true" aria-labelledby="vtp-confirm-title" aria-describedby="vtp-confirm-msg">
+      <div class="vtp-modal-head"><h3 id="vtp-confirm-title">확인</h3></div>
+      <p class="vtp-confirm-msg" id="vtp-confirm-msg"></p>
+      <div class="vtp-modal-foot">
+        <button type="button" class="vtp-btn" data-modal-close>취소</button>
+        <button type="button" class="vtp-btn vtp-btn--danger" id="vtp-confirm-ok">확인</button>
+      </div>
+    </div>
+  </div>
 </div>
 <!-- VTP:EMBED:END -->
 <script id="vtp-script">
@@ -1498,6 +1732,547 @@ body{background:#f7f8fa;-webkit-text-size-adjust:100%}
     };
   }
 
+
+  /* ============================================================
+     내 코스 편집 · 최저가 비교 링크 · 실제 가격 절약 계산 (100% 브라우저 로컬)
+     ============================================================ */
+  var COURSE_KEY = 'vforge-trip-course-v1';
+  var REALB_KEY = 'vforge-trip-real-budget-v1';
+  var CATS = {
+    sight: { label: '명소', per: 5000 },
+    food: { label: '맛집', per: 20000 },
+    cafe: { label: '카페', per: 8000 },
+    shopping: { label: '쇼핑', per: 15000 },
+    activity: { label: '액티비티', per: 25000 },
+    stay: { label: '숙소', per: 0 },
+    transport: { label: '교통', per: 4000 }
+  };
+  var TAG_EST = {
+    '출국': 0, '귀가': 0, '이동': 4000, '식사': 20000, '미식': 25000, '야시장': 15000, '시장': 5000,
+    '카페': 8000, '쇼핑': 15000, '테마파크': 45000, '수족관': 15000, '체험': 20000, '온천': 15000,
+    '동물원': 12000, '액티비티': 30000, '해변': 0, '휴식': 0, '사찰': 3000, '신사': 0, '공원': 0,
+    '거리': 0, '자연': 0, '산책': 0, '야경': 0, '전망': 5000, '섬': 5000, '역사': 3000, '박물관': 8000,
+    '문화': 5000, '명소': 5000, '정원': 5000, '식물원': 5000
+  };
+  var AIRPORTS = {
+    okinawa: ['ICN', 'OKA'], osaka: ['ICN', 'KIX'], tokyo: ['ICN', 'NRT'], fukuoka: ['ICN', 'FUK'],
+    danang: ['ICN', 'DAD'], taipei: ['ICN', 'TPE'], bangkok: ['ICN', 'BKK'], jeju: ['GMP', 'CJU']
+  };
+  var CITY_AIR = {
+    '도쿄': 'NRT', '오사카': 'KIX', '교토': 'KIX', '후쿠오카': 'FUK', '삿포로': 'CTS', '나고야': 'NGO',
+    '오키나와': 'OKA', '나하': 'OKA', '하노이': 'HAN', '호치민': 'SGN', '세부': 'CEB', '보라카이': 'MPH',
+    '발리': 'DPS', '방콕': 'BKK', '치앙마이': 'CNX', '푸켓': 'HKT', '싱가포르': 'SIN', '쿠알라룸푸르': 'KUL',
+    '코타키나발루': 'BKI', '타이베이': 'TPE', '가오슝': 'KHH', '홍콩': 'HKG', '마카오': 'MFM',
+    '상하이': 'PVG', '베이징': 'PEK', '칭다오': 'TAO', '항저우': 'HGH', '청두': 'CTU', '시안': 'XIY',
+    '파리': 'CDG', '런던': 'LHR', '로마': 'FCO', '밀라노': 'MXP', '바르셀로나': 'BCN', '마드리드': 'MAD',
+    '뉴욕': 'JFK', '로스앤젤레스': 'LAX', '샌프란시스코': 'SFO', '시카고': 'ORD', '하와이': 'HNL',
+    '호놀룰루': 'HNL', '시드니': 'SYD', '멜버른': 'MEL', '두바이': 'DXB', '이스탄불': 'IST', '프라하': 'PRG',
+    '비엔나': 'VIE', '취리히': 'ZRH', '암스테르담': 'AMS', '베를린': 'BER', '뮌헨': 'MUC', '토론토': 'YYZ',
+    '밴쿠버': 'YVR', '괌': 'GUM', '사이판': 'SPN', '부산': 'PUS', '제주': 'CJU', '서울': 'ICN'
+  };
+  var MONTH_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var ORIGIN_AIRPORTS = [
+    { code: 'ICN', label: 'ICN 인천' },
+    { code: 'GMP', label: 'GMP 김포' },
+    { code: 'PUS', label: 'PUS 김해' },
+    { code: 'CJU', label: 'CJU 제주' }
+  ];
+  var LIVE_API = (window.location.protocol === 'http:' || window.location.protocol === 'https:') ? '/api/search-price' : '';
+
+  var _slotSeq = 0;
+  function newSlotId() { _slotSeq++; return 's' + Date.now().toString(36) + _slotSeq.toString(36); }
+  function safeSlotId(id) { return /^[A-Za-z0-9_-]{1,40}$/.test(String(id || '')) ? String(id) : newSlotId(); }
+  function readJson(key) { try { var raw = window.localStorage.getItem(key); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+  function writeJson(key, obj) { try { if (obj == null) window.localStorage.removeItem(key); else window.localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {} }
+
+  function loadCourse() {
+    var o = readJson(COURSE_KEY);
+    if (!o || typeof o !== 'object' || typeof o.sig !== 'string' || !Array.isArray(o.days)) return null;
+    o.days.forEach(function (d) {
+      if (!d || !Array.isArray(d.slots)) { if (d) d.slots = []; return; }
+      d.slots.forEach(function (sl) { if (sl && typeof sl === 'object') sl.id = safeSlotId(sl.id); });
+    });
+    return o;
+  }
+  function loadRealB() {
+    var o = readJson(REALB_KEY);
+    if (!o || typeof o !== 'object' || typeof o.sig !== 'string' || !o.map || typeof o.map !== 'object') return null;
+    return o;
+  }
+
+  function parseWon(v) {
+    if (v == null || v === '') return null;
+    var n = parseFloat(String(v).replace(/,/g, ''));
+    if (isNaN(n) || n < 0) return null;
+    return Math.min(1000000000, Math.round(n));
+  }
+  function enc(s) { return encodeURIComponent(String(s == null ? '' : s)); }
+  function dClass(d) { return d < 0 ? 'is-save' : (d > 0 ? 'is-over' : 'is-same'); }
+  function dText(d) {
+    if (d < 0) return '-' + fmtWon(-d) + ' 절약';
+    if (d > 0) return '+' + fmtWon(d) + ' 초과';
+    return '예상과 동일';
+  }
+  function fmtMinutes(min) {
+    if (min == null || !isFinite(+min)) return '';
+    var m = Math.round(+min);
+    var h = Math.floor(m / 60);
+    var r = m % 60;
+    return (h ? h + '시간 ' : '') + (r ? r + '분' : (h ? '' : '0분'));
+  }
+  function safeHttpUrl(u) {
+    var v = String(u || '').trim();
+    return /^https?:\/\//i.test(v) ? v.slice(0, 500) : '';
+  }
+
+  function guessCat(tag, name) {
+    var t = String(tag || '');
+    if (/식사|미식|야시장|시장|맛집|식당|먹거리/.test(t)) return 'food';
+    if (/카페|디저트/.test(t)) return 'cafe';
+    if (/쇼핑|기념품|아웃렛|백화점|마트/.test(t)) return 'shopping';
+    if (/이동|출국|귀가|공항|운전|렌터카|버스|지하철|택시/.test(t)) return 'transport';
+    if (/숙소|호텔|체크인|료칸/.test(t)) return 'stay';
+    if (/테마파크|수족관|해변|체험|액티비티|온천|동물원|물놀이|스파|놀이/.test(t)) return 'activity';
+    return 'sight';
+  }
+  function estSlotCost(tag, cat, units) {
+    var per = Object.prototype.hasOwnProperty.call(TAG_EST, tag) ? TAG_EST[tag] : (CATS[cat] ? CATS[cat].per : 0);
+    if (!per) return 0;
+    return round1000(per * units);
+  }
+
+  /* --- 최저가 비교 링크 (실시간 최저가 숫자를 지어내지 않고 실제 검색/비교 링크만 제공) --- */
+  function naverMapUrl(q) { return 'https://map.naver.com/p/search/' + enc(q); }
+  function googleMapUrl(q) { return 'https://www.google.com/maps/search/?api=1&query=' + enc(q); }
+  function naverSearchUrl(q) { return 'https://search.naver.com/search.naver?query=' + enc(q); }
+  function mrtUrl(q) { return 'https://www.myrealtrip.com/search?tab=tour&q=' + enc(q); }
+  function enDate(d) { return MONTH_EN[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear(); }
+
+  function liveOrigin(m) {
+    if (state.liveFrom && /^[A-Z]{3}$/.test(state.liveFrom)) return state.liveFrom;
+    return (m && (m.zoneKey === 'kr' || (m.dest && m.dest.id === 'jeju'))) ? 'GMP' : 'ICN';
+  }
+  function flightRoute(m) {
+    var from = liveOrigin(m);
+    if (m.dest && AIRPORTS[m.dest.id]) return { from: from, to: AIRPORTS[m.dest.id][1] };
+    if (m.dest && m.dest.id === 'custom') {
+      var c = String(m.cityName || '').replace(/\s+/g, '');
+      for (var k in CITY_AIR) {
+        if (Object.prototype.hasOwnProperty.call(CITY_AIR, k) && c.indexOf(k) >= 0) return { from: from, to: CITY_AIR[k] };
+      }
+    }
+    return null;
+  }
+  function liveDestCode(m) {
+    var r = flightRoute(m);
+    if (r) return r.to;
+    return /^[A-Z]{3}$/.test(state.liveTo || '') ? state.liveTo : '';
+  }
+  function skyscannerUrl(m) {
+    var r = flightRoute(m);
+    if (!r) return 'https://www.skyscanner.co.kr/';
+    var base = 'https://www.skyscanner.co.kr/transport/flights/' + r.from.toLowerCase() + '/' + r.to.toLowerCase() + '/';
+    var q = 'adultsv2=' + m.adults + '&cabinclass=economy&ref=home';
+    var st = parseYmd(state.startDate);
+    if (st) {
+      var fy = function (d) { return String(d.getFullYear()).slice(2) + pad2(d.getMonth() + 1) + pad2(d.getDate()); };
+      if (m.nights > 0) return base + fy(st) + '/' + fy(addDays(st, m.nights)) + '/?' + q;
+      return base + fy(st) + '/?' + q + '&rtn=0';
+    }
+    return base + '?' + q;
+  }
+  function googleFlightsUrl(m) {
+    var r = flightRoute(m);
+    var st = parseYmd(state.startDate);
+    var q = r ? ('Flights from ' + r.from + ' to ' + r.to) : ('Flights from Seoul to ' + m.destName);
+    if (st) q += ' on ' + ymd(st) + (m.nights > 0 ? ' through ' + ymd(addDays(st, m.nights)) : ' one way');
+    return 'https://www.google.com/travel/flights?hl=ko&curr=KRW&q=' + enc(q);
+  }
+  function googleHotelsUrl(m, hotelName) {
+    var st = parseYmd(state.startDate);
+    var q = 'hotels in ' + (hotelName ? hotelName + ', ' + m.destName : m.destName);
+    if (st && m.nights > 0) q += ' from ' + enDate(st) + ' to ' + enDate(addDays(st, m.nights));
+    return 'https://www.google.com/travel/search?hl=ko&curr=KRW&q=' + enc(q);
+  }
+
+  function cmpLinks(kind, q, m) {
+    var d = m.destName || '';
+    var full = (q ? d + ' ' + q : d).trim();
+    var L = [];
+    if (kind === 'sight') {
+      L.push({ label: '클룩 입장권', url: klookSearch(d + ' ' + q), kl: true });
+      L.push({ label: '네이버 지도', url: naverMapUrl(full) });
+      L.push({ label: '구글 지도', url: googleMapUrl(full) });
+    } else if (kind === 'food') {
+      L.push({ label: '네이버 지도', url: naverMapUrl(full) });
+      L.push({ label: '구글 지도', url: googleMapUrl(full) });
+      L.push({ label: '네이버 검색', url: naverSearchUrl(full) });
+    } else if (kind === 'cafe' || kind === 'shopping') {
+      L.push({ label: '네이버 지도', url: naverMapUrl(full) });
+      L.push({ label: '구글 지도', url: googleMapUrl(full) });
+    } else if (kind === 'activity') {
+      L.push({ label: '클룩', url: klookSearch(d + ' ' + q), kl: true });
+      L.push({ label: '마이리얼트립', url: mrtUrl(full) });
+      L.push({ label: '네이버 검색', url: naverSearchUrl(full) });
+    } else if (kind === 'stay') {
+      L.push({ label: '구글 호텔', url: googleHotelsUrl(m, q) });
+      L.push({ label: '클룩 숙소', url: klookSearch(d + ' ' + q + ' 호텔'), kl: true });
+      L.push({ label: '네이버 호텔', url: naverSearchUrl(d + ' ' + q + ' 호텔') });
+    } else if (kind === 'transport') {
+      L.push({ label: '클룩 교통·패스', url: klookSearch(d + ' 교통 패스'), kl: true });
+      L.push({ label: '네이버 지도', url: naverMapUrl(full) });
+      L.push({ label: '구글 지도', url: googleMapUrl(full) });
+    } else if (kind === 'budget:lodge') {
+      L.push({ label: '구글 호텔', url: googleHotelsUrl(m) });
+      L.push({ label: '클룩 숙소', url: klookSearch(d + ' 호텔'), kl: true });
+      L.push({ label: '네이버 호텔', url: naverSearchUrl(d + ' 호텔') });
+    } else if (kind === 'budget:ticket') {
+      L.push({ label: '클룩', url: klookSearch(d), kl: true });
+      L.push({ label: '마이리얼트립', url: mrtUrl(d) });
+      L.push({ label: '네이버 검색', url: naverSearchUrl(d + ' 투어 입장권') });
+    } else if (kind === 'budget:transport') {
+      if (m.hasLodge) {
+        L.push({ label: '스카이스캐너', url: skyscannerUrl(m) });
+        L.push({ label: '구글 항공편', url: googleFlightsUrl(m) });
+        L.push({ label: '클룩 공항 교통', url: klookSearch(d + ' 공항 교통'), kl: true });
+      } else {
+        L.push({ label: '클룩 교통·패스', url: klookSearch(d + ' 교통 패스'), kl: true });
+        L.push({ label: '네이버 지도', url: naverMapUrl(d) });
+      }
+    } else if (kind === 'budget:food') {
+      L.push({ label: '네이버 지도', url: naverMapUrl(d + ' 맛집') });
+      L.push({ label: '구글 지도', url: googleMapUrl(d + ' 맛집') });
+    }
+    return L;
+  }
+  function cmpHtml(links, lab) {
+    if (!links || !links.length) return '';
+    var h = '<div class="vtp-cmp" role="group" aria-label="최저가 비교 링크"><span class="vtp-cmp-lab">' + esc(lab || '최저가 비교') + '</span>';
+    links.forEach(function (l) {
+      h += '<a class="vtp-cmp-btn' + (l.kl ? ' kl' : '') + '" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + ' ↗</a>';
+    });
+    return h + '</div>';
+  }
+
+  /* --- 실제 가격 / 절약 차액 표시 --- */
+  function slotDiffInner(s) {
+    if (s.real == null) return '';
+    var d = s.real - s.cost;
+    return '<span class="vtp-diff ' + dClass(d) + '">' + dText(d) + '</span>' +
+      '<span class="vtp-print-only"> 실제 ' + fmtWon(s.real) + ' · ' + dText(d) + '</span>';
+  }
+  function allocDiffInner(r, m) {
+    var rv = m.realBudget[r.key];
+    if (rv == null || rv === '' || !isFinite(+rv)) return '';
+    var real = Math.max(0, Math.round(+rv));
+    var d = real - r.amount;
+    return '<span class="vtp-diff ' + dClass(d) + '">' + dText(d) + '</span>' +
+      '<span class="vtp-print-only"> 실제 ' + fmtWon(real) + ' · ' + dText(d) + '</span>';
+  }
+  function daySumInner(m, di) {
+    var st = m.dayStats[di] || { est: 0, real: 0, estEntered: 0, cnt: 0 };
+    var h = '<span>예상 <b>' + fmtWon(st.est) + '</b></span>';
+    if (st.cnt) {
+      h += '<span>실제 <b>' + fmtWon(st.real) + '</b></span>';
+      h += '<span class="vtp-diff ' + dClass(st.real - st.estEntered) + '">' + dText(st.real - st.estEntered) + '</span>';
+    }
+    return h;
+  }
+  function courseSumInner(m) {
+    var cs = m.courseStats;
+    var d = cs.realAll - cs.estEntered;
+    return '<div class="vtp-csum-grid">' +
+        '<div><span>코스 예상 비용</span><strong>' + fmtWon(cs.est) + '</strong></div>' +
+        '<div><span>실제 가격 입력' + (cs.cnt ? ' (' + cs.cnt + '건)' : '') + '</span><strong>' + (cs.cnt ? fmtWon(cs.realAll) : '—') + '</strong></div>' +
+        '<div><span>코스 절약/초과</span><strong class="' + (cs.cnt ? dClass(d) : '') + '">' + (cs.cnt ? dText(d) : '—') + '</strong></div>' +
+      '</div>' +
+      (cs.cnt ? '' : '<p class="vtp-csum-hint">항목마다 「내가 찾은 실제 가격」을 입력하면 예상 비용과 비교해 절약·초과 금액이 자동 계산됩니다.</p>');
+  }
+  function diagCsumInner(m) {
+    var c = m.cmpTotal;
+    if (!c.cnt) return '';
+    return '<span class="vtp-diag-csum-txt">최저가 비교 입력 <b>' + c.cnt + '건</b> · 예상 <b>' + fmtWon(c.est) + '</b> → 실제 <b>' + fmtWon(c.real) + '</b></span>' +
+      '<span class="vtp-diff ' + dClass(c.diff) + '">' + dText(c.diff) + '</span>';
+  }
+  function compareSummaryInner(m) {
+    var c = m.cmpTotal;
+    var cs = m.courseStats;
+    var h = '<div class="vtp-csum-grid">' +
+      '<div><span>총 예상가' + (c.cnt ? ' (' + c.cnt + '건)' : '') + '</span><strong>' + (c.cnt ? fmtWon(c.est) : '—') + '</strong></div>' +
+      '<div><span>실제 확정가</span><strong>' + (c.cnt ? fmtWon(c.real) : '—') + '</strong></div>' +
+      '<div><span>총 절약/초과</span><strong class="' + (c.cnt ? dClass(c.diff) : '') + '">' + (c.cnt ? dText(c.diff) : '—') + '</strong></div>' +
+    '</div>';
+    if (!c.cnt) {
+      h += '<p class="vtp-csum-hint">아직 입력한 실제 가격이 없어요. 아래 <b>예산 배분</b>과 <b>일차별 코스</b> 항목에서 「내가 찾은 실제 가격」을 입력하거나, ⚡ 실시간 최저가 조회 결과에서 「이 가격 적용」을 누르면 절약·초과 금액이 여기에 쌓입니다.</p>';
+    } else {
+      h += '<ul class="vtp-csum-list">' + m.cmpItems.map(function (it) {
+        var d = it.real - it.est;
+        return '<li><b>' + esc(it.label) + '</b><span class="amt">예상 ' + fmtWon(it.est) + '</span><span class="to">→ 실제</span><span class="amt">' + fmtWon(it.real) + '</span><span class="vtp-diff ' + dClass(d) + '">' + dText(d) + '</span></li>';
+      }).join('') + '</ul>';
+    }
+    h += '<p class="vtp-csum-note">총 예상가는 실제 가격을 입력한 항목의 예상 금액을 더한 값입니다(입력 전 항목은 제외). 내 코스 예상 비용 합계 ' + fmtWon(cs.est) + (cs.cnt ? ' · 실제 입력 ' + fmtWon(cs.realAll) + ' (' + dText(cs.realAll - cs.estEntered) + ')' : '') + '.</p>';
+    return h;
+  }
+  function renderCompareSummary(m) {
+    return '<section class="vtp-card">' +
+      '<div class="vtp-card-head"><h2>최저가 비교 · 절약 요약</h2><span class="sub">내가 찾은 실제 가격 입력 기준</span></div>' +
+      '<div id="vtp-cmp-sum">' + compareSummaryInner(m) + '</div>' +
+      '<p class="vtp-disc">실시간 최저가 숫자를 지어내지 않습니다. 비교 링크에서 확인한 실제 가격을 직접 입력하거나 ⚡ 실시간 최저가 조회 결과를 적용하면 절약액이 계산됩니다. 일부 비교 링크(클룩)에는 제휴 코드(aid=147606)가 들어 있으며, 링크로 예약하면 VFORGE에 소정의 수수료가 지급될 수 있습니다(예약 가격은 동일).</p>' +
+    '</section>';
+  }
+
+  /* --- 내 코스 편집 저장/조회 --- */
+  function ensureCustom() {
+    var m = buildModel();
+    if (state.savedCourse && state.savedCourse.sig === m.sig) return state.savedCourse;
+    var days = m.course.map(function (day) {
+      return {
+        title: day.title, kidDay: !!day.kidDay, ktip: day.ktip || '',
+        slots: day.slots.map(function (sl) {
+          return { id: newSlotId(), t: sl.t || '', n: sl.n || '', cat: sl.cat, cost: sl.cost || 0, memo: sl.memo || '', tag: sl.tag || '', kid: !!sl.kid, ticket: sl.ticket || null, real: sl.real != null ? sl.real : null };
+        })
+      };
+    });
+    state.savedCourse = { v: 1, sig: m.sig, days: days };
+    return state.savedCourse;
+  }
+  function saveCourse() { writeJson(COURSE_KEY, state.savedCourse); }
+  function saveRealB() { writeJson(REALB_KEY, state.realB); }
+  function locateSlot(saved, id) {
+    if (!saved || !Array.isArray(saved.days)) return null;
+    for (var di = 0; di < saved.days.length; di++) {
+      var slots = (saved.days[di] && saved.days[di].slots) || [];
+      for (var si = 0; si < slots.length; si++) if (slots[si].id === id) return { di: di, si: si, day: saved.days[di], slot: slots[si] };
+    }
+    var mm = /^r(\d+)-(\d+)$/.exec(String(id || ''));
+    if (mm) {
+      var d2 = saved.days[+mm[1]];
+      var s2 = +mm[2];
+      if (d2 && d2.slots && d2.slots[s2]) return { di: +mm[1], si: s2, day: d2, slot: d2.slots[s2] };
+    }
+    return null;
+  }
+
+  /* --- 절약 요약만 부분 갱신 (입력 중 포커스 유지) --- */
+  function updateMoneyViews() {
+    var m = buildModel();
+    var cs = document.getElementById('vtp-course-sum');
+    if (cs) cs.innerHTML = courseSumInner(m);
+    m.course.forEach(function (day, di) {
+      var ds = el.results.querySelector('[data-day-sum="' + di + '"]');
+      if (ds) ds.innerHTML = daySumInner(m, di);
+      day.slots.forEach(function (sl) {
+        var sd = el.results.querySelector('[data-slot-diff="' + sl.id + '"]');
+        if (sd) sd.innerHTML = slotDiffInner(sl);
+      });
+    });
+    m.allocRows.forEach(function (r) {
+      var bd = el.results.querySelector('[data-bdiff="' + r.key + '"]');
+      if (bd) bd.innerHTML = allocDiffInner(r, m);
+    });
+    var sum = document.getElementById('vtp-cmp-sum');
+    if (sum) sum.innerHTML = compareSummaryInner(m);
+    var dc = document.getElementById('vtp-diag-csum');
+    if (dc) dc.innerHTML = diagCsumInner(m);
+  }
+
+  /* ============================================================
+     ⚡ 실시간 최저가 조회 (Vercel Serverless /api/search-price → SerpApi)
+     - API 키 미연결·한도 초과·오류면 숫자를 지어내지 않고 비교 링크로 안내한다.
+     ============================================================ */
+  function liveQuery(m, kind) {
+    var st = parseYmd(state.startDate) || parseYmd(defaultStart());
+    var dep = ymd(st);
+    var ret = m.nights > 0 ? ymd(addDays(st, m.nights)) : '';
+    if (kind === 'flights') {
+      var from = liveOrigin(m);
+      var to = liveDestCode(m);
+      return { kind: 'flights', from: from, to: to, depart: dep, ret: ret, adults: m.adults, key: ['f', from, to, dep, ret, m.adults].join('|') };
+    }
+    return { kind: 'hotels', q: m.destName, checkin: dep, checkout: ret, adults: m.adults, nights: m.nights, key: ['h', m.destName, dep, ret, m.adults].join('|') };
+  }
+  function fallbackLinks(m, tab) {
+    var links = cmpLinks(tab === 'flights' ? 'budget:transport' : 'budget:lodge', '', m);
+    return cmpHtml(links, '대신 최저가 비교 링크');
+  }
+  function liveOutHtml(m, tab, q, res, busy) {
+    if (busy) return '<p class="vtp-live-msg">실시간 최저가를 불러오는 중이에요…</p>';
+    if (!res) return '<p class="vtp-live-msg">「' + (tab === 'flights' ? '항공 실시간 최저가 조회' : '숙소 실시간 최저가 조회') + '」를 누르면 구글 항공·호텔 실시간 가격 상위 5개를 가져옵니다. 결과에서 「이 가격 적용」을 누르면 내 실제 가격 입력란과 절약액에 바로 반영됩니다.</p>';
+    var fb = fallbackLinks(m, tab);
+    if (!res.ok) {
+      return '<p class="vtp-live-msg is-warn">' + esc(res.message || '실시간 가격을 불러오지 못했어요. 아래 비교 링크로 확인해 주세요.') + '</p>' + fb;
+    }
+    var items = res.results || [];
+    var h = '';
+    if (tab === 'flights') {
+      var tripLabel = q.ret ? '왕복' : '편도';
+      h += '<ul class="vtp-live-list">';
+      items.forEach(function (f, i) {
+        var al = (f.airlines && f.airlines.length) ? f.airlines.join(' / ') : '항공사 정보 없음';
+        var stops = f.stops === 0 ? '직항' : (f.stops ? '경유 ' + f.stops + '회' : '');
+        var dur = fmtMinutes(f.durationMinutes);
+        var depT = (f.departTime || '').slice(11, 16);
+        var arrT = (f.arriveTime || '').slice(11, 16);
+        h += '<li class="vtp-live-item">' +
+          '<div class="vtp-live-info">' +
+            '<div class="vtp-live-price">' + fmtWon(f.price) + ' <small>' + tripLabel + '</small></div>' +
+            '<div class="vtp-live-meta">' + esc(al) + (stops ? ' · ' + stops : '') + (dur ? ' · ' + dur : '') + '</div>' +
+            ((depT || arrT) ? '<div class="vtp-live-sub">' + esc(f.from || q.from) + ' ' + esc(depT) + ' → ' + esc(f.to || q.to) + ' ' + esc(arrT) + '</div>' : '') +
+          '</div>' +
+          '<button type="button" class="vtp-btn vtp-btn--soft vtp-btn--sm" data-act="live-apply" data-live-kind="flights" data-idx="' + i + '">이 가격 적용</button>' +
+        '</li>';
+      });
+      h += '</ul>';
+    } else {
+      h += '<ul class="vtp-live-list">';
+      items.forEach(function (ht, i) {
+        var total = ht.priceTotal != null ? ht.priceTotal : (ht.pricePerNight != null ? ht.pricePerNight * q.nights : null);
+        var link = safeHttpUrl(ht.link);
+        h += '<li class="vtp-live-item">' +
+          '<div class="vtp-live-info">' +
+            '<div class="vtp-live-price">' + (ht.pricePerNight != null ? '1박 ' + fmtWon(ht.pricePerNight) : fmtWon(ht.priceTotal || 0)) + (total != null && q.nights > 0 ? ' <small>' + q.nights + '박 총 ' + fmtWon(total) + '</small>' : '') + '</div>' +
+            '<div class="vtp-live-name">' + esc(ht.name) + '</div>' +
+            '<div class="vtp-live-meta">' + (ht.rating != null ? '평점 ' + ht.rating : '') + (ht.reviews != null ? ' · 리뷰 ' + Number(ht.reviews).toLocaleString('ko-KR') : '') + (ht.hotelClass ? ' · ' + ht.hotelClass + '성급' : '') + '</div>' +
+          '</div>' +
+          '<div class="vtp-live-btns">' +
+            (link ? '<a class="vtp-cmp-btn" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">숙소 보기 ↗</a>' : '') +
+            '<button type="button" class="vtp-btn vtp-btn--soft vtp-btn--sm" data-act="live-apply" data-live-kind="hotels" data-idx="' + i + '">이 가격 적용</button>' +
+          '</div>' +
+        '</li>';
+      });
+      h += '</ul>';
+    }
+    h += '<p class="vtp-live-disc">실시간 가격은 조회 시점의 참고값이며, 예약 전 공식 사이트에서 최종 가격·조건을 확인하세요. 조회 결과는 1시간 CDN 캐시됩니다. 결과가 마음에 들지 않으면 아래 비교 링크도 함께 확인해 보세요.</p>';
+    h += fb;
+    return h;
+  }
+  function renderLivePanel(m) {
+    var tab = state.live.tab === 'hotels' ? 'hotels' : 'flights';
+    var q = liveQuery(m, tab);
+    var res = (state.live[tab] && state.live[tab].key === q.key) ? state.live[tab] : null;
+    var busy = state.live.busy === tab;
+    var h = '<section class="vtp-card vtp-live" aria-label="실시간 최저가 조회">' +
+      '<div class="vtp-card-head"><h2>⚡ 실시간 최저가 조회 (항공 / 숙소)</h2><span class="sub">SerpApi 구글 항공·호텔 · 월 250회 무료</span></div>' +
+      '<div class="vtp-live-tabs" role="group" aria-label="조회 대상">' +
+        '<button type="button" class="vtp-live-tab" data-live-tab="flights" aria-pressed="' + (tab === 'flights') + '">✈ 항공 최저가</button>' +
+        '<button type="button" class="vtp-live-tab" data-live-tab="hotels" aria-pressed="' + (tab === 'hotels') + '">🏨 숙소 최저가</button>' +
+      '</div>';
+    if (tab === 'flights') {
+      h += '<div class="vtp-live-cond">' +
+        '<label class="vtp-live-f"><span>출발 공항</span><select id="vtp-live-from" aria-label="출발 공항">' +
+          ORIGIN_AIRPORTS.map(function (o) {
+            return '<option value="' + o.code + '"' + (q.from === o.code ? ' selected' : '') + '>' + esc(o.label) + '</option>';
+          }).join('') +
+        '</select></label>';
+      if (flightRoute(m)) {
+        h += '<div class="vtp-live-f"><span>도착 공항</span><b>' + esc(q.from) + ' → ' + esc(q.to) + '</b></div>';
+      } else {
+        h += '<label class="vtp-live-f"><span>도착 공항 코드</span><input type="text" id="vtp-live-to" maxlength="3" autocomplete="off" placeholder="예: CTS" value="' + esc(state.liveTo || '') + '" aria-label="도착 공항 코드 (3자리)"></label>';
+      }
+      h += '<div class="vtp-live-f"><span>일정</span><b>' + esc(q.depart) + (q.ret ? ' ~ ' + esc(q.ret) : ' (당일)') + ' · 성인 ' + q.adults + '명</b></div>' +
+        '</div>';
+    } else {
+      h += '<div class="vtp-live-cond">' +
+        '<div class="vtp-live-f"><span>목적지</span><b>' + esc(q.q) + '</b></div>' +
+        '<div class="vtp-live-f"><span>체크인 ~ 체크아웃</span><b>' + (q.nights > 0 ? esc(q.checkin) + ' ~ ' + esc(q.checkout) + ' · ' + q.nights + '박' : '당일 일정은 숙소 조회를 할 수 없어요') + '</b></div>' +
+        '<div class="vtp-live-f"><span>인원</span><b>성인 ' + q.adults + '명</b></div>' +
+        '</div>';
+    }
+    var disabled = busy || (tab === 'hotels' && q.nights < 1);
+    h += '<div class="vtp-live-actions">' +
+      '<button type="button" class="vtp-btn vtp-btn--primary vtp-live-go" data-act="live-search"' + (disabled ? ' disabled' : '') + '>' + (busy ? '조회 중…' : (tab === 'flights' ? '✈ 항공 실시간 최저가 조회' : '🏨 숙소 실시간 최저가 조회')) + '</button>' +
+      '</div>';
+    h += '<div class="vtp-live-out" aria-live="polite">' + liveOutHtml(m, tab, q, res, busy) + '</div>';
+    h += '</section>';
+    return h;
+  }
+  function runLiveSearch(kind) {
+    if (state.live.busy) return;
+    var m = buildModel();
+    kind = kind === 'hotels' ? 'hotels' : 'flights';
+    var q = liveQuery(m, kind);
+    state.live.tab = kind;
+    if (kind === 'flights' && !q.to) {
+      state.live[kind] = { key: q.key, ok: false, message: '도착 공항 코드(3자리, 예: CTS)를 입력해 주세요. 아래 비교 링크로도 확인할 수 있습니다.' };
+      render();
+      return;
+    }
+    if (kind === 'hotels' && q.nights < 1) {
+      state.live[kind] = { key: q.key, ok: false, message: '당일 일정은 숙소 조회를 할 수 없어요. 기간을 1박 이상으로 바꿔 주세요.' };
+      render();
+      return;
+    }
+    if (!LIVE_API) {
+      state.live[kind] = { key: q.key, ok: false, message: '로컬 파일에서는 실시간 조회가 동작하지 않아요. 배포된 vforge-trip.vercel.app에서 사용해 주세요. 아래 비교 링크를 이용해 주세요.' };
+      render();
+      return;
+    }
+    state.live.busy = kind;
+    render();
+    var params = kind === 'flights'
+      ? ('type=flights&from=' + enc(q.from) + '&to=' + enc(q.to) + '&depart=' + enc(q.depart) + (q.ret ? '&return=' + enc(q.ret) : '') + '&adults=' + q.adults)
+      : ('type=hotels&q=' + enc(q.q) + '&checkin=' + enc(q.checkin) + '&checkout=' + enc(q.checkout) + '&adults=' + q.adults);
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, 12000);
+    fetch(LIVE_API + '?' + params, { headers: { Accept: 'application/json' }, signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, reason: 'bad_response', message: '실시간 가격 응답을 읽지 못했어요. 아래 비교 링크로 확인해 주세요.' }; }); })
+      .then(function (data) {
+        clearTimeout(timer);
+        state.live.busy = null;
+        if (data && data.ok && data.results && data.results.length) {
+          state.live[kind] = { key: q.key, ok: true, results: data.results, lowestPrice: data.lowestPrice != null ? data.lowestPrice : null, priceLevel: data.priceLevel || '', at: Date.now() };
+        } else {
+          state.live[kind] = { key: q.key, ok: false, message: (data && data.message) || '실시간 가격을 불러오지 못했어요. 아래 비교 링크로 확인해 주세요.' };
+        }
+        render();
+      })
+      .catch(function () {
+        clearTimeout(timer);
+        state.live.busy = null;
+        state.live[kind] = { key: q.key, ok: false, message: '실시간 가격 요청에 실패했어요. 네트워크를 확인하거나 아래 비교 링크를 이용해 주세요.' };
+        render();
+      });
+  }
+  function applyLivePrice(kind, idx) {
+    var r = state.live[kind];
+    var m = buildModel();
+    if (!r || !r.ok || !r.results || !r.results[idx]) return;
+    var item = r.results[idx];
+    if (!m.hasLodge) {
+      toast('현재 「현지 체류비만」 모드에서는 항공·숙소가 예산에서 빠져 있어요. 「항공·숙소 포함」으로 바꾸면 적용됩니다.');
+      return;
+    }
+    var key, amount, msg;
+    if (kind === 'flights') {
+      key = 'transport';
+      amount = Math.round(+item.price || 0);
+      msg = '항공 최저가 ' + fmtWon(amount) + '을 항공·교통의 실제 가격으로 적용했습니다.';
+    } else {
+      key = 'lodge';
+      var nights = Math.max(1, m.nights);
+      var total = item.priceTotal != null ? Math.round(+item.priceTotal) : (item.pricePerNight != null ? Math.round(+item.pricePerNight * nights) : null);
+      if (total == null || !isFinite(total)) return;
+      amount = total;
+      msg = '숙소 1박 ' + fmtWon(item.pricePerNight != null ? Math.round(+item.pricePerNight) : Math.round(total / nights)) + ' × ' + nights + '박 = ' + fmtWon(total) + '을 숙소의 실제 가격으로 적용했습니다.';
+    }
+    if (!state.realB || state.realB.sig !== m.sig) state.realB = { sig: m.sig, map: {} };
+    if (!state.realB.map) state.realB.map = {};
+    state.realB.map[key] = Math.max(0, Math.round(amount));
+    saveRealB();
+    render();
+    toast(msg);
+  }
+  function realBudgetHtml(r, m) {
+    var rv = m.realBudget[r.key];
+    var has = (rv != null && rv !== '' && isFinite(+rv));
+    return '<div class="vtp-real-row">' +
+      '<label class="vtp-real"><span class="vtp-real-lab">내가 찾은 실제 가격</span>' +
+        '<span class="vtp-real-box"><input type="number" class="vtp-real-in" data-real-budget="' + r.key + '" min="0" step="1000" inputmode="numeric" placeholder="예: 380000" value="' + (has ? esc(String(Math.round(+rv))) : '') + '" aria-label="' + esc(r.label) + ' 내가 찾은 실제 가격 (원)"><span>원</span></span>' +
+      '</label>' +
+      '<span class="vtp-slot-diff" data-bdiff="' + r.key + '">' + allocDiffInner(r, m) + '</span>' +
+    '</div>';
+  }
+
   var REGION = { okinawa: '일본', osaka: '일본', tokyo: '일본', fukuoka: '일본', danang: '베트남', taipei: '대만', bangkok: '태국', jeju: '국내' };
   var PRESET_ZONES = { okinawa: 'jp', osaka: 'jp', tokyo: 'jp', fukuoka: 'jp', danang: 'sea', taipei: 'cn', bangkok: 'sea', jeju: 'kr' };
   var WD = '일월화수목금토';
@@ -1531,7 +2306,9 @@ body{background:#f7f8fa;-webkit-text-size-adjust:100%}
 
   var state = {
     dest: 'okinawa', customCity: '', adults: 2, children: 0, nights: 2, budget: 150,
-    style: 'balance', mode: 'include', startDate: defaultStart(), tab: 'budget', checks: loadChecks()
+    style: 'balance', mode: 'include', startDate: defaultStart(), tab: 'budget', checks: loadChecks(),
+    savedCourse: loadCourse(), realB: loadRealB(),
+    liveFrom: '', liveTo: '', live: { tab: 'flights', busy: null, flights: null, hotels: null }
   };
 
   var el = {
@@ -1686,7 +2463,70 @@ body{background:#f7f8fa;-webkit-text-size-adjust:100%}
     var markPos = Math.max(0, Math.min(100, (Math.max(0.4, Math.min(1.5, ratio)) - 0.4) / 1.1 * 100));
 
     var start = parseYmd(state.startDate);
-    var course = buildCourse(dest, kids, start);
+    var baseCourse = buildCourse(dest, kids, start);
+    var sig = [state.dest, state.dest === 'custom' ? city : '', state.nights, adults, children].join('|');
+    var savedCourse = (state.savedCourse && state.savedCourse.sig === sig && Array.isArray(state.savedCourse.days)) ? state.savedCourse : null;
+    var realBudget = (state.realB && state.realB.sig === sig && state.realB.map && typeof state.realB.map === 'object') ? state.realB.map : {};
+    var units = localUnits;
+    var course;
+    if (savedCourse) {
+      course = savedCourse.days.map(function (day, di) {
+        var slots = (day && Array.isArray(day.slots) ? day.slots : []).map(function (sl) {
+          var cat = CATS[sl.cat] ? sl.cat : 'sight';
+          var realV = (sl.real == null || sl.real === '') ? null : Math.max(0, Math.round(+sl.real || 0));
+          return {
+            id: sl.id, t: sl.t || '', n: sl.n || '', cat: cat, cost: Math.max(0, Math.round(+sl.cost || 0)),
+            memo: sl.memo || '', tag: sl.tag || '', kid: !!sl.kid, ticket: sl.ticket || null, real: realV, isRec: false
+          };
+        });
+        return {
+          label: 'Day ' + (di + 1), dateLabel: start ? fmtDate(addDays(start, di)) : '',
+          title: (day && day.title) || ('Day ' + (di + 1)), kidDay: !!(day && day.kidDay), ktip: (day && day.ktip) || '', slots: slots
+        };
+      });
+    } else {
+      course = baseCourse.map(function (day, di) {
+        var slots = day.slots.map(function (sl, si) {
+          var cat = guessCat(sl.tag, sl.n);
+          return {
+            id: 'r' + di + '-' + si, t: sl.t, n: sl.n, cat: cat, cost: estSlotCost(sl.tag, cat, units),
+            memo: sl.d || '', tag: sl.tag || '', kid: !!sl.kid, ticket: sl.ticket || null, real: null, isRec: true
+          };
+        });
+        return { label: day.label, dateLabel: day.dateLabel, title: day.title, kidDay: day.kidDay, ktip: day.ktip || '', slots: slots };
+      });
+    }
+
+    var courseStats = { est: 0, realAll: 0, estEntered: 0, cnt: 0 };
+    var dayStats = course.map(function (day) {
+      var st = { est: 0, real: 0, estEntered: 0, cnt: 0 };
+      day.slots.forEach(function (sl) {
+        st.est += sl.cost;
+        if (sl.real != null) { st.real += sl.real; st.estEntered += sl.cost; st.cnt++; }
+      });
+      courseStats.est += st.est;
+      courseStats.realAll += st.real;
+      courseStats.estEntered += st.estEntered;
+      courseStats.cnt += st.cnt;
+      return st;
+    });
+
+    var cmpItems = [];
+    allocRows.forEach(function (r) {
+      if (r.key === 'reserve') return;
+      var rv = realBudget[r.key];
+      if (rv == null || rv === '' || !isFinite(+rv)) return;
+      cmpItems.push({ key: 'b:' + r.key, label: r.label, est: r.amount, real: Math.max(0, Math.round(+rv)) });
+    });
+    course.forEach(function (day) {
+      day.slots.forEach(function (sl) {
+        if (sl.real != null) cmpItems.push({ key: 's:' + sl.id, label: sl.n, est: sl.cost, real: sl.real });
+      });
+    });
+    var cmpTotal = { cnt: cmpItems.length, est: 0, real: 0, diff: 0 };
+    cmpItems.forEach(function (it) { cmpTotal.est += it.est; cmpTotal.real += it.real; });
+    cmpTotal.diff = cmpTotal.real - cmpTotal.est;
+
     var klook = (dest.klook || []).map(function (k) {
       return { name: k.n, desc: k.d, url: klookUrl(k), badge: k.badge || '' };
     });
@@ -1700,7 +2540,7 @@ body{background:#f7f8fa;-webkit-text-size-adjust:100%}
     var zoneKey = dest.id === 'custom' ? guessZone(city) : (PRESET_ZONES[dest.id] || 'world');
 
     return {
-      dest: dest, destName: dest.name, zoneKey: zoneKey,
+      dest: dest, destName: dest.name, cityName: city, zoneKey: zoneKey, sig: sig,
       adults: adults, children: children, kids: kids, days: days, nights: state.nights,
       peopleLabel: peopleLabel, durationLabel: durationLabel, dateRangeLabel: dateRangeLabel,
       budgetMan: budgetMan, budgetWon: budgetWon,
@@ -1710,6 +2550,8 @@ body{background:#f7f8fa;-webkit-text-size-adjust:100%}
       level: level, levelLabel: levelLabel, headline: headline, detail: detail, tips: tips,
       ratio: ratio, base: base, diff: diff, markPos: markPos,
       course: course, klook: klook,
+      isCustom: !!savedCourse, realBudget: realBudget,
+      dayStats: dayStats, courseStats: courseStats, cmpItems: cmpItems, cmpTotal: cmpTotal,
       customEmpty: state.dest === 'custom' && !city
     };
   }
@@ -1740,6 +2582,7 @@ body{background:#f7f8fa;-webkit-text-size-adjust:100%}
         '<div class="vtp-stat"><span>기준 예산</span><strong class="vtp-stat-num">' + fmtWon(m.base) + '</strong></div>' +
         '<div class="vtp-stat"><span>차이</span><strong class="vtp-stat-num ' + diffCls + '">' + signed(m.diff) + '</strong></div>' +
       '</div>' +
+      '<div class="vtp-diag-csum" id="vtp-diag-csum">' + diagCsumInner(m) + '</div>' +
       '<div class="vtp-gauge" aria-hidden="true">' +
         '<div class="vtp-gauge-track">' +
           '<i class="g-tight" style="width:43.6%"></i><i class="g-fit" style="width:27.3%"></i><i class="g-easy" style="width:29.1%"></i>' +
@@ -1756,11 +2599,20 @@ body{background:#f7f8fa;-webkit-text-size-adjust:100%}
       return '<i style="width:' + r.pct + '%;background:' + r.color + '" title="' + esc(r.label) + ' ' + r.pct + '%"></i>';
     }).join('');
     var rows = m.allocRows.map(function (r) {
+      var extra = '';
+      if (r.key !== 'reserve') {
+        var inner = cmpHtml(cmpLinks('budget:' + r.key, '', m));
+        if (r.key === 'lodge' || r.key === 'ticket' || r.key === 'transport' || r.key === 'food') inner += realBudgetHtml(r, m);
+        extra = '<div class="vtp-alloc-extra">' + inner + '</div>';
+      }
       return '<li style="--c:' + r.color + '">' +
-        '<span class="dot"></span>' +
-        '<span class="nm">' + esc(r.label) + '<small>' + esc(r.note) + '</small></span>' +
-        '<span class="pc">' + r.pct + '%</span>' +
-        '<span class="amt">' + fmtWon(r.amount) + '</span>' +
+        '<div class="vtp-alloc-row">' +
+          '<span class="dot"></span>' +
+          '<span class="nm">' + esc(r.label) + '<small>' + esc(r.note) + '</small></span>' +
+          '<span class="pc">' + r.pct + '%</span>' +
+          '<span class="amt">' + fmtWon(r.amount) + '</span>' +
+        '</div>' +
+        extra +
       '</li>';
     }).join('');
     return '' +
@@ -1772,41 +2624,73 @@ body{background:#f7f8fa;-webkit-text-size-adjust:100%}
         '<div><b>1인당 1일 식비</b><small>식비·쇼핑 예산의 70% 기준' + (m.kids > 0 ? ' · 어린이 0.7인 환산' : '') + '</small></div>' +
         '<strong>' + fmtWon(m.foodPerDay) + '</strong>' +
       '</div>' +
+      '<p class="vtp-disc">금액은 입력한 예산을 항목별로 나눈 예상치입니다. 각 항목의 「최저가 비교」 링크에서 실제 가격을 확인한 뒤 「내가 찾은 실제 가격」에 입력하면 절약·초과가 계산됩니다. 숙소·티켓 줄의 클룩 링크에는 제휴 코드(aid=147606)가 들어 있습니다.</p>' +
     '</section>';
   }
 
   function renderCourse(m) {
-    var dayCards = m.course.map(function (day) {
-      var slots = day.slots.map(function (s) {
-        var tags = '';
-        if (s.tag) tags += '<span class="tag">' + esc(s.tag) + '</span>';
-        if (s.kid) tags += '<span class="tag kid">가족 추천</span>';
-        var tk = '';
-        if (s.ticket) tk = '<a class="vtp-tk" href="' + esc(s.ticket.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.ticket.label) + ' 예약 →</a>';
-        return '<li class="vtp-slot">' +
-          '<span class="vtp-time">' + esc(s.t) + '</span>' +
-          '<div><b>' + esc(s.n) + '</b>' + tags + '<p>' + esc(s.d) + '</p>' + tk + '</div>' +
+    var dayCards = m.course.map(function (day, di) {
+      var slots = day.slots.map(function (s, si) {
+        var catLabel = CATS[s.cat] ? CATS[s.cat].label : '명소';
+        var chips = '<span class="vtp-cat cat-' + s.cat + '">' + esc(catLabel) + '</span>';
+        if (s.tag && s.tag !== catLabel) chips += '<span class="tag">' + esc(s.tag) + '</span>';
+        if (s.kid) chips += '<span class="tag kid">가족 추천</span>';
+        var links = cmpLinks(s.cat, s.n, m);
+        if (s.ticket && s.ticket.url) links = [{ label: (s.ticket.label || '티켓') + ' 예약', url: s.ticket.url, kl: true }].concat(links);
+        var realVal = s.real != null ? String(Math.round(s.real)) : '';
+        return '<li class="vtp-slot" data-day="' + di + '" data-sidx="' + si + '" data-slot="' + esc(s.id) + '">' +
+          '<span class="vtp-time">' + esc(s.t || '—') + '</span>' +
+          '<div class="vtp-slot-body">' +
+            '<b>' + esc(s.n) + '</b>' + chips +
+            (s.memo ? '<p>' + esc(s.memo) + '</p>' : '') +
+            '<div class="vtp-slot-meta">' +
+              '<span class="vtp-cost">예상 비용 <b>' + fmtWon(s.cost) + '</b></span>' +
+              '<span class="vtp-slot-diff" data-slot-diff="' + esc(s.id) + '">' + slotDiffInner(s) + '</span>' +
+            '</div>' +
+            cmpHtml(links) +
+            '<div class="vtp-real-row">' +
+              '<label class="vtp-real"><span class="vtp-real-lab">내가 찾은 실제 가격</span>' +
+                '<span class="vtp-real-box"><input type="number" class="vtp-real-in" data-real-slot="' + esc(s.id) + '" data-day="' + di + '" data-sidx="' + si + '" min="0" step="100" inputmode="numeric" placeholder="예: 42000" value="' + esc(realVal) + '" aria-label="' + esc(s.n) + ' 내가 찾은 실제 가격 (원)"><span>원</span></span>' +
+              '</label>' +
+            '</div>' +
+            '<div class="vtp-slot-actions">' +
+              '<button type="button" class="vtp-act" data-act="up" data-slot="' + esc(s.id) + '"' + (si === 0 ? ' disabled' : '') + ' aria-label="' + esc(s.n) + ' 위로 이동">↑ 위로</button>' +
+              '<button type="button" class="vtp-act" data-act="down" data-slot="' + esc(s.id) + '"' + (si === day.slots.length - 1 ? ' disabled' : '') + ' aria-label="' + esc(s.n) + ' 아래로 이동">↓ 아래</button>' +
+              '<button type="button" class="vtp-act vtp-act--edit" data-act="edit" data-slot="' + esc(s.id) + '">수정</button>' +
+              '<button type="button" class="vtp-act vtp-act--del" data-act="del" data-slot="' + esc(s.id) + '" aria-label="' + esc(s.n) + ' 삭제">삭제</button>' +
+            '</div>' +
+          '</div>' +
         '</li>';
       }).join('');
-      return '<article class="vtp-day">' +
+      return '<article class="vtp-day" data-day="' + di + '">' +
         '<div class="vtp-day-head">' +
           '<span class="vtp-day-no">' + day.label + '</span>' +
           (day.dateLabel ? '<span class="vtp-day-date">' + esc(day.dateLabel) + '</span>' : '') +
           (day.kidDay ? '<span class="vtp-daybadge">가족형</span>' : '') +
           '<h3>' + esc(day.title) + '</h3>' +
+          '<div class="vtp-day-sum" data-day-sum="' + di + '">' + daySumInner(m, di) + '</div>' +
+          '<button type="button" class="vtp-day-add" data-act="add-day" data-day="' + di + '">+ Day ' + (di + 1) + '에 코스 추가</button>' +
         '</div>' +
-        '<ul class="vtp-slots">' + slots + '</ul>' +
+        '<ul class="vtp-slots">' + (slots || '<li class="vtp-empty">이 날의 코스가 비었어요. 「+ Day ' + (di + 1) + '에 코스 추가」로 채워 보세요.</li>') + '</ul>' +
         (day.ktip ? '<p class="vtp-ktip">' + esc(day.ktip) + '</p>' : '') +
       '</article>';
     }).join('');
-    var note = m.kids > 0
-      ? '어린이 동반 — 가족형 스팟이 많은 날을 먼저 배치하고, 가족 추천 스팟을 표시했습니다.'
-      : '티켓이 있는 스팟에는 클룩 예약 버튼이 붙어 있습니다.';
+    var custom = !!m.isCustom;
+    var note = (m.kids > 0 ? '어린이 동반 — 가족형 스팟이 많은 날을 먼저 배치했습니다. ' : '') +
+      '추천 항목의 예상 비용은 카테고리 기준의 참고 추정치입니다. 수정·추가·삭제·순서 변경한 내용과 입력한 실제 가격은 이 브라우저에 자동 저장됩니다.';
     var range = m.course.length > 1 ? 'Day 1 ~ Day ' + m.course.length : 'Day 1';
     var sub = range + ' · 총 ' + m.days + '일' + (m.dateRangeLabel ? ' · ' + m.dateRangeLabel : '');
     return '' +
     '<section class="vtp-card">' +
       '<div class="vtp-card-head"><h2>일차별 코스</h2><span class="sub">' + esc(sub) + '</span></div>' +
+      '<div class="vtp-course-tools">' +
+        '<span class="vtp-course-state' + (custom ? ' is-custom' : '') + '">' + (custom ? '내 편집본 · 이 브라우저에 자동 저장됨' : 'AI 추천 코스 · 자유롭게 편집 가능') + '</span>' +
+        '<div class="vtp-course-btns">' +
+          '<button type="button" class="vtp-btn vtp-btn--soft" data-act="add">+ 코스 추가</button>' +
+          (custom ? '<button type="button" class="vtp-btn" data-act="reset-course">추천 코스로 초기화</button>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="vtp-course-sum" id="vtp-course-sum">' + courseSumInner(m) + '</div>' +
       '<p class="vtp-course-note">' + note + '</p>' +
       '<div class="vtp-days">' + dayCards + '</div>' +
     '</section>';
@@ -1894,19 +2778,45 @@ body{background:#f7f8fa;-webkit-text-size-adjust:100%}
     m.tips.forEach(function (t) { L.push('- ' + t); });
     L.push('');
     L.push('[예산 배분]');
-    m.allocRows.forEach(function (r) { L.push('- ' + r.label + ' ' + fmtWon(r.amount) + ' (' + r.pct + '%)'); });
+    m.allocRows.forEach(function (r) {
+      var line = '- ' + r.label + ' ' + fmtWon(r.amount) + ' (' + r.pct + '%)';
+      var rv = m.realBudget[r.key];
+      if (r.key !== 'reserve' && rv != null && rv !== '' && isFinite(+rv)) {
+        var real = Math.max(0, Math.round(+rv));
+        line += ' → 실제 ' + fmtWon(real) + ' (' + dText(real - r.amount) + ')';
+      }
+      L.push(line);
+    });
     L.push('- 1인당 1일 식비 ' + fmtWon(m.foodPerDay));
     L.push('');
-    L.push('[일차별 코스]');
-    m.course.forEach(function (day) {
-      L.push(day.label + (day.dateLabel ? ' · ' + day.dateLabel : '') + ' — ' + day.title);
+    L.push('[일차별 코스]' + (m.isCustom ? ' (내 편집본)' : ''));
+    var cs = m.courseStats;
+    var csLine = '코스 예상 비용 합계 ' + fmtWon(cs.est);
+    if (cs.cnt) csLine += ' · 실제 입력 ' + fmtWon(cs.realAll) + ' (' + dText(cs.realAll - cs.estEntered) + ')';
+    L.push(csLine);
+    m.course.forEach(function (day, di) {
+      var st = m.dayStats[di] || { est: 0, real: 0, estEntered: 0, cnt: 0 };
+      var dline = day.label + (day.dateLabel ? ' · ' + day.dateLabel : '') + ' — ' + day.title;
+      if (st.est > 0) dline += ' (소계 예상 ' + fmtWon(st.est) + (st.cnt ? ' · 실제 ' + fmtWon(st.real) + ' · ' + dText(st.real - st.estEntered) : '') + ')';
+      L.push(dline);
       day.slots.forEach(function (s) {
-        L.push('  ' + s.t + ' | ' + s.n + ' — ' + s.d);
+        var cat = CATS[s.cat] ? CATS[s.cat].label : '';
+        var bits = [];
+        if (cat) bits.push(cat);
+        if (s.cost) bits.push('예상 ' + fmtWon(s.cost));
+        if (s.real != null) bits.push('실제 ' + fmtWon(s.real));
+        var line = '  ' + (s.t ? s.t + ' | ' : '') + s.n + (s.memo ? ' — ' + s.memo : '') + (bits.length ? ' [' + bits.join(' · ') + ']' : '');
+        if (s.real != null) line += ' → ' + dText(s.real - s.cost);
+        L.push(line);
         if (s.ticket) L.push('  예약: ' + s.ticket.label + ' — ' + s.ticket.url);
       });
       if (day.ktip) L.push('  팁: ' + day.ktip);
     });
     L.push('');
+    if (m.cmpTotal.cnt) {
+      L.push('[최저가 비교 · 절약] 입력 ' + m.cmpTotal.cnt + '건 · 예상 ' + fmtWon(m.cmpTotal.est) + ' → 실제 ' + fmtWon(m.cmpTotal.real) + ' · ' + dText(m.cmpTotal.diff));
+      L.push('');
+    }
     L.push('[클룩 추천 티켓]');
     m.klook.forEach(function (k) { L.push('- ' + k.name + ': ' + k.url); });
     L.push('');
@@ -1966,7 +2876,7 @@ body{background:#f7f8fa;-webkit-text-size-adjust:100%}
     syncControls();
     var m = buildModel();
     var panels = {
-      budget: renderDiag(m) + renderAlloc(m),
+      budget: renderDiag(m) + renderCompareSummary(m) + renderLivePanel(m) + renderAlloc(m),
       course: renderCourse(m) + renderKlook(m),
       checklist: renderChecklist(m)
     };
@@ -1991,12 +2901,22 @@ body{background:#f7f8fa;-webkit-text-size-adjust:100%}
   }
 
   var toastTimer = null;
-  function toast(msg) {
-    el.toast.textContent = msg;
+  var toastAction = null;
+  function toast(msg, actionLabel, actionFn) {
+    toastAction = typeof actionFn === 'function' ? actionFn : null;
+    el.toast.innerHTML = esc(msg) + (actionLabel ? '<button type="button" class="vtp-toast-act">' + esc(actionLabel) + '</button>' : '');
     el.toast.classList.add('is-on');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.toast.classList.remove('is-on'); }, 2400);
+    toastTimer = setTimeout(function () { el.toast.classList.remove('is-on'); toastAction = null; }, toastAction ? 6000 : 2400);
   }
+  el.toast.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('.vtp-toast-act') && toastAction) {
+      var fn = toastAction;
+      toastAction = null;
+      el.toast.classList.remove('is-on');
+      try { fn(); } catch (err) {}
+    }
+  });
 
   function copyShare() {
     var text = buildShareText(buildModel());
@@ -2084,22 +3004,267 @@ body{background:#f7f8fa;-webkit-text-size-adjust:100%}
     render();
   });
 
+  var lastDeleted = null;
+
+  function moveSlot(id, dir) {
+    var saved = ensureCustom();
+    var loc = locateSlot(saved, id);
+    if (!loc) return;
+    var j = loc.si + dir;
+    if (j < 0 || j >= loc.day.slots.length) return;
+    var tmp = loc.day.slots[loc.si];
+    loc.day.slots[loc.si] = loc.day.slots[j];
+    loc.day.slots[j] = tmp;
+    saveCourse();
+    render();
+    toast(dir < 0 ? '코스를 위로 옮겼습니다.' : '코스를 아래로 옮겼습니다.');
+  }
+
+  function deleteSlot(id) {
+    var saved = ensureCustom();
+    var loc = locateSlot(saved, id);
+    if (!loc) return;
+    var removed = loc.day.slots.splice(loc.si, 1)[0];
+    saveCourse();
+    lastDeleted = { sig: saved.sig, di: loc.di, si: loc.si, slot: removed };
+    render();
+    toast('코스 항목을 삭제했습니다.', '되돌리기', function () {
+      if (!lastDeleted) return;
+      var cur = state.savedCourse;
+      if (!cur || cur.sig !== lastDeleted.sig) return;
+      var d = cur.days[lastDeleted.di];
+      if (!d) return;
+      var at = Math.min(lastDeleted.si, d.slots.length);
+      d.slots.splice(at, 0, lastDeleted.slot);
+      lastDeleted = null;
+      saveCourse();
+      render();
+      toast('삭제를 되돌렸습니다.');
+    });
+  }
+
+  function onBudgetRealInput(input, key) {
+    var num = parseWon(input.value);
+    var m = buildModel();
+    if (!state.realB || state.realB.sig !== m.sig) state.realB = { sig: m.sig, map: {} };
+    if (!state.realB.map) state.realB.map = {};
+    if (num == null) delete state.realB.map[key]; else state.realB.map[key] = num;
+    saveRealB();
+    updateMoneyViews();
+  }
+
+  function onSlotRealInput(input, sid) {
+    var num = parseWon(input.value);
+    var m = buildModel();
+    if (!m.isCustom) {
+      var di = +input.getAttribute('data-day');
+      var si = +input.getAttribute('data-sidx');
+      var saved = ensureCustom();
+      var sl = saved.days[di] && saved.days[di].slots[si];
+      if (!sl) return;
+      sl.real = num;
+      saveCourse();
+      render();
+      var again = el.results.querySelector('[data-real-slot="' + sl.id + '"]');
+      if (again) {
+        try { again.focus(); } catch (e) {}
+        try { var v = again.value; again.value = ''; again.value = v; } catch (e2) {}
+      }
+      return;
+    }
+    var saved2 = ensureCustom();
+    var loc = locateSlot(saved2, sid);
+    if (!loc) return;
+    loc.slot.real = num;
+    saveCourse();
+    updateMoneyViews();
+  }
+
+  function handleAct(act, btn) {
+    var id = btn.getAttribute('data-slot');
+    if (act === 'add') { openSlotModal('add', 0); return; }
+    if (act === 'add-day') { openSlotModal('add', +btn.getAttribute('data-day') || 0); return; }
+    if (act === 'reset-course') { askResetCourse(); return; }
+    if (act === 'up' || act === 'down') { moveSlot(id, act === 'up' ? -1 : 1); return; }
+    if (act === 'edit') { openSlotModal('edit', id); return; }
+    if (act === 'del') { deleteSlot(id); return; }
+    if (act === 'live-search') { runLiveSearch(state.live.tab); return; }
+    if (act === 'live-apply') { applyLivePrice(btn.getAttribute('data-live-kind'), +btn.getAttribute('data-idx') || 0); return; }
+  }
+
   root.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
     if (t.closest('#vtp-ck-reset')) { state.checks = {}; saveChecks(); render(); return; }
+    var actEl = t.closest('[data-act]');
+    if (actEl) { handleAct(actEl.getAttribute('data-act'), actEl); return; }
+    var ltab = t.closest('.vtp-live-tab');
+    if (ltab) { state.live.tab = ltab.getAttribute('data-live-tab') === 'hotels' ? 'hotels' : 'flights'; render(); return; }
     var tab = t.closest('.vtp-tab');
     if (tab) { state.tab = tab.getAttribute('data-tab'); render(); return; }
     if (t.closest('.vtp-copy')) copyShare();
   });
 
+  el.results.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    var bkey = t.getAttribute('data-real-budget');
+    if (bkey) { onBudgetRealInput(t, bkey); return; }
+    var sid = t.getAttribute('data-real-slot');
+    if (sid) { onSlotRealInput(t, sid); return; }
+    if (t.id === 'vtp-live-to') {
+      state.liveTo = String(t.value || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3);
+      if (t.value !== state.liveTo) t.value = state.liveTo;
+      return;
+    }
+  });
+
   el.results.addEventListener('change', function (e) {
     var t = e.target;
-    if (!t || !t.getAttribute || !t.getAttribute('data-ck')) return;
+    if (!t || !t.getAttribute) return;
+    if (t.id === 'vtp-live-from') { state.liveFrom = t.value; state.live.flights = null; render(); return; }
+    if (t.id === 'vtp-live-to') { render(); return; }
+    if (!t.getAttribute('data-ck')) return;
     var id = t.getAttribute('data-ck');
     if (t.checked) state.checks[id] = true; else delete state.checks[id];
     saveChecks();
     updateCheckProgress();
+  });
+
+  /* ---- 코스 편집 모달 ---- */
+  var slotModal = document.getElementById('vtp-slot-modal');
+  var slotForm = document.getElementById('vtp-slot-form');
+  var confirmModal = document.getElementById('vtp-confirm-modal');
+  var fDay = document.getElementById('vtp-f-day');
+  var fTime = document.getElementById('vtp-f-time');
+  var fName = document.getElementById('vtp-f-name');
+  var fCat = document.getElementById('vtp-f-cat');
+  var fCost = document.getElementById('vtp-f-cost');
+  var fMemo = document.getElementById('vtp-f-memo');
+  var fErr = document.getElementById('vtp-f-err');
+  var modalMode = 'add', modalEditId = null, modalLastFocus = null, confirmCb = null;
+
+  function openModal(node) {
+    modalLastFocus = document.activeElement;
+    node.hidden = false;
+    node.setAttribute('aria-hidden', 'false');
+  }
+  function closeModal(node) {
+    if (!node || node.hidden) return;
+    node.hidden = true;
+    node.setAttribute('aria-hidden', 'true');
+    var lf = modalLastFocus;
+    modalLastFocus = null;
+    if (lf && lf.focus) { try { lf.focus(); } catch (e) {} }
+  }
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.key === 'Esc') {
+      if (!slotModal.hidden) closeModal(slotModal);
+      else if (!confirmModal.hidden) closeModal(confirmModal);
+    }
+  });
+  [slotModal, confirmModal].forEach(function (node) {
+    node.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest('[data-modal-close]')) closeModal(node);
+    });
+  });
+
+  function openSlotModal(mode, arg) {
+    var m = buildModel();
+    var opts = '';
+    m.course.forEach(function (day, di) {
+      opts += '<option value="' + di + '">Day ' + (di + 1) + ' · ' + esc(String(day.title || '').slice(0, 24)) + '</option>';
+    });
+    fDay.innerHTML = opts;
+    fErr.hidden = true;
+    fErr.textContent = '';
+    modalMode = mode;
+    modalEditId = null;
+    if (mode === 'edit') {
+      var sid = String(arg || '');
+      var found = null;
+      m.course.forEach(function (day, di) {
+        day.slots.forEach(function (s) { if (s.id === sid) found = { di: di, s: s }; });
+      });
+      if (!found) return;
+      modalEditId = sid;
+      document.getElementById('vtp-slot-modal-title').textContent = '코스 항목 수정';
+      fDay.value = String(found.di);
+      fTime.value = found.s.t || '';
+      fName.value = found.s.n || '';
+      fCat.value = CATS[found.s.cat] ? found.s.cat : 'sight';
+      fCost.value = found.s.cost ? String(found.s.cost) : '';
+      fMemo.value = found.s.memo || '';
+    } else {
+      document.getElementById('vtp-slot-modal-title').textContent = '코스 항목 추가';
+      fDay.value = String(Math.max(0, Math.min(m.course.length - 1, +arg || 0)));
+      fTime.value = '';
+      fName.value = '';
+      fCat.value = 'sight';
+      fCost.value = '';
+      fMemo.value = '';
+    }
+    openModal(slotModal);
+    if (fName.focus) fName.focus();
+  }
+
+  slotForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = String(fName.value || '').trim();
+    if (!name) { fErr.textContent = '장소 · 활동명을 입력해 주세요.'; fErr.hidden = false; fName.focus(); return; }
+    var dayIdx = parseInt(fDay.value, 10);
+    if (isNaN(dayIdx) || dayIdx < 0) dayIdx = 0;
+    var time = String(fTime.value || '').trim().slice(0, 10);
+    var cat = CATS[fCat.value] ? fCat.value : 'sight';
+    var cost = parseWon(fCost.value);
+    if (cost == null) cost = 0;
+    var memo = String(fMemo.value || '').trim().slice(0, 160);
+    var saved = ensureCustom();
+    if (modalMode === 'edit') {
+      var loc = locateSlot(saved, modalEditId);
+      if (!loc) { closeModal(slotModal); return; }
+      var s = loc.slot;
+      s.t = time; s.n = name; s.cat = cat; s.cost = cost; s.memo = memo;
+      if (dayIdx !== loc.di && saved.days[dayIdx]) {
+        loc.day.slots.splice(loc.si, 1);
+        saved.days[dayIdx].slots.push(s);
+      }
+      saveCourse();
+      closeModal(slotModal);
+      render();
+      toast('코스 항목을 수정했습니다.');
+    } else {
+      if (dayIdx >= saved.days.length) dayIdx = saved.days.length - 1;
+      if (dayIdx < 0) dayIdx = 0;
+      saved.days[dayIdx].slots.push({ id: newSlotId(), t: time, n: name, cat: cat, cost: cost, memo: memo, tag: '', kid: false, ticket: null, real: null });
+      saveCourse();
+      closeModal(slotModal);
+      render();
+      toast('코스 항목을 추가했습니다.');
+    }
+  });
+
+  function askResetCourse() {
+    document.getElementById('vtp-confirm-title').textContent = '추천 코스로 초기화';
+    document.getElementById('vtp-confirm-msg').textContent = '직접 편집한 코스와 코스 항목에 입력한 실제 가격이 사라지고, AI 추천 코스로 돌아갑니다. 예산 배분에 입력한 실제 가격은 그대로 유지됩니다.';
+    var ok = document.getElementById('vtp-confirm-ok');
+    ok.textContent = '초기화';
+    confirmCb = function () {
+      state.savedCourse = null;
+      saveCourse();
+      lastDeleted = null;
+      render();
+      toast('추천 코스로 되돌렸습니다.');
+    };
+    openModal(confirmModal);
+    if (ok.focus) ok.focus();
+  }
+  document.getElementById('vtp-confirm-ok').addEventListener('click', function () {
+    var cb = confirmCb;
+    confirmCb = null;
+    closeModal(confirmModal);
+    if (cb) cb();
   });
 
   if (el.printBtn) el.printBtn.addEventListener('click', function () { window.print(); });

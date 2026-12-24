@@ -1,7 +1,7 @@
 /* 여행비 맞춤 코스 세팅기 (VFORGE) — Service Worker (오프라인 / 홈 화면 설치 요건)
  * 앱 셸(index.html)은 네트워크 우선 → 실패하면 캐시로 오프라인에서도 열린다.
  */
-const CACHE = 'vforge-trip-v1';
+const CACHE = 'vforge-trip-v2';
 const SHELL = [
   '/',
   '/index.html',
@@ -33,6 +33,9 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // 실시간 최저가 API(/api/*)는 캐시하지 않고 항상 네트워크로 직행
+  if (url.pathname.indexOf('/api/') === 0) return;
 
   if (req.mode === 'navigate') {
     event.respondWith((async () => {
