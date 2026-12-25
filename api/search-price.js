@@ -16,6 +16,10 @@
  *
  * GET /api/search-price?type=flights&from=ICN&to=CJU&depart=2027-01-08&return=2027-01-10&adults=2
  * GET /api/search-price?type=hotels&q=오키나와&checkin=2027-01-08&checkout=2027-01-10&adults=2
+ *
+ * CORS (티스토리 삽입본 https://vforge-lab.tistory.com 에서도 호출 가능하도록 화이트리스트 허용):
+ *   ALLOWED_ORIGINS 에 들어 있는 Origin 요청에만 Access-Control-Allow-Origin 을 돌려주고,
+ *   OPTIONS 프리플라이트는 204 로 즉시 응답한다. 목록에 없는 Origin 에는 헤더를 붙이지 않는다.
  */
 
 var SERPAPI_URL = 'https://serpapi.com/search.json';
@@ -24,6 +28,7 @@ var TIMEOUT_MS = 15000;
 var TOP_N = 5;
 var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 var CODE_RE = /^[A-Za-z]{3}$/;
+var ALLOWED_ORIGINS = ['https://vforge-trip.vercel.app', 'https://vforge-lab.tistory.com'];
 
 var MSG_NOT_CONFIGURED = '실시간 API 키가 아직 연결되지 않았습니다. 아래 비교 링크로 확인해 주세요.';
 var MSG_QUOTA = '이번 달 실시간 조회 한도를 다 썼어요. 아래 최저가 비교 링크로 확인해 주세요.';
@@ -31,11 +36,25 @@ var MSG_AUTH = '실시간 가격 서비스 인증에 문제가 있어요. 아래
 var MSG_TIMEOUT = '실시간 가격 응답이 늦어지고 있어요. 잠시 후 다시 시도하거나 아래 비교 링크로 확인해 주세요.';
 var MSG_UPSTREAM = '실시간 가격을 불러오지 못했어요. 아래 비교 링크로 확인해 주세요.';
 
+function originAllowed(req) {
+  var origin = req && req.headers && typeof req.headers.origin === 'string' ? req.headers.origin.trim() : '';
+  return (origin && ALLOWED_ORIGINS.indexOf(origin) >= 0) ? origin : '';
+}
+
+function corsHeaders(res, allowOrigin) {
+  res.setHeader('Vary', 'Origin');
+  if (!allowOrigin) return;
+  res.setHeader('Access-Control-Allow-Origin', allowOrigin);
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+}
+
 function send(res, status, body, cacheControl) {
   res.statusCode = status;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', cacheControl || 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  corsHeaders(res, res._allowOrigin || '');
   res.end(JSON.stringify(body));
 }
 
@@ -149,8 +168,19 @@ function normalizeHotels(data) {
 }
 
 module.exports = async function handler(req, res) {
+  var allowOrigin = originAllowed(req);
+  res._allowOrigin = allowOrigin;
+  corsHeaders(res, allowOrigin);
+
+  if (req.method === 'OPTIONS') {
+    res.statusCode = 204;
+    res.setHeader('Allow', 'GET, POST, OPTIONS');
+    res.end();
+    return;
+  }
+
   if (req.method !== 'GET') {
-    res.setHeader('Allow', 'GET');
+    res.setHeader('Allow', 'GET, OPTIONS');
     return fail(res, 405, 'method_not_allowed', 'GET 요청만 지원합니다.');
   }
 
